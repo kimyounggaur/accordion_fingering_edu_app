@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>아코디언 에셋 검수</title>
+<style>body{margin:0;background:#202329;color:#eee;font:15px system-ui,sans-serif}header{padding:16px;background:#15181e}main{max-width:1100px;margin:auto;padding:16px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}input,select,button{font:inherit;max-width:100%;accent-color:#dc6b31}#canvas{width:100%;aspect-ratio:4/3;display:block;touch-action:none;background:radial-gradient(#505766,#25262d);border:1px solid #696a77}#message{font-size:14px;color:#ffc795}#details{margin-top:10px;font-variant-numeric:tabular-nums;white-space:pre-wrap}label{display:flex;gap:6px;align-items:center}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body><header><b>아코디언 3D 에셋 검수실</b> · 제작자 전용 · 검수 데이터와 증거를 확인하기 전 교육용 완료 표시 금지</header><main><p id="message" role="status">GLB를 불러오는 중…</p><div class="toolbar">
+<label>모델 <select id="model"><option value="accordion_hands_light">양손 경량</option><option value="accordion_hands">양손 표준</option><option value="accordion_light">본체 경량</option><option value="accordion">본체 표준</option></select></label>
+<label>클립 <select id="clip"><option value="">기본 자세</option></select></label>
+<label>시각 <input id="t" type="range" min="0" max="10" step=".01" value="0"><output id="timeText">0.00 s</output></label>
+<button id="previous" type="button">◀ 단계</button><button id="next" type="button">단계 ▶</button><button id="play" type="button">재생</button>
+<label>벨로즈 <input id="bellows" type="range" min="0" max="1" step=".01" value=".4"></label>
+<label>카메라 <select id="camera"><option value="Cam_Audience">교사 정면</option><option value="Cam_Player">연주자</option><option value="Cam_Keyboard">건반</option><option value="Cam_BassBoard">베이스</option><option value="Cam_Bellows">벨로즈</option></select></label>
+<label>왼손 투명 <input id="leftAlpha" type="checkbox"></label><label>손 표시 <input id="hands" type="checkbox" checked></label>
+<label>끈 표시 <input id="straps" type="checkbox" checked></label></div><canvas id="canvas" width="1600" height="1200"></canvas><div id="details"></div></main><script type="module" src="./viewer.mjs"></script></body></html>

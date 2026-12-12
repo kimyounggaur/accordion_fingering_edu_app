@@ -1,0 +1,5935 @@
+{
+ "version": "1.1",
+ "units": "m",
+ "axes": "+X bass side (player left), +Y up (chin), +Z front (audience); origin = centre of treble-side bellows joint plane",
+ "dimensions_mm": {
+  "body_height": 486.0,
+  "body_depth": 194.0,
+  "treble_case_w": 120.0,
+  "bass_case_w": 105.0,
+  "bellows_frame": 15.0,
+  "bellows_folds": 17,
+  "bellows_fold_depth": 30.0,
+  "bellows_closed_pleats": 60.0,
+  "white_pitch": 20.0,
+  "white_top_w": 19.0,
+  "white_len": 110.0,
+  "black_len": 65.0,
+  "black_w": 11.0,
+  "black_rise": 8.0,
+  "key_pivot_inset": 35.0,
+  "key_dip": 5.0,
+  "key_top_z": 70.0,
+  "btn_pitch": 15.0,
+  "btn_row_pitch": 9.6,
+  "btn_stagger": 7.5,
+  "btn_dia": 7.2,
+  "btn_protrude": 9.0,
+  "btn_travel": 4.5,
+  "btn_board_z": 90.0,
+  "btn_cb_from_bellows": 42.0,
+  "contact_white_from_end": 30.0,
+  "contact_black_from_front": 15.0,
+  "bellows_open_top": 500.0,
+  "bellows_open_bottom": 180.0
+ },
+ "derived": {
+  "key_press_angle_deg": 1.976,
+  "keyboard_length_mm": 480.0,
+  "x_grille": -0.12,
+  "x_free": -0.22999999999999998,
+  "x_pivot": -0.08499999999999999,
+  "x_bass_case_start_closed": 0.09,
+  "y_fb_c": -0.01875,
+  "btn_diag_spacing_mm": 12.18,
+  "btn_field_long_cc_mm": 322.5,
+  "btn_rows_outside_mm": 55.2,
+  "closed_width_mm": 431.0
+ },
+ "bellows": {
+  "folds": 17,
+  "joints": [
+   "Bellows_00",
+   "Bellows_01",
+   "Bellows_02",
+   "Bellows_03",
+   "Bellows_04",
+   "Bellows_05",
+   "Bellows_06",
+   "Bellows_07",
+   "Bellows_08",
+   "Bellows_09",
+   "Bellows_10",
+   "Bellows_11",
+   "Bellows_12",
+   "Bellows_13",
+   "Bellows_14",
+   "Bellows_15",
+   "Bellows_16",
+   "Bellows_17"
+  ],
+  "first_joint_pivot": [
+   0.015,
+   -0.243,
+   0.0
+  ],
+  "rotate_axis": [
+   0,
+   0,
+   1
+  ],
+  "closed_step_mm": 3.5294,
+  "open_step_mm": 10.7888,
+  "open_angle_per_fold_deg": 2.2613,
+  "open_total_angle_deg": 38.44,
+  "clip": "Bellows_Open",
+  "clip_note": "1 s clip, time = openness 0..1, two keyframes per joint (linear translation, single-axis rotation)",
+  "samples": [
+   {
+    "t": 0.0,
+    "step_mm": 3.529,
+    "angle_per_fold_deg": 0.0,
+    "total_angle_deg": 0.0,
+    "bottom_open_mm": 60.0,
+    "top_open_mm": 60.0,
+    "top_gap_per_fold_mm": 3.53,
+    "pleat_face_stretch_pct": 0.0,
+    "last_joint_pivot": [
+     0.06,
+     0.0
+    ],
+    "last_joint_angle_rad": -0.0
+   },
+   {
+    "t": 0.25,
+    "step_mm": 5.344,
+    "angle_per_fold_deg": 0.5653,
+    "total_angle_deg": 9.61,
+    "bottom_open_mm": 90.7,
+    "top_open_mm": 172.2,
+    "top_gap_per_fold_mm": 10.14,
+    "pleat_face_stretch_pct": 1.2,
+    "last_joint_pivot": [
+     0.09046,
+     -0.00716
+    ],
+    "last_joint_angle_rad": -0.167738
+   },
+   {
+    "t": 0.5,
+    "step_mm": 7.159,
+    "angle_per_fold_deg": 1.1307,
+    "total_angle_deg": 19.22,
+    "bottom_open_mm": 121.1,
+    "top_open_mm": 283.4,
+    "top_gap_per_fold_mm": 16.75,
+    "pleat_face_stretch_pct": 3.6,
+    "last_joint_pivot": [
+     0.11963,
+     -0.01904
+    ],
+    "last_joint_angle_rad": -0.335475
+   },
+   {
+    "t": 0.75,
+    "step_mm": 8.974,
+    "angle_per_fold_deg": 1.696,
+    "total_angle_deg": 28.83,
+    "bottom_open_mm": 151.0,
+    "top_open_mm": 392.9,
+    "top_gap_per_fold_mm": 23.36,
+    "pleat_face_stretch_pct": 7.1,
+    "last_joint_pivot": [
+     0.14675,
+     -0.03541
+    ],
+    "last_joint_angle_rad": -0.503213
+   },
+   {
+    "t": 1.0,
+    "step_mm": 10.789,
+    "angle_per_fold_deg": 2.2613,
+    "total_angle_deg": 38.44,
+    "bottom_open_mm": 180.0,
+    "top_open_mm": 500.0,
+    "top_gap_per_fold_mm": 29.97,
+    "pleat_face_stretch_pct": 11.6,
+    "last_joint_pivot": [
+     0.1711,
+     -0.05589
+    ],
+    "last_joint_angle_rad": -0.670951
+   }
+  ]
+ },
+ "keys": [
+  {
+   "node": "Key_F3",
+   "midi": 53,
+   "note": "F3",
+   "solfege": "파",
+   "color": "white",
+   "white_index": 0,
+   "y": 0.23,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.23,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.23,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Fs3",
+   "midi": 54,
+   "note": "F#3",
+   "solfege": "파♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.22286,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.22286,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Gb3",
+   "contact": [
+    -0.17,
+    0.22286,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_G3",
+   "midi": 55,
+   "note": "G3",
+   "solfege": "솔",
+   "color": "white",
+   "white_index": 1,
+   "y": 0.21,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.21,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.21,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Gs3",
+   "midi": 56,
+   "note": "G#3",
+   "solfege": "솔♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.2,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.2,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Ab3",
+   "contact": [
+    -0.17,
+    0.2,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_A3",
+   "midi": 57,
+   "note": "A3",
+   "solfege": "라",
+   "color": "white",
+   "white_index": 2,
+   "y": 0.19,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.19,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.19,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_As3",
+   "midi": 58,
+   "note": "A#3",
+   "solfege": "라♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.17714,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.17714,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Bb3",
+   "contact": [
+    -0.17,
+    0.17714,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_B3",
+   "midi": 59,
+   "note": "B3",
+   "solfege": "시",
+   "color": "white",
+   "white_index": 3,
+   "y": 0.17,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.17,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.17,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_C4",
+   "midi": 60,
+   "note": "C4",
+   "solfege": "도",
+   "color": "white",
+   "white_index": 4,
+   "y": 0.15,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.15,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.15,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Cs4",
+   "midi": 61,
+   "note": "C#4",
+   "solfege": "도♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.142,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.142,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Db4",
+   "contact": [
+    -0.17,
+    0.142,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_D4",
+   "midi": 62,
+   "note": "D4",
+   "solfege": "레",
+   "color": "white",
+   "white_index": 5,
+   "y": 0.13,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.13,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.13,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Ds4",
+   "midi": 63,
+   "note": "D#4",
+   "solfege": "레♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.118,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.118,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Eb4",
+   "contact": [
+    -0.17,
+    0.118,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_E4",
+   "midi": 64,
+   "note": "E4",
+   "solfege": "미",
+   "color": "white",
+   "white_index": 6,
+   "y": 0.11,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.11,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.11,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_F4",
+   "midi": 65,
+   "note": "F4",
+   "solfege": "파",
+   "color": "white",
+   "white_index": 7,
+   "y": 0.09,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.09,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.09,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Fs4",
+   "midi": 66,
+   "note": "F#4",
+   "solfege": "파♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.08286,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.08286,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Gb4",
+   "contact": [
+    -0.17,
+    0.08286,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_G4",
+   "midi": 67,
+   "note": "G4",
+   "solfege": "솔",
+   "color": "white",
+   "white_index": 8,
+   "y": 0.07,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.07,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.07,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Gs4",
+   "midi": 68,
+   "note": "G#4",
+   "solfege": "솔♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.06,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.06,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Ab4",
+   "contact": [
+    -0.17,
+    0.06,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_A4",
+   "midi": 69,
+   "note": "A4",
+   "solfege": "라",
+   "color": "white",
+   "white_index": 9,
+   "y": 0.05,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.05,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.05,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_As4",
+   "midi": 70,
+   "note": "A#4",
+   "solfege": "라♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.03714,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.03714,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Bb4",
+   "contact": [
+    -0.17,
+    0.03714,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_B4",
+   "midi": 71,
+   "note": "B4",
+   "solfege": "시",
+   "color": "white",
+   "white_index": 10,
+   "y": 0.03,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.03,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.03,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_C5",
+   "midi": 72,
+   "note": "C5",
+   "solfege": "도",
+   "color": "white",
+   "white_index": 11,
+   "y": 0.01,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.01,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    0.01,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Cs5",
+   "midi": 73,
+   "note": "C#5",
+   "solfege": "도♯",
+   "color": "black",
+   "white_index": null,
+   "y": 0.002,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    0.002,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Db5",
+   "contact": [
+    -0.17,
+    0.002,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_D5",
+   "midi": 74,
+   "note": "D5",
+   "solfege": "레",
+   "color": "white",
+   "white_index": 12,
+   "y": -0.01,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.01,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.01,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Ds5",
+   "midi": 75,
+   "note": "D#5",
+   "solfege": "레♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.022,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.022,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Eb5",
+   "contact": [
+    -0.17,
+    -0.022,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_E5",
+   "midi": 76,
+   "note": "E5",
+   "solfege": "미",
+   "color": "white",
+   "white_index": 13,
+   "y": -0.03,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.03,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.03,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_F5",
+   "midi": 77,
+   "note": "F5",
+   "solfege": "파",
+   "color": "white",
+   "white_index": 14,
+   "y": -0.05,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.05,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.05,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Fs5",
+   "midi": 78,
+   "note": "F#5",
+   "solfege": "파♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.05714,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.05714,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Gb5",
+   "contact": [
+    -0.17,
+    -0.05714,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_G5",
+   "midi": 79,
+   "note": "G5",
+   "solfege": "솔",
+   "color": "white",
+   "white_index": 15,
+   "y": -0.07,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.07,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.07,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Gs5",
+   "midi": 80,
+   "note": "G#5",
+   "solfege": "솔♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.08,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.08,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Ab5",
+   "contact": [
+    -0.17,
+    -0.08,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_A5",
+   "midi": 81,
+   "note": "A5",
+   "solfege": "라",
+   "color": "white",
+   "white_index": 16,
+   "y": -0.09,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.09,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.09,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_As5",
+   "midi": 82,
+   "note": "A#5",
+   "solfege": "라♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.10286,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.10286,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Bb5",
+   "contact": [
+    -0.17,
+    -0.10286,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_B5",
+   "midi": 83,
+   "note": "B5",
+   "solfege": "시",
+   "color": "white",
+   "white_index": 17,
+   "y": -0.11,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.11,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.11,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_C6",
+   "midi": 84,
+   "note": "C6",
+   "solfege": "도",
+   "color": "white",
+   "white_index": 18,
+   "y": -0.13,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    26,
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.13,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.13,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Cs6",
+   "midi": 85,
+   "note": "C#6",
+   "solfege": "도♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.138,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.138,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Db6",
+   "contact": [
+    -0.17,
+    -0.138,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_D6",
+   "midi": 86,
+   "note": "D6",
+   "solfege": "레",
+   "color": "white",
+   "white_index": 19,
+   "y": -0.15,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.15,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.15,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Ds6",
+   "midi": 87,
+   "note": "D#6",
+   "solfege": "레♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.162,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.162,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Eb6",
+   "contact": [
+    -0.17,
+    -0.162,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_E6",
+   "midi": 88,
+   "note": "E6",
+   "solfege": "미",
+   "color": "white",
+   "white_index": 20,
+   "y": -0.17,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    34,
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.17,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.17,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_F6",
+   "midi": 89,
+   "note": "F6",
+   "solfege": "파",
+   "color": "white",
+   "white_index": 21,
+   "y": -0.19,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    37,
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.19,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.19,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Fs6",
+   "midi": 90,
+   "note": "F#6",
+   "solfege": "파♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.19714,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.19714,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Gb6",
+   "contact": [
+    -0.17,
+    -0.19714,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_G6",
+   "midi": 91,
+   "note": "G6",
+   "solfege": "솔",
+   "color": "white",
+   "white_index": 22,
+   "y": -0.21,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.21,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.21,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  },
+  {
+   "node": "Key_Gs6",
+   "midi": 92,
+   "note": "G#6",
+   "solfege": "솔♯",
+   "color": "black",
+   "white_index": null,
+   "y": -0.22,
+   "x_free": -0.185,
+   "x_grille": -0.12,
+   "top_z": 0.078,
+   "sizes": [
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.22,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": "Ab6",
+   "contact": [
+    -0.17,
+    -0.22,
+    0.078
+   ],
+   "dip_at_contact_mm": 2.93
+  },
+  {
+   "node": "Key_A6",
+   "midi": 93,
+   "note": "A6",
+   "solfege": "라",
+   "color": "white",
+   "white_index": 23,
+   "y": -0.23,
+   "x_free": -0.23,
+   "x_grille": -0.12,
+   "top_z": 0.07,
+   "sizes": [
+    41
+   ],
+   "pivot": [
+    -0.085,
+    -0.23,
+    0.063
+   ],
+   "press_axis": [
+    0,
+    1,
+    0
+   ],
+   "press_angle_rad": -0.03449,
+   "note_flat": null,
+   "contact": [
+    -0.2,
+    -0.23,
+    0.07
+   ],
+   "dip_at_contact_mm": 3.97
+  }
+ ],
+ "buttons": [
+  {
+   "node": "Btn_CB_m09",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "bass",
+   "sound": "Db",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.132,
+   "y": -0.16125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.16125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m08",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "bass",
+   "sound": "Ab",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.132,
+   "y": -0.14625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.14625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m07",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "bass",
+   "sound": "Eb",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.132,
+   "y": -0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m06",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "bass",
+   "sound": "Bb",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.132,
+   "y": -0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m05",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "bass",
+   "sound": "F",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.132,
+   "y": -0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m04",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "bass",
+   "sound": "C",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.132,
+   "y": -0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m03",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "bass",
+   "sound": "G",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": -0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m02",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "bass",
+   "sound": "D",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": -0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_m01",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": -1,
+   "column_root": "F",
+   "kind": "bass",
+   "sound": "A",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": -0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_c00",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 0,
+   "column_root": "C",
+   "kind": "bass",
+   "sound": "E",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": -0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p01",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 1,
+   "column_root": "G",
+   "kind": "bass",
+   "sound": "B",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": -0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    -0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p02",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 2,
+   "column_root": "D",
+   "kind": "bass",
+   "sound": "F#",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": 0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p03",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 3,
+   "column_root": "A",
+   "kind": "bass",
+   "sound": "C#",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": 0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p04",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 4,
+   "column_root": "E",
+   "kind": "bass",
+   "sound": "G#",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.132,
+   "y": 0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p05",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 5,
+   "column_root": "B",
+   "kind": "bass",
+   "sound": "D#",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.132,
+   "y": 0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p06",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "bass",
+   "sound": "A#",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.132,
+   "y": 0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p07",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "bass",
+   "sound": "F",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.132,
+   "y": 0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p08",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "bass",
+   "sound": "C",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.132,
+   "y": 0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p09",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "bass",
+   "sound": "G",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.132,
+   "y": 0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_CB_p10",
+   "row": "CB",
+   "row_ko": "카운터베이스",
+   "row_index": 0,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "bass",
+   "sound": "D",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.132,
+   "y": 0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.132,
+    0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m09",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "bass",
+   "sound": "Bbb",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1416,
+   "y": -0.15375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.15375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m08",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "bass",
+   "sound": "Fb",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1416,
+   "y": -0.13875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.13875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m07",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "bass",
+   "sound": "Cb",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1416,
+   "y": -0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m06",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "bass",
+   "sound": "Gb",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1416,
+   "y": -0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m05",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "bass",
+   "sound": "Db",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1416,
+   "y": -0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m04",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "bass",
+   "sound": "Ab",
+   "pitch_class": 8,
+   "mark": "dimple_Ab_E",
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1416,
+   "y": -0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m03",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "bass",
+   "sound": "Eb",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": -0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m02",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "bass",
+   "sound": "Bb",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": -0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_m01",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": -1,
+   "column_root": "F",
+   "kind": "bass",
+   "sound": "F",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": -0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_c00",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 0,
+   "column_root": "C",
+   "kind": "bass",
+   "sound": "C",
+   "pitch_class": 0,
+   "mark": "dimple_C",
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": -0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p01",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 1,
+   "column_root": "G",
+   "kind": "bass",
+   "sound": "G",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": -0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    -0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p02",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 2,
+   "column_root": "D",
+   "kind": "bass",
+   "sound": "D",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": 0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p03",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 3,
+   "column_root": "A",
+   "kind": "bass",
+   "sound": "A",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": 0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p04",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 4,
+   "column_root": "E",
+   "kind": "bass",
+   "sound": "E",
+   "pitch_class": 4,
+   "mark": "dimple_Ab_E",
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1416,
+   "y": 0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p05",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 5,
+   "column_root": "B",
+   "kind": "bass",
+   "sound": "B",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1416,
+   "y": 0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p06",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "bass",
+   "sound": "F#",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1416,
+   "y": 0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p07",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "bass",
+   "sound": "C#",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1416,
+   "y": 0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p08",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "bass",
+   "sound": "G#",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1416,
+   "y": 0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p09",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "bass",
+   "sound": "D#",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1416,
+   "y": 0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_FB_p10",
+   "row": "FB",
+   "row_ko": "기본베이스",
+   "row_index": 1,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "bass",
+   "sound": "A#",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1416,
+   "y": 0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1416,
+    0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m09",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "major",
+   "sound": "BbbM",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1512,
+   "y": -0.14625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.14625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m08",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "major",
+   "sound": "FbM",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1512,
+   "y": -0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m07",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "major",
+   "sound": "CbM",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1512,
+   "y": -0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m06",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "major",
+   "sound": "GbM",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1512,
+   "y": -0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m05",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "major",
+   "sound": "DbM",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1512,
+   "y": -0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m04",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "major",
+   "sound": "AbM",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1512,
+   "y": -0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m03",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "major",
+   "sound": "EbM",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": -0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m02",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "major",
+   "sound": "BbM",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": -0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_m01",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": -1,
+   "column_root": "F",
+   "kind": "major",
+   "sound": "FM",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": -0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_c00",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 0,
+   "column_root": "C",
+   "kind": "major",
+   "sound": "CM",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": -0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    -0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p01",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 1,
+   "column_root": "G",
+   "kind": "major",
+   "sound": "GM",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": 0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p02",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 2,
+   "column_root": "D",
+   "kind": "major",
+   "sound": "DM",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": 0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p03",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 3,
+   "column_root": "A",
+   "kind": "major",
+   "sound": "AM",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": 0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p04",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 4,
+   "column_root": "E",
+   "kind": "major",
+   "sound": "EM",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1512,
+   "y": 0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p05",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 5,
+   "column_root": "B",
+   "kind": "major",
+   "sound": "BM",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1512,
+   "y": 0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p06",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "major",
+   "sound": "F#M",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1512,
+   "y": 0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p07",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "major",
+   "sound": "C#M",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1512,
+   "y": 0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p08",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "major",
+   "sound": "G#M",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1512,
+   "y": 0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p09",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "major",
+   "sound": "D#M",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1512,
+   "y": 0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MAJ_p10",
+   "row": "MAJ",
+   "row_ko": "장화음",
+   "row_index": 2,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "major",
+   "sound": "A#M",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1512,
+   "y": 0.13875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1512,
+    0.13875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m09",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "minor",
+   "sound": "Bbbm",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1608,
+   "y": -0.13875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.13875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m08",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "minor",
+   "sound": "Fbm",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1608,
+   "y": -0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m07",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "minor",
+   "sound": "Cbm",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1608,
+   "y": -0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m06",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "minor",
+   "sound": "Gbm",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1608,
+   "y": -0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m05",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "minor",
+   "sound": "Dbm",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1608,
+   "y": -0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m04",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "minor",
+   "sound": "Abm",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1608,
+   "y": -0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m03",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "minor",
+   "sound": "Ebm",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": -0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m02",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "minor",
+   "sound": "Bbm",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": -0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_m01",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": -1,
+   "column_root": "F",
+   "kind": "minor",
+   "sound": "Fm",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": -0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_c00",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 0,
+   "column_root": "C",
+   "kind": "minor",
+   "sound": "Cm",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": -0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    -0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p01",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 1,
+   "column_root": "G",
+   "kind": "minor",
+   "sound": "Gm",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": 0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p02",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 2,
+   "column_root": "D",
+   "kind": "minor",
+   "sound": "Dm",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": 0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p03",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 3,
+   "column_root": "A",
+   "kind": "minor",
+   "sound": "Am",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": 0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p04",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 4,
+   "column_root": "E",
+   "kind": "minor",
+   "sound": "Em",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1608,
+   "y": 0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p05",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 5,
+   "column_root": "B",
+   "kind": "minor",
+   "sound": "Bm",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1608,
+   "y": 0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p06",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "minor",
+   "sound": "F#m",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1608,
+   "y": 0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p07",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "minor",
+   "sound": "C#m",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1608,
+   "y": 0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p08",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "minor",
+   "sound": "G#m",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1608,
+   "y": 0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p09",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "minor",
+   "sound": "D#m",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1608,
+   "y": 0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_MIN_p10",
+   "row": "MIN",
+   "row_ko": "단화음",
+   "row_index": 3,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "minor",
+   "sound": "A#m",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1608,
+   "y": 0.14625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1608,
+    0.14625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m09",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "dominant7",
+   "sound": "Bbb7",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1704,
+   "y": -0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m08",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "dominant7",
+   "sound": "Fb7",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1704,
+   "y": -0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m07",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "dominant7",
+   "sound": "Cb7",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1704,
+   "y": -0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m06",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "dominant7",
+   "sound": "Gb7",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1704,
+   "y": -0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m05",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "dominant7",
+   "sound": "Db7",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1704,
+   "y": -0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m04",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "dominant7",
+   "sound": "Ab7",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1704,
+   "y": -0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m03",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "dominant7",
+   "sound": "Eb7",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": -0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m02",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "dominant7",
+   "sound": "Bb7",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": -0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_m01",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": -1,
+   "column_root": "F",
+   "kind": "dominant7",
+   "sound": "F7",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": -0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    -0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_c00",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 0,
+   "column_root": "C",
+   "kind": "dominant7",
+   "sound": "C7",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": 0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p01",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 1,
+   "column_root": "G",
+   "kind": "dominant7",
+   "sound": "G7",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": 0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p02",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 2,
+   "column_root": "D",
+   "kind": "dominant7",
+   "sound": "D7",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": 0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p03",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 3,
+   "column_root": "A",
+   "kind": "dominant7",
+   "sound": "A7",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": 0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p04",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 4,
+   "column_root": "E",
+   "kind": "dominant7",
+   "sound": "E7",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60,
+    40
+   ],
+   "x": 0.1704,
+   "y": 0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p05",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 5,
+   "column_root": "B",
+   "kind": "dominant7",
+   "sound": "B7",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1704,
+   "y": 0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p06",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "dominant7",
+   "sound": "F#7",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [
+    100,
+    80,
+    60
+   ],
+   "x": 0.1704,
+   "y": 0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p07",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "dominant7",
+   "sound": "C#7",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1704,
+   "y": 0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p08",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "dominant7",
+   "sound": "G#7",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [
+    100,
+    80
+   ],
+   "x": 0.1704,
+   "y": 0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p09",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "dominant7",
+   "sound": "D#7",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1704,
+   "y": 0.13875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.13875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_SEV_p10",
+   "row": "SEV",
+   "row_ko": "7화음",
+   "row_index": 4,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "dominant7",
+   "sound": "A#7",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [
+    100
+   ],
+   "x": 0.1704,
+   "y": 0.15375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.1704,
+    0.15375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m09",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -9,
+   "column_root": "Bbb",
+   "kind": "diminished7",
+   "sound": "Bbbdim",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.12375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.12375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m08",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -8,
+   "column_root": "Fb",
+   "kind": "diminished7",
+   "sound": "Fbdim",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.10875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.10875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m07",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -7,
+   "column_root": "Cb",
+   "kind": "diminished7",
+   "sound": "Cbdim",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.09375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.09375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m06",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -6,
+   "column_root": "Gb",
+   "kind": "diminished7",
+   "sound": "Gbdim",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.07875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.07875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m05",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -5,
+   "column_root": "Db",
+   "kind": "diminished7",
+   "sound": "Dbdim",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.06375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.06375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m04",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -4,
+   "column_root": "Ab",
+   "kind": "diminished7",
+   "sound": "Abdim",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.04875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.04875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m03",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -3,
+   "column_root": "Eb",
+   "kind": "diminished7",
+   "sound": "Ebdim",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.03375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.03375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m02",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -2,
+   "column_root": "Bb",
+   "kind": "diminished7",
+   "sound": "Bbdim",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.01875,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.01875,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_m01",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": -1,
+   "column_root": "F",
+   "kind": "diminished7",
+   "sound": "Fdim",
+   "pitch_class": 5,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": -0.00375,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    -0.00375,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_c00",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 0,
+   "column_root": "C",
+   "kind": "diminished7",
+   "sound": "Cdim",
+   "pitch_class": 0,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.01125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.01125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p01",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 1,
+   "column_root": "G",
+   "kind": "diminished7",
+   "sound": "Gdim",
+   "pitch_class": 7,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.02625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.02625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p02",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 2,
+   "column_root": "D",
+   "kind": "diminished7",
+   "sound": "Ddim",
+   "pitch_class": 2,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.04125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.04125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p03",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 3,
+   "column_root": "A",
+   "kind": "diminished7",
+   "sound": "Adim",
+   "pitch_class": 9,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.05625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.05625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p04",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 4,
+   "column_root": "E",
+   "kind": "diminished7",
+   "sound": "Edim",
+   "pitch_class": 4,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72,
+    48
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.07125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.07125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p05",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 5,
+   "column_root": "B",
+   "kind": "diminished7",
+   "sound": "Bdim",
+   "pitch_class": 11,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.08625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.08625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p06",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 6,
+   "column_root": "F#",
+   "kind": "diminished7",
+   "sound": "F#dim",
+   "pitch_class": 6,
+   "mark": null,
+   "sizes": [
+    120,
+    96,
+    72
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.10125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.10125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p07",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 7,
+   "column_root": "C#",
+   "kind": "diminished7",
+   "sound": "C#dim",
+   "pitch_class": 1,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.11625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.11625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p08",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 8,
+   "column_root": "G#",
+   "kind": "diminished7",
+   "sound": "G#dim",
+   "pitch_class": 8,
+   "mark": null,
+   "sizes": [
+    120,
+    96
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.13125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.13125,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p09",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 9,
+   "column_root": "D#",
+   "kind": "diminished7",
+   "sound": "D#dim",
+   "pitch_class": 3,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.14625,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.14625,
+    0.099
+   ]
+  },
+  {
+   "node": "Btn_DIM_p10",
+   "row": "DIM",
+   "row_ko": "감7화음",
+   "row_index": 5,
+   "col": 10,
+   "column_root": "A#",
+   "kind": "diminished7",
+   "sound": "A#dim",
+   "pitch_class": 10,
+   "mark": null,
+   "sizes": [
+    120
+   ],
+   "sizes_5row": [],
+   "x": 0.18,
+   "y": 0.16125,
+   "board_z": 0.09,
+   "top_z": 0.099,
+   "press_dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 0.0045,
+   "contact": [
+    0.18,
+    0.16125,
+    0.099
+   ]
+  }
+ ]
+}

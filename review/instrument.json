@@ -1,0 +1,255 @@
+{
+  "layoutVersion": "1.1",
+  "models": [
+    {
+      "filename": "accordion_light.glb",
+      "bytes": 2527636,
+      "sha256": "32e7e79d8902b7d2777788c25e14933be121f8e8d61e8eb49a9bc4e44907976a",
+      "nodes": 215,
+      "drawnTriangles": 47848,
+      "keys": 41,
+      "buttons": 120,
+      "cameraNodes": 5,
+      "bellowsJoints": 18,
+      "animationChannels": 34,
+      "mechanics": {
+        "padTargetToSurface": {
+          "count": 161,
+          "maxMm": 0.21,
+          "node": "Btn_FB_c00"
+        },
+        "BassCaseMm": [
+          105.0,
+          486.0,
+          194.00001
+        ],
+        "TrebleCaseMm": [
+          120.0,
+          486.0,
+          194.00001
+        ],
+        "TrebleFrameMm": [
+          15.0,
+          486.05999,
+          194.06
+        ],
+        "BassFrameMm": [
+          15.0,
+          486.05999,
+          194.06
+        ],
+        "freeEdgeToBassCaseMm": 424.99999,
+        "tipDipMm": {
+          "white": [
+            5.004,
+            5.004
+          ],
+          "black": [
+            3.45426,
+            3.45426
+          ]
+        },
+        "contactDipMm": {
+          "white": [
+            3.96973,
+            3.96973
+          ],
+          "black": [
+            2.93999,
+            2.93999
+          ]
+        },
+        "buttonTravelMm": [
+          4.5,
+          4.5
+        ],
+        "dimpleCenterBelowRimMm": 0.21
+      },
+      "bellowsSamples": [
+        {
+          "t": 0.0,
+          "topMm": 59.9998,
+          "bottomMm": 59.9998,
+          "joint17Mm": [
+            74.9998,
+            -243.0,
+            0.0
+          ],
+          "minTriangleAreaMm2": 2.11424
+        },
+        {
+          "t": 0.25,
+          "topMm": 172.16946,
+          "bottomMm": 90.74615,
+          "joint17Mm": [
+            105.4636,
+            -250.15554,
+            0.0
+          ],
+          "minTriangleAreaMm2": 2.22054
+        },
+        {
+          "t": 0.5,
+          "topMm": 283.40868,
+          "bottomMm": 121.13677,
+          "joint17Mm": [
+            134.63039,
+            -262.04435,
+            0.0
+          ],
+          "minTriangleAreaMm2": 2.36138
+        },
+        {
+          "t": 0.75,
+          "topMm": 392.93398,
+          "bottomMm": 150.95817,
+          "joint17Mm": [
+            161.74538,
+            -278.41416,
+            0.0
+          ],
+          "minTriangleAreaMm2": 2.531
+        },
+        {
+          "t": 1.0,
+          "topMm": 499.97361,
+          "bottomMm": 180.00042,
+          "joint17Mm": [
+            186.1026,
+            -298.89322,
+            0.0
+          ],
+          "minTriangleAreaMm2": 2.72401
+        }
+      ]
+    },
+    {
+      "filename": "accordion.glb",
+      "bytes": 4920092,
+      "sha256": "9cfdec3b4c6071edd8e1b3c2176784da85ea267bbf6795f944fae5f0c96950f8",
+      "nodes": 215,
+      "drawnTriangles": 93136,
+      "keys": 41,
+      "buttons": 120,
+      "cameraNodes": 5,
+      "bellowsJoints": 18,
+      "animationChannels": 34,
+      "mechanics": {
+        "padTargetToSurface": {
+          "count": 161,
+          "maxMm": 0.21,
+          "node": "Btn_FB_c00"
+        },
+        "BassCaseMm": [
+          105.0,
+          486.0,
+          194.00001
+        ],
+        "TrebleCaseMm": [
+          120.0,
+          486.0,
+          194.00001
+        ],
+        "TrebleFrameMm": [
+          15.0,
+          486.05999,
+          194.06
+        ],
+        "BassFrameMm": [
+          15.0,
+          486.05999,
+          194.06
+        ],
+        "freeEdgeToBassCaseMm": 424.99999,
+        "tipDipMm": {
+          "white": [
+            5.004,
+            5.004
+          ],
+          "black": [
+            3.45426,
+            3.45426
+          ]
+        },
+        "contactDipMm": {
+          "white": [
+            3.96973,
+            3.96973
+          ],
+          "black": [
+            2.93999,
+            2.93999
+          ]
+        },
+        "buttonTravelMm": [
+          4.5,
+          4.5
+        ],
+        "dimpleCenterBelowRimMm": 0.21
+      },
+      "bellowsSamples": [
+        {
+          "t": 0.0,
+          "topMm": 59.9998,
+          "bottomMm": 59.9998,
+          "joint17Mm": [
+            74.9998,
+            -243.0,
+            0.0
+          ],
+          "minTriangleAreaMm2": 0.76627
+        },
+        {
+          "t": 0.25,
+          "topMm": 172.16946,
+          "bottomMm": 90.74615,
+          "joint17Mm": [
+            105.4636,
+            -250.15554,
+            0.0
+          ],
+          "minTriangleAreaMm2": 0.81508
+        },
+        {
+          "t": 0.5,
+          "topMm": 283.40868,
+          "bottomMm": 121.13677,
+          "joint17Mm": [
+            134.63039,
+            -262.04435,
+            0.0
+          ],
+          "minTriangleAreaMm2": 0.87894
+        },
+        {
+          "t": 0.75,
+          "topMm": 392.93398,
+          "bottomMm": 150.95817,
+          "joint17Mm": [
+            161.74538,
+            -278.41416,
+            0.0
+          ],
+          "minTriangleAreaMm2": 0.95481
+        },
+        {
+          "t": 1.0,
+          "topMm": 499.97361,
+          "bottomMm": 180.00042,
+          "joint17Mm": [
+            186.1026,
+            -298.89322,
+            0.0
+          ],
+          "minTriangleAreaMm2": 1.04009
+        }
+      ]
+    }
+  ],
+  "scope": "Body geometry and skin samples. Separate format validator and hand-contact reports required.",
+  "limitations": [
+    "Width excludes straps and fittings. The original 431 mm value remains unverified.",
+    "BellowsSkin has an identity ancestor. Keep Accordion at identity.",
+    "Positive triangle areas do not establish absence of arbitrary interpenetration."
+  ]
+}

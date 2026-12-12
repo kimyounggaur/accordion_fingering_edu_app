@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "name": "lazy body GLB, correct key/counterbass view, WebGL loss, UI preserved",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP 404 model failure remains on the same step",
+      "status": "pass"
+    },
+    {
+      "name": "wrong manifest data fingerprint prevents model download",
+      "status": "pass"
+    },
+    {
+      "name": "unapproved combined/free hand motion is SVG",
+      "status": "pass"
+    },
+    {
+      "name": "cancelled slow 3D response cannot replace selected 2D mode",
+      "status": "pass"
+    },
+    {
+      "name": "automatic mode honors anatomical hold",
+      "status": "pass"
+    },
+    {
+      "name": "all mechanically checked original single-hand previews render",
+      "status": "pass"
+    },
+    {
+      "name": "no unhandled page errors",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,104 @@
+{
+  "glb/accordion.glb": {
+    "sha256": "9cfdec3b4c6071edd8e1b3c2176784da85ea267bbf6795f944fae5f0c96950f8",
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/21"
+      }
+    ]
+  },
+  "glb/accordion_hands.glb": {
+    "sha256": "a98831bc2a251ba4d8bb740dd9510c5060f267248f5527ddcb75ca7646a9837f",
+    "errors": 0,
+    "warnings": 3,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/21"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/241"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/268"
+      }
+    ]
+  },
+  "glb/accordion_hands_light.glb": {
+    "sha256": "298160c236d60c73495f145cf2ec77376e59b34ae7b6829b35085b81eb623daa",
+    "errors": 0,
+    "warnings": 3,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/21"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/241"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/268"
+      }
+    ]
+  },
+  "glb/accordion_light.glb": {
+    "sha256": "32e7e79d8902b7d2777788c25e14933be121f8e8d61e8eb49a9bc4e44907976a",
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/21"
+      }
+    ]
+  },
+  "glb/hand_left.glb": {
+    "sha256": "886fc3015c642e80409b1ae20f793f54bf3dc380fd9dce5a3068256b80d6c515",
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/26"
+      }
+    ]
+  },
+  "glb/hand_right.glb": {
+    "sha256": "85f6e5fd3287cae511ff07ca02251719a1cc22c07b28414252dcd7689e3c00fe",
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/26"
+      }
+    ]
+  }
+}

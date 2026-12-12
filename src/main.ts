@@ -11,8 +11,17 @@ import {
   titles,
   resolve,
   Note,
+  buttons,
+  buttonAvailable,
+  type Range,
 } from "./music";
 import { artwork, draw, startPose, initDetails } from "./scene";
+import {
+  timing,
+  svgTime,
+  clipSeconds,
+  LogicalClock,
+} from "./playback/timeline";
 import * as audio from "./audio";
 import { icon, icons } from "./icons";
 const el = (id: string) => document.getElementById(id)!;
@@ -65,6 +74,14 @@ let lesson = "free",
   zoom = "all",
   speed = 1,
   front = false;
+const isLeft = (id: string) => id.startsWith("L-");
+let range: Range = { treble: 41, bass: 120 },
+  standing = false,
+  replayOnly = false,
+  completionText = "",
+  blocked = "",
+  leftBefore = "L-C",
+  lastRight = { lesson: "free", mode: "match", oct: 4, sharp: false };
 let note = resolve(60),
   time = 980,
   spread = 0.34,
@@ -80,14 +97,49 @@ let playing = false,
   scheduled = false,
   completed = false;
 let contactTimer = 0;
-let previousAudio = false,
-  wallStart = 0,
-  audioStart = 0;
+const clock = new LogicalClock();
+const resetClock = () =>
+  clock.reset(audio.clock(), performance.now(), !!audio.ready());
+let directSince = 0;
 const owners = new Map<string, number>();
 const steps = () => lessons[lesson];
 const single = () => select("profile").selectedIndex === 1;
-const resolveAt = (midi: number) =>
-  resolve(midi, mode, lesson, index, single(), input("rest").checked);
+const resolveAt = (midi: number | null) =>
+  resolve(midi, mode, lesson, index, single(), input("rest").checked, range);
+const t = () => timing(note.clip);
+function available(m: number, fallback = false) {
+  try {
+    resolve(
+      m,
+      mode === "back" ? "match" : mode,
+      "free",
+      0,
+      single(),
+      false,
+      range,
+    );
+    return true;
+  } catch (e) {
+    return fallback && (e as { code?: string }).code === "BASS_OUTSIDE";
+  }
+}
+function safeResolve(m: number | null) {
+  try {
+    blocked = "";
+    el("listenMelody").hidden = true;
+    return resolveAt(m);
+  } catch (e) {
+    blocked = (e as Error).message;
+    label("hint", blocked);
+    const b = btn("listenMelody");
+    b.hidden = (e as { code?: string }).code !== "BASS_OUTSIDE";
+    b.dataset.midi = String(m ?? "");
+    return null;
+  }
+}
+const normalize = (s: string) => s.replace(/#/g, "♯").replace(/b/g, "♭");
+const currentMidi = () =>
+  isLeft(lesson) ? null : (steps()[index]?.midi ?? note.midi ?? 60);
 const reduced = () => input("reduce").checked;
 function soundIcon() {
   const blocked = !audio.ready() && !audio.muted && playing;
@@ -110,13 +162,23 @@ function enable() {
     if (!audio.ready()) {
       audio.stop();
       scheduled = false;
-    }
+    } else if (playing && !paused) schedule();
   });
   gain();
 }
 function paint() {
-  draw(note, time, spread, zoom, front, reduced(), cross);
-  const sounding = playing && !paused && time >= 350 && time < 800;
+  const raw =
+    standing || (direct && owners.size && time >= t().sound) ? 500 : time;
+  draw(note, svgTime(raw, !!note.clip), spread, zoom, front, reduced(), cross, {
+    range,
+    clipTime: note.clip ? clipSeconds(note.index + 1, raw) : null,
+    playing,
+    paused,
+    standing,
+    direction,
+  });
+  const sounding =
+    playing && !paused && !standing && time >= t().sound && time < t().release;
   document
     .querySelector(".right")!
     .classList.toggle("active", sounding && !note.rest);
@@ -141,32 +203,44 @@ function paint() {
       ? note.register === 16
         ? "저음 16′"
         : "준비"
-      : time < 300
+      : time < t().contact
         ? "손 이동"
-        : time < 350
+        : time < t().sound
           ? "접촉"
           : time < 800
             ? "누름 유지"
             : "해제";
   label(
     "phase",
-    playing ? phase + (paused ? " · 멈춤" : direction > 0 ? " ↔" : " →←") : "",
+    standing
+      ? "정지 자세 · 무음"
+      : playing
+        ? phase + (paused ? " · 멈춤" : direction > 0 ? " ↔" : " →←")
+        : "",
   );
 }
 function describe() {
   const m = note.midi,
-    pc = m % 12;
-  label("note", names[pc]);
-  label("pitch", pitch(m) + (black(m) ? " / " + pitch(m, true) : ""));
+    b = note.bass,
+    spell = normalize(note.spelling);
+  label("note", note.solfege);
+  label(
+    "pitch",
+    m === null
+      ? normalize(b?.sound ?? "")
+      : black(m)
+        ? spell + " / " + (spell.includes("♭") ? pitch(m) : pitch(m, true))
+        : pitch(m),
+  );
   label(
     "actual",
-    "들리는 음 " +
-      pitch(m) +
-      (black(m) ? " · " + flatNames[pc] : " · " + band(m) + " 음역"),
+    m === null
+      ? "들리는 음 " + normalize(b?.sound ?? "")
+      : "들리는 음 " + spell + " · " + band(m) + " 음역",
   );
   label(
     "physical",
-    note.rest
+    note.rest || !note.key
       ? "오른손 쉼"
       : "건반 " + pitch(note.key.midi) + " · " + note.register + "′",
   );
@@ -174,29 +248,39 @@ function describe() {
     "right",
     note.rest ? "쉼" : fingers[note.finger] + " " + note.finger + "번",
   );
-  label(
-    "left",
-    note.bass ? fingers[note.left] + " " + note.left + "번" : "벨로즈",
-  );
+  label("left", b ? fingers[note.left] + " " + note.left + "번" : "벨로즈");
   label(
     "key",
-    note.rest
-      ? "반주만 연주"
+    note.rest || !note.key
+      ? "왼손만 연주"
       : pitch(note.key.midi) + (note.key.dark ? " 검은건반" : " 흰건반"),
   );
   label(
     "bass",
-    note.bass
-      ? letters[note.bass.pc] + (note.chord ? " 장화음" : " 기본 베이스")
+    b
+      ? normalize(b.sound) +
+          " · " +
+          b.row_ko +
+          " · " +
+          normalize(b.column_root) +
+          "열 (" +
+          b.col +
+          ")"
       : "버튼 쉬기",
   );
   label(
     "source",
     note.source +
       " · " +
-      (steps()[note.index]?.evidence === "derived"
+      (note.step.evidence === "derived"
         ? "상행 역순 예시"
-        : titles[note.lesson]),
+        : note.step.evidence === "source"
+          ? "교본 표기 기반"
+          : "교육용 예시") +
+      (note.step.leftSource === "왼손 교육용 대응"
+        ? " · 왼손 교육용 대응"
+        : "") +
+      " · 실기자 감수 전",
   );
   el("scene").setAttribute(
     "aria-label",
@@ -214,29 +298,45 @@ function updateControls() {
     icon(auto ? "pause" : "play") + (auto ? "중지" : "이어 보기");
   btn("prev").disabled = steps().length
     ? note.index === 0
-    : note.midi <= (single() ? 53 : 48);
+    : (note.midi ?? 60) <= (single() ? 53 : 48);
   btn("next").disabled = steps().length
     ? note.index === steps().length - 1
-    : note.midi >= 83;
+    : (note.midi ?? 60) >= 83;
   active("oct", oct);
   active("zoom", zoom);
   active("speed", speed);
   active("style", live ? "live" : "demo");
   btn("sharp").setAttribute("aria-pressed", String(sharp));
+  btn("still").setAttribute("aria-pressed", String(standing));
+  btn("still").textContent = standing ? "정지 해제" : "정지 보기";
   soundIcon();
 }
 function pad() {
+  const left = isLeft(lesson);
+  if (left && el("leftInput").hidden) lastGoal = "";
+  document.body.dataset.mode = mode;
+  for (const id of ["digits", "oct", "sharp"]) el(id).hidden = left;
+  el("leftInput").hidden = !left;
+  if (left) {
+    boardGoal();
+    updateControls();
+    return;
+  }
   groups("digits").forEach((button, i) => {
     const m = target(i + 1, oct, sharp),
-      disabled = m === null || (single() && m < 53);
+      disabled = m === null || !available(m, true);
     button.disabled = disabled;
-    const text = m ? names[m % 12] : "—";
+    const text = m
+      ? steps()[index]?.midi === m
+        ? steps()[index].solfege
+        : names[m % 12]
+      : "—";
     button.innerHTML = "<b>" + (i + 1) + "</b><span>" + text + "</span>";
     button.title =
       m === null
         ? "미–파와 시–도 사이에는 검은건반이 없습니다."
         : disabled
-          ? "이 설정의 최저 실음은 F3입니다."
+          ? "이 악기 범위에서는 연주할 수 없는 음이에요."
           : i +
             1 +
             " " +
@@ -257,12 +357,40 @@ function pad() {
   updateControls();
 }
 function hint() {
+  if (blocked) {
+    label("hint", blocked);
+    return;
+  }
   const current = steps()[index];
+  if (isLeft(lesson) && current) {
+    const b = buttons.find((x) => x.node === current.node)!;
+    label(
+      "hint",
+      completed
+        ? completionText + " · 다시 시작할 수 있어요"
+        : index +
+            1 +
+            " / " +
+            steps().length +
+            "　목표 " +
+            normalize(b.column_root) +
+            "열 " +
+            b.row_ko +
+            " " +
+            normalize(b.sound) +
+            " · " +
+            fingers[current.finger] +
+            " " +
+            current.finger +
+            "번",
+    );
+    return;
+  }
   label(
     "hint",
     current
       ? completed
-        ? "연습 완료 · 다시 시작할 수 있어요"
+        ? completionText + " · 다시 시작할 수 있어요"
         : index +
           1 +
           " / " +
@@ -271,11 +399,11 @@ function hint() {
           current.spelling +
           (mode === "back" ? (index ? " · C 장화음" : " · C 베이스") : "") +
           "　현재 " +
-          pitch(note.midi)
+          (note.midi === null ? normalize(note.spelling) : pitch(note.midi))
       : sharp
         ? "3 미와 7 시에는 검은건반이 없어요."
         : single() && oct === 3
-          ? "이 설정의 최저 실음은 F3입니다."
+          ? "이 악기 범위에서는 연주할 수 없는 음이에요."
           : live
             ? "숫자를 누르고 있는 동안 연주합니다."
             : run <= 1
@@ -283,7 +411,8 @@ function hint() {
               : "숫자 1~7로 원하는 음을 선택하세요.",
   );
 }
-function sync(m: number) {
+function sync(m: number | null) {
+  if (m === null) return;
   oct = octave(m);
   sharp = black(m);
 }
@@ -294,73 +423,69 @@ function stop() {
   audio.stop();
   owners.clear();
   playing = paused = auto = direct = scheduled = false;
-  time = 980;
+  time = t().end;
+  standing = false;
   cross = false;
   paint();
   pad();
 }
 function schedule() {
   if (
+    !playing ||
+    standing ||
     scheduled ||
-    (direct && time < 350) ||
+    (direct && !owners.size) ||
     !audio.ready() ||
     audio.muted ||
     time >= 800 ||
     paused ||
-    (input("step").checked && time < 350 && !direct)
+    (input("step").checked && time < t().sound && !direct)
   )
     return;
   const rate = direct ? 1 : speed;
   audio.start(
     note,
-    (350 - time) / rate,
-    direct ? Infinity : (800 - Math.max(350, time)) / rate,
+    direct
+      ? Math.max(0, 50 - (performance.now() - directSince))
+      : (t().sound - time) / rate,
+    direct ? Infinity : (800 - Math.max(t().sound, time)) / rate,
+    run,
   );
   scheduled = true;
 }
 function tick() {
   if (!playing || paused) return;
-  const now = audio.clock(),
-    ready = audio.ready();
-  const wall = performance.now();
-  if (previousAudio !== ready) {
-    wallStart = wall;
-    audioStart = now;
-  }
-  const drift = wall - wallStart - (now - audioStart);
-  const fallback = direct || Math.abs(drift) > 65;
-  const elapsed = Math.max(0, fallback ? wall - wallStart : now - audioStart);
-  if (fallback) {
-    if (!direct && scheduled && time < 350) {
-      audio.stop();
-      scheduled = false;
-    }
-    audioStart = now;
-    wallStart = wall;
-  } else {
-    wallStart += elapsed;
-    audioStart = now;
-  }
-  previousAudio = ready;
+  const elapsed = clock.advance(
+    audio.clock(),
+    performance.now(),
+    !!audio.ready(),
+  );
   const before = time;
   if (direct && owners.size)
-    time = Math.min(799, time + elapsed * (time < 350 ? 7 : 1));
-  else time = Math.min(980, time + elapsed * (direct ? 2 : speed));
+    time = Math.min(
+      t().sound,
+      Math.max(time, ((performance.now() - directSince) / 50) * t().sound),
+    );
+  else time += elapsed * (direct ? 2 : speed);
   const mark =
     !direct && input("step").checked
-      ? [100, 300, 350, 800].find((p) => before < p && time >= p)
+      ? t().marks.find((p) => before < p && time >= p)
       : undefined;
-  if (mark) time = mark;
-  if (time >= 350 && before < 800) {
+  if (mark !== undefined) time = mark;
+  if (time >= t().sound && before < 800) {
     spread = Math.max(
       0.07,
       Math.min(
         0.93,
         spread +
           direction *
-            Math.min(elapsed, 60) *
-            (direct ? 0.0002 : 0.000125) *
-            speed,
+            (direct
+              ? Math.min(elapsed, 60)
+              : Math.max(
+                  0,
+                  Math.min(time, 800) - Math.max(before, t().sound),
+                )) *
+            (direct ? 0.0002 : 0.000125),
       ),
     );
     if (
@@ -372,25 +497,32 @@ function tick() {
       audio.reverse();
     }
   }
+  const duration =
+    t().end + (auto && note.clip && index === steps().length - 1 ? 1000 : 0);
+  const overshoot = Math.max(0, time - duration);
+  time = Math.min(time, duration);
   paint();
-  if (mark) {
+  if (mark !== undefined) {
     pause();
     return;
   }
   schedule();
-  if (time >= 980) {
+  if (time >= duration) {
     playing = false;
     audio.stop();
     owners.clear();
-    if (steps().length) {
+    if (steps().length && !replayOnly) {
       if (index < steps().length - 1) {
         index++;
         sync(steps()[index].midi);
         if (auto) {
-          demoStep();
+          demoStep(overshoot);
           return;
         }
-      } else completed = true;
+      } else {
+        completed = true;
+        completionText = auto ? "시범 완료" : "따라 하기 완료";
+      }
     }
     auto = false;
     paint();
@@ -400,7 +532,7 @@ function tick() {
   }
   frame = requestAnimationFrame(tick);
 }
-function play(next: Note, owner = "") {
+function play(next: Note, owner = "", offset = 0) {
   clearTimeout(contactTimer);
   cancelAnimationFrame(frame);
   audio.stop();
@@ -410,9 +542,7 @@ function play(next: Note, owner = "") {
     next.lesson === note.lesson &&
     next.index === note.index + 1 &&
     next.finger === 1 &&
-    [3, 4].includes(note.finger) &&
-    next.lesson.startsWith("S-") &&
-    !next.lesson.endsWith("down");
+    !!next.right?.thumbUnder;
   startPose();
   note = next;
   direct = !!owner;
@@ -420,18 +550,18 @@ function play(next: Note, owner = "") {
   if (lesson.startsWith("S-") && index === 0)
     direction = lesson.endsWith("down") ? -1 : 1;
   playing = true;
-  time = 0;
+  standing = false;
+  time = auto && index === 0 && next.clip ? -1000 : offset;
   scheduled = paused = completed = false;
+  directSince = performance.now();
+  resetClock();
   enable();
-  audioStart = audio.clock();
-  wallStart = performance.now();
-  previousAudio = audio.ready();
   if (direct) {
     // The audio gate must remain responsive even on throttled displays.
     const generation = run;
     contactTimer = window.setTimeout(() => {
-      if (run !== generation || !owners.size || time >= 350) return;
-      time = 350;
+      if (run !== generation || !owners.size || time >= t().sound) return;
+      time = t().sound;
       paint();
       schedule();
     }, 50);
@@ -440,7 +570,11 @@ function play(next: Note, owner = "") {
   paint();
   pad();
   hint();
-  if (!direct) schedule();
+  if (!direct && next.clip && input("step").checked && time === 0) {
+    pause();
+    return;
+  }
+  schedule();
   frame = requestAnimationFrame(tick);
 }
 function pause() {
@@ -451,32 +585,43 @@ function pause() {
   scheduled = false;
   if (!paused) {
     enable();
-    audioStart = audio.clock();
-    wallStart = performance.now();
-    previousAudio = audio.ready();
+    resetClock();
     schedule();
     frame = requestAnimationFrame(tick);
   }
   updateControls();
   paint();
 }
-function demoStep() {
-  const m = steps()[index]?.midi ?? note.midi;
+function demoStep(offset = 0) {
+  const m = currentMidi();
   sync(m);
-  play(resolveAt(m));
+  const next = safeResolve(m);
+  if (next) play(next, "", offset);
+  else {
+    stop();
+    label("hint", blocked);
+  }
 }
 function choose(n: number, owner = "", o = oct, acc = sharp) {
   const m = target(n, o, acc);
-  if (!m || (single() && m < 53)) {
+  if (isLeft(lesson)) return;
+  blocked = "";
+  el("listenMelody").hidden = true;
+  if (m === null) {
     label(
       "hint",
       m
-        ? "이 설정의 최저 실음은 F3입니다."
+        ? "이 악기 범위에서는 연주할 수 없는 음이에요."
         : "미–파와 시–도 사이에는 검은건반이 없어요.",
     );
     return;
   }
-  if (owner && direct && owners.size && note.midi === m) {
+  if (
+    owner &&
+    direct &&
+    owners.size &&
+    (note.midi ?? steps()[note.index]?.midi) === m
+  ) {
     owners.set(owner, run);
     return;
   }
@@ -486,7 +631,7 @@ function choose(n: number, owner = "", o = oct, acc = sharp) {
     sync(steps()[0].midi);
     pad();
   }
-  if (playing && time >= 350 && steps()[index + 1]?.midi === m) index++;
+  if (playing && steps().length && !auto && !replayOnly) return;
   if (steps().length && steps()[index].midi !== m) {
     label(
       "hint",
@@ -495,36 +640,43 @@ function choose(n: number, owner = "", o = oct, acc = sharp) {
     return;
   }
   auto = false;
-  play(resolveAt(m), owner);
+  replayOnly = false;
+  const next = safeResolve(m);
+  if (next) play(next, owner);
 }
 function release(id: string) {
   if (owners.get(id) !== run) return;
   owners.delete(id);
   if (owners.size) return;
   audio.stop();
-  if (time < 350) {
+  if (time < t().sound && performance.now() - directSince < 50) {
     stop();
     return;
   }
   clearTimeout(contactTimer);
   time = 800;
-  wallStart = performance.now();
-  audioStart = audio.clock();
+  resetClock();
   groups("digits").forEach((b) => b.classList.remove("playing"));
+  if (isLeft(lesson)) boardGoal();
   paint();
 }
 function navigate(delta: number) {
   auto = false;
   if (steps().length) {
     index = Math.min(steps().length - 1, Math.max(0, note.index + delta));
-    demoStep();
+    replayOnly = true;
+    if (standing) showStill();
+    else demoStep();
   } else {
-    const m = Math.max(single() ? 53 : 48, Math.min(83, note.midi + delta));
+    let m = (note.midi ?? 60) + delta;
+    while (m >= 48 && m <= 83 && !available(m)) m += delta;
+    if (m < 48 || m > 83) return;
     sync(m);
-    play(resolveAt(m));
+    const next = safeResolve(m);
+    if (next) play(next);
   }
 }
-function resetLesson() {
+function resetLesson(preserveFreeRange = false) {
   stop();
   completed = false;
   index = 0;
@@ -533,27 +685,61 @@ function resetLesson() {
     select("lesson").value = lesson;
     label("hint", "세 옥타브 비교에는 16′가 필요합니다.");
   }
-  const m = steps()[0]?.midi ?? 60;
-  sync(m);
-  note = resolveAt(m);
+  const m = isLeft(lesson) ? null : (steps()[0]?.midi ?? 60);
+  if (!preserveFreeRange || lesson !== "free") sync(m);
+  const next = safeResolve(m);
+  if (next) note = next;
+  // Show a silent melody posture when the only unavailable target is bass.
+  else if (mode === "match") {
+    try {
+      note = resolve(m, "melody", lesson, index, single(), false, range);
+    } catch {}
+  }
+  time = t().end;
   describe();
   pad();
   paint();
   hint();
 }
 select("lesson").onchange = () => {
-  lesson = select("lesson").value;
-  if (["B-C", "W-C"].includes(lesson)) mode = "back";
-  else if (mode === "back" || lesson === "M-C") mode = "match";
+  const wasLeft = isLeft(lesson);
+  const next = select("lesson").value;
+  if (isLeft(next) && !isLeft(lesson)) lastRight = { lesson, mode, oct, sharp };
+  if (!isLeft(next) && isLeft(lesson)) {
+    leftBefore = lesson;
+    mode = lastRight.mode;
+    oct = lastRight.oct;
+    sharp = lastRight.sharp;
+  }
+  lesson = next;
+  if (isLeft(lesson)) {
+    mode = "left";
+    leftBefore = lesson;
+  } else if (["B-C", "W-C"].includes(lesson)) mode = "back";
+  else if (mode === "back" || mode === "left" || lesson === "M-C")
+    mode = "match";
   select("mode").value = mode;
-  resetLesson();
+  resetLesson(wasLeft && !isLeft(lesson));
 };
 select("mode").onchange = () => {
-  mode = select("mode").value;
+  const wasLeft = isLeft(lesson);
+  const next = select("mode").value;
+  if (next === "left") {
+    select("lesson").value = leftBefore;
+    select("lesson").dispatchEvent(new Event("change"));
+    return;
+  }
+  if (isLeft(lesson)) {
+    leftBefore = lesson;
+    lesson = lastRight.lesson;
+    oct = lastRight.oct;
+    sharp = lastRight.sharp;
+  }
+  mode = next;
   if (mode === "back") lesson = "W-C";
   else if (["W-C", "B-C"].includes(lesson)) lesson = "free";
   select("lesson").value = lesson;
-  resetLesson();
+  resetLesson(wasLeft);
 };
 segment("style", (s) => {
   stop();
@@ -562,12 +748,15 @@ segment("style", (s) => {
   hint();
 });
 segment("speed", (s) => {
-  speed = +s;
   if (playing && !paused && !direct) {
+    time +=
+      clock.advance(audio.clock(), performance.now(), !!audio.ready()) * speed;
     audio.stop();
     scheduled = false;
-    schedule();
   }
+  speed = +s;
+  resetClock();
+  schedule();
   updateControls();
 });
 segment("oct", (s) => {
@@ -594,6 +783,15 @@ on("view", () => {
   btn("view").innerHTML = icon("eye") + (front ? "교사 정면" : "연주자 시점");
   paint();
 });
+// Explicit 3D lesson selection uses the visible teacher-side camera.
+// Returning to player view deliberately restores the familiar SVG layout.
+el("rendererMode").addEventListener("change", () => {
+  if (select("rendererMode").value === "3d" && !front && zoom === "all") {
+    front = true;
+    btn("view").innerHTML = icon("eye") + "교사 정면";
+    paint();
+  }
+});
 on("expand", async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -607,6 +805,7 @@ on("next", () => navigate(1));
 on("pause", pause);
 on("replay", () => {
   auto = false;
+  replayOnly = true;
   index = note.index;
   sync(note.midi);
   play(note);
@@ -618,6 +817,7 @@ on("auto", () => {
   }
   if (completed) index = 0;
   auto = true;
+  replayOnly = false;
   demoStep();
 });
 on("sound", () => {
@@ -639,11 +839,14 @@ select("profile").onchange = () => {
     single();
   resetLesson();
 };
-input("rest").onchange = resetLesson;
+input("rest").onchange = () => resetLesson();
 input("treble").oninput = input("low").oninput = gain;
 input("reduce").onchange = paint;
 on("reset", () => {
   select("profile").selectedIndex = 0;
+  range = { treble: 41, bass: 120 };
+  select("trebleSize").value = "41";
+  select("bassSize").value = "120";
   select("lesson").querySelector<HTMLOptionElement>('[value="M-C"]')!.disabled =
     false;
   input("treble").value = "75";
@@ -656,6 +859,8 @@ on("reset", () => {
   speed = 1;
   zoom = "all";
   if (front) btn("view").click();
+  select("rendererMode").value = "auto";
+  el("rendererMode").dispatchEvent(new Event("change"));
   resetLesson();
 });
 colors.forEach((c, i) => {
@@ -669,7 +874,9 @@ colors.forEach((c, i) => {
   };
   b.onpointerdown = (e) => {
     if (live && e.button === 0) {
-      b.setPointerCapture(e.pointerId);
+      try {
+        b.setPointerCapture(e.pointerId);
+      } catch {}
       choose(n, "p" + e.pointerId);
     }
   };
@@ -677,6 +884,12 @@ colors.forEach((c, i) => {
     b.onpointercancel =
     b.onlostpointercapture =
       (e) => release("p" + e.pointerId);
+  b.onkeyup = (e) => {
+    if (live && ["Space", "Enter"].includes(e.code)) {
+      e.preventDefault();
+      release(e.code);
+    }
+  };
   b.onkeydown = (e) => {
     if (live && ["Space", "Enter"].includes(e.code)) {
       e.preventDefault();
@@ -686,6 +899,7 @@ colors.forEach((c, i) => {
 });
 window.addEventListener("keydown", (e) => {
   if (
+    isLeft(lesson) ||
     e.repeat ||
     e.metaKey ||
     e.getModifierState("AltGraph") ||
@@ -693,7 +907,7 @@ window.addEventListener("keydown", (e) => {
     (e.ctrlKey && e.shiftKey) ||
     document.querySelector("dialog[open]") ||
     (e.target instanceof HTMLElement &&
-      e.target.closest("input,textarea,[contenteditable=true]"))
+      e.target.closest("input,textarea,select,[contenteditable=true]"))
   )
     return;
   const match = e.code.match(/^(Digit|Numpad)([1-7])$/);
@@ -712,4 +926,273 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
 window.addEventListener("pagehide", stop);
-resetLesson();
+
+// Accessible expanded button board. The answer is always the exact row/column node.
+let currentBoardRange = 0,
+  lastGoal = ""; // hoisted setup below must precede initial pad
+function boardGoal() {
+  const board = el("bassBoard");
+  if (currentBoardRange !== range.bass) {
+    currentBoardRange = range.bass;
+    lastGoal = "";
+    board.replaceChildren();
+    const grid = document.createElement("div");
+    grid.className = "bass-grid";
+    const visible = buttons.filter((b) => buttonAvailable(b, range));
+    const rows = [...new Set(visible.map((b) => b.row))].sort((a, b) => b - a);
+    const cols = [...new Set(visible.map((b) => b.col))].sort((a, b) => b - a);
+    grid.style.gridTemplateColumns =
+      "40px repeat(" + rows.length + ", minmax(44px, 1fr))";
+    const cell = (title: string, kind: string) => {
+      const div = document.createElement("div");
+      div.className = kind;
+      div.textContent = title;
+      grid.append(div);
+    };
+    cell("열", "bass-col-head");
+    for (const r of rows)
+      cell(visible.find((b) => b.row === r)!.row_ko, "bass-col-head");
+    for (const c of cols) {
+      const root = visible.find((b) => b.row === 1 && b.col === c)!;
+      cell(
+        normalize(root.column_root) + " " + (c > 0 ? "+" : "") + c,
+        "bass-root",
+      );
+      for (const r of rows) {
+        const item = visible.find((b) => b.row === r && b.col === c)!;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.node = item.node;
+        b.dataset.row = item.rowCode;
+        b.dataset.ri = String(r);
+        b.dataset.col = String(c);
+        b.tabIndex = -1;
+        const title = document.createElement("b"),
+          subtitle = document.createElement("small");
+        title.textContent = normalize(item.sound) + (item.mark ? " •" : "");
+        subtitle.textContent = item.row_ko;
+        b.append(title, subtitle);
+        b.title =
+          normalize(item.column_root) +
+          "열 " +
+          item.row_ko +
+          " " +
+          normalize(item.sound);
+        b.setAttribute("aria-label", b.title + " " + c + "열");
+        b.onclick = (e) => {
+          if (!live || e.detail === 0) chooseBass(item.node);
+        };
+        b.onpointerdown = (e) => {
+          if (live && e.button === 0) {
+            try {
+              b.setPointerCapture(e.pointerId);
+            } catch {}
+            chooseBass(item.node, "p" + e.pointerId);
+          }
+        };
+        b.onpointerup =
+          b.onpointercancel =
+          b.onlostpointercapture =
+            (e) => release("p" + e.pointerId);
+        b.onkeydown = (e) => {
+          if (e.code === "Space" || e.code === "Enter") {
+            if (live) {
+              e.preventDefault();
+              if (!e.repeat) chooseBass(item.node, e.code);
+            }
+            return;
+          }
+          const delta: Record<string, [number, number]> = {
+            ArrowLeft: [1, 0],
+            ArrowRight: [-1, 0],
+            ArrowUp: [0, 1],
+            ArrowDown: [0, -1],
+          };
+          if (delta[e.key]) {
+            e.preventDefault();
+            const [dr, dc] = delta[e.key];
+            board
+              .querySelector<HTMLButtonElement>(
+                '[data-ri="' + (r + dr) + '"][data-col="' + (c + dc) + '"]',
+              )
+              ?.focus();
+          }
+        };
+        b.onkeyup = (e) => {
+          if (live && ["Space", "Enter"].includes(e.code)) {
+            e.preventDefault();
+            release(e.code);
+          }
+        };
+        b.onfocus = () => {
+          for (const other of board.querySelectorAll("button"))
+            other.tabIndex = other === b ? 0 : -1;
+        };
+        grid.append(b);
+      }
+    }
+    board.append(grid);
+  }
+  let selected: HTMLButtonElement | null = null;
+  for (const b of board.querySelectorAll("button")) {
+    const active = b.dataset.node === steps()[index]?.node;
+    if (active) selected = b;
+    b.classList.toggle("selected", active);
+    b.classList.toggle(
+      "playing",
+      playing && time < 800 && b.dataset.node === note.bass?.node,
+    );
+    if (!board.contains(document.activeElement)) b.tabIndex = active ? 0 : -1;
+  }
+  if (selected && lastGoal !== selected.dataset.node) {
+    lastGoal = selected.dataset.node!;
+    const a = selected.getBoundingClientRect(),
+      br = board.getBoundingClientRect();
+    board.scrollTop += a.top - br.top - (br.height - a.height) / 2;
+    board.scrollLeft += a.left - br.left - (br.width - a.width) / 2;
+  }
+}
+function chooseBass(node: string, owner = "") {
+  if (!isLeft(lesson)) return;
+  if (owner && direct && owners.size && note.bass?.node === node) {
+    owners.set(owner, run);
+    return;
+  }
+  if (completed) {
+    index = 0;
+    completed = false;
+    pad();
+  }
+  const chosen = buttons.find((b) => b.node === node),
+    goal = steps()[index];
+  if (!chosen || !buttonAvailable(chosen, range)) return;
+  if (goal.node !== node) {
+    const correct = buttons.find((b) => b.node === goal.node)!;
+    label(
+      "hint",
+      (chosen.kind === correct.kind && chosen.pc === correct.pc
+        ? "같은 소리지만 위치가 달라요. "
+        : "선택한 버튼 " + normalize(chosen.sound) + " · ") +
+        "다음 목표 " +
+        normalize(correct.column_root) +
+        "열 " +
+        correct.row_ko,
+    );
+    return;
+  }
+  if (playing && !auto && !replayOnly) return;
+  auto = false;
+  replayOnly = false;
+  const next = safeResolve(null);
+  if (next) play(next, owner);
+}
+function showStill() {
+  const next = safeResolve(currentMidi());
+  if (!next) return;
+  stop();
+  startPose();
+  note = next;
+  standing = true;
+  time = 500;
+  describe();
+  paint();
+  pad();
+  hint();
+}
+on("still", () => (standing ? stop() : showStill()));
+on("listenMelody", () => {
+  const m = +btn("listenMelody").dataset.midi!;
+  if (isLeft(lesson)) return;
+  mode = "melody";
+  select("mode").value = mode;
+  if (["B-C", "W-C"].includes(lesson)) {
+    lesson = "free";
+    index = 0;
+    select("lesson").value = lesson;
+  }
+  const next = safeResolve(m);
+  if (next) play(next);
+});
+function rangeChanged() {
+  range = {
+    treble: +select("trebleSize").value,
+    bass: +select("bassSize").value,
+  };
+  resetLesson();
+}
+select("trebleSize").onchange = select("bassSize").onchange = rangeChanged;
+for (const [button, id] of [
+  ["settings", "options"],
+  ["help", "guide"],
+]) {
+  el(id).addEventListener("close", () => btn(button).focus());
+}
+const storageKey = "accordion-settings-v2";
+function savePrefs() {
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        version: 2,
+        range,
+        single: single(),
+        speed,
+        treble: +input("treble").value,
+        low: +input("low").value,
+        renderer: select("rendererMode").value,
+        reduce: reduced(),
+      }),
+    );
+  } catch {}
+}
+for (const id of [
+  "profile",
+  "trebleSize",
+  "bassSize",
+  "rendererMode",
+  "reduce",
+  "treble",
+  "low",
+  "reset",
+  "speed",
+])
+  el(id).addEventListener(
+    id === "reset" || id === "speed" ? "click" : "change",
+    savePrefs,
+  );
+try {
+  const p = JSON.parse(localStorage.getItem(storageKey) || "null");
+  if (p?.version === 2) {
+    if ([41, 37, 34, 26].includes(p.range?.treble))
+      select("trebleSize").value = String(p.range.treble);
+    if ([120, 100, 96, 80, 72, 60, 48, 40].includes(p.range?.bass))
+      select("bassSize").value = String(p.range.bass);
+    select("profile").selectedIndex = p.single ? 1 : 0;
+    if ([0.5, 1].includes(p.speed)) speed = p.speed;
+    if (typeof p.reduce === "boolean") input("reduce").checked = p.reduce;
+    if (Number.isFinite(p.treble)) input("treble").value = String(p.treble);
+    if (Number.isFinite(p.low)) input("low").value = String(p.low);
+    if (["auto", "svg", "3d", "body"].includes(p.renderer)) {
+      select("rendererMode").value = p.renderer;
+      el("rendererMode").dispatchEvent(new Event("change"));
+    }
+  }
+} catch {}
+rangeChanged();
+
+if (typeof ResizeObserver === "function") {
+  let boardWidth = 0;
+  const observer = new ResizeObserver(() => {
+    const board = el("bassBoard"),
+      w = board.clientWidth;
+    if (isLeft(lesson) && w > 0 && w !== boardWidth) {
+      boardWidth = w;
+      lastGoal = "";
+      boardGoal();
+    }
+  });
+  observer.observe(el("bassBoard"));
+  window.addEventListener("pagehide", () => observer.disconnect(), {
+    once: true,
+  });
+}

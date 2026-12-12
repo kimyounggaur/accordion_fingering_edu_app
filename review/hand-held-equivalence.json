@@ -1,0 +1,18 @@
+[
+  {
+    "oldSha256": "26a4bdfe17ba43bad62a253ff907b944767293a79f69ebb2faec2e2a48cee4f1",
+    "newSha256": "a98831bc2a251ba4d8bb740dd9510c5060f267248f5527ddcb75ca7646a9837f",
+    "model": "accordion_hands.glb",
+    "heldFrameMaxAbsTransformDifference": 0.0,
+    "trackSamplesCompared": 2578,
+    "stepCount": 68
+  },
+  {
+    "oldSha256": "7fd83a2c74bdc2bd53810e9787e6942216c6b8a1a12ebd1a3f9a8983a71499d0",
+    "newSha256": "298160c236d60c73495f145cf2ec77376e59b34ae7b6829b35085b81eb623daa",
+    "model": "accordion_hands_light.glb",
+    "heldFrameMaxAbsTransformDifference": 0.0,
+    "trackSamplesCompared": 2578,
+    "stepCount": 68
+  }
+]

@@ -1,4 +1,18 @@
-import { keys, buttons, Note, pitch } from "./music";
+import {
+  keys,
+  buttons,
+  Note,
+  pitch,
+  Range,
+  defaultRange,
+  keyAvailable,
+  buttonAvailable,
+} from "./music";
+import {
+  type RenderContext,
+  submit3dFrame,
+  initRendererController,
+} from "./render/controller";
 const times = (count: number, draw: (i: number) => string) =>
   Array.from({ length: count }, (_, i) => draw(i)).join("");
 const gradient = (id: string, colors: string, vertical = false) =>
@@ -119,10 +133,10 @@ export function artwork() {
  ${gradient("sleeve", "425783 26395c 192844", true)}
  <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#391521"/><circle cx="4" cy="4" r="2.5" fill="#110e1a" stroke="#7e404a"/></pattern>
  </defs><g id="world">
- <g id="folds">${times(16, (i) => rect(i * 16, 57, 16.3, 464, 2, "url(#fold)") + rect(i * 16 + 9, 54, 6, 470, 2, ink) + times(2, (j) => rect(i * 16 + 8, 53 + 437 * j, 8, 34, 3, steel)))}
+ <g id="folds">${times(17, (i) => rect(i * 16, 57, 16.3, 464, 2, "url(#fold)") + rect(i * 16 + 9, 54, 6, 470, 2, ink) + times(2, (j) => rect(i * 16 + 8, 53 + 437 * j, 8, 34, 3, steel)))}
  ${times(2, (i) => rect(0, 85 + 400 * i, 256, 6, 1, "#0005"))}</g>
  <g id="base">${housing(132, 218)}${rect(331, 44, 18, 490, 5, steel)}${rect(178, 53, 151, 470, 13, "#771125")}${rect(181, 55, 145, 464, 12, "url(#black)")}
- ${buttons.map((b) => '<g transform="translate(' + b.x + " " + b.y + ')">' + circle(0, 1, 8.6, "#10101a") + circle(0, 0, 7.7, steel) + '<g id="' + b.id + '">' + circle(0, 0, 6.6, "#fff9eb") + ([0, 4, -4].includes(b.col) && b.row === 1 ? circle(0, 0, 3, "#807572") : "") + "</g></g>").join("")}
+ ${buttons.map((b) => '<g data-node="' + b.node + '" transform="translate(' + b.x + " " + b.y + ')">' + circle(0, 1, 8.6, "#10101a") + circle(0, 0, 7.7, steel) + '<g id="' + b.id + '">' + circle(0, 0, 6.6, "#fff9eb") + ([0, 4, -4].includes(b.col) && b.row === 1 ? circle(0, 0, 3, "#807572") : "") + "</g></g>").join("")}
  ${handMarkup("L")}<g id="strap">${rect(139, 69, 40, 439, 17, "#131622")}${rect(144, 70, 29, 435, 12, "url(#black)", 'stroke="#706471" stroke-dasharray="5 4" stroke-width="2"')}${times(2, (i) => rect(137, 65 + i * 418, 44, 28, 6, steel) + circle(159, 78 + i * 418, 6, ink))}</g></g>
  ${housing(586, 279)}${rect(581, 44, 18, 490, 4, steel)}${rect(607, 51, 84, 477, 32, "#9c1426")}${rect(613, 58, 72, 462, 29, "url(#mesh)")}
  ${times(2, (i) => '<g transform="translate(0 ' + i * 575 + ") scale(1 " + (i ? -1 : 1) + ')">' + times(6, (j) => '<path d="M614 ' + (95 + j * 24) + ' l35 -16 35 16" fill="none" stroke="url(#steel)" stroke-width="7" stroke-linejoin="round"/>') + "</g>")}
@@ -133,7 +147,9 @@ export function artwork() {
    .sort((a, b) => Number(a.dark) - Number(b.dark))
    .map(
      (k) =>
-       '<g transform="translate(' +
+       '<g data-node="' +
+       k.node +
+       '" transform="translate(' +
        k.hinge +
        " " +
        k.y +
@@ -152,7 +168,7 @@ export function artwork() {
        ) +
        (k.dark ? rect(1, -5, 56, 1, 0, "#71727a") : "") +
        (k.midi % 12 === 0
-         ? '<text x="74" y="4" font-size="11" fill="#5c6478" text-anchor="middle">' +
+         ? '<text data-key-label="true" x="74" y="4" font-size="11" fill="#5c6478" text-anchor="middle">' +
            pitch(k.midi) +
            "</text>"
          : "") +
@@ -169,6 +185,7 @@ export function initDetails() {
   for (const left of [true, false]) {
     const side = left ? "left" : "right";
     const crop = get(side + "Crop");
+    if (!crop) continue;
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     crop.replaceChildren(group);
     const mirrors = new WeakMap<Node, Element>();
@@ -207,8 +224,10 @@ export function initDetails() {
       childList: true,
     });
   }
+  initRendererController();
 }
 let cachedPose = "";
+let labelView: boolean | null = null;
 const transform = (id: string, t: string) => {
   const item = get(id);
   if (item.getAttribute("transform") !== t) item.setAttribute("transform", t);
@@ -220,8 +239,12 @@ type Pose = { x: number; y: number; points: number[][] };
 const offsets = [-48, -24, 0, 24, 46],
   reach = [56, 83, 91, 84, 68];
 export function pose(n: Note, left: boolean): Pose {
-  const goal = left ? (n.bass ?? buttons[55]) : n.key;
-  const index = (left ? n.left || 4 : n.finger) - 1,
+  // A resting hand has a neutral visual location, independent of any played
+  // key or button. It must never introduce a surrogate pitched note.
+  const goal = left
+    ? (n.bass ?? { x: 278, y: 295 })
+    : (n.key ?? { x: 812, y: 190 });
+  const index = (left ? n.left || 4 : n.finger || 1) - 1,
     sign = left ? 1 : -1;
   const x = goal.x - sign * reach[index],
     y = goal.y - offsets[index];
@@ -242,7 +265,10 @@ export function draw(
   front: boolean,
   reduce: boolean,
   cross: boolean,
+  context?: RenderContext,
 ) {
+  const key = n.key;
+  const range = context?.range ?? defaultRange;
   const t = reduce ? (time < 300 ? 0 : time < 800 ? 500 : 980) : time;
   const moving = ease((t - 75) / 200),
     press = ease((t - 300) / 50) * (1 - ease((t - 800) / 110));
@@ -251,9 +277,10 @@ export function draw(
   transform("base", "translate(" + dx + " 0)");
   transform(
     "folds",
-    "translate(" + (348 + dx) + " 0) scale(" + (240 - dx) / 256 + " 1)",
+    "translate(" + (348 + dx) + " 0) scale(" + (240 - dx) / 272 + " 1)",
   );
   const tuck =
+    !!n.key &&
     !reduce &&
     ((n.lesson === "S-C" && n.index === 2) ||
       (n.lesson === "S-G" && n.index === 2) ||
@@ -261,10 +288,13 @@ export function draw(
   const cacheKey = [
     n.lesson,
     n.index,
-    n.key.id,
+    n.key?.id,
     n.finger,
     n.bass?.id,
     n.rest,
+    n.left,
+    range.treble,
+    range.bass,
     front,
     zoom,
     !tuck && t >= 350 && t < 800 ? "hold" : t,
@@ -273,6 +303,19 @@ export function draw(
   cachedPose = cacheKey;
   if (!same) {
     transform("world", front ? "translate(1000 0) scale(-1 1)" : "");
+    // Keep text readable when changing observer direction.
+    if (labelView !== front) {
+      labelView = front;
+      document
+        .querySelectorAll("#world [data-key-label]")
+        .forEach((label) =>
+          label.setAttribute(
+            "transform",
+            front ? "translate(148 0) scale(-1 1)" : "",
+          ),
+        );
+    }
+    applyRange(range);
     get("scene").style.overflow = zoom === "all" ? "visible" : "hidden";
     get("strap").style.opacity = zoom === "left" ? ".12" : "1";
     function highlight(id: string, last: string, color: string, depth: string) {
@@ -293,10 +336,10 @@ export function draw(
       );
     }
     highlight(
-      n.rest ? "" : n.key.id,
+      n.rest || !n.key ? "" : n.key.id,
       lastKey,
       "#3b78ff",
-      "scale(" + (1 - (press * n.key.depth) / n.key.width) + " 1)",
+      "scale(" + (1 - (press * (key?.depth ?? 0)) / (key?.width ?? 1)) + " 1)",
     );
     highlight(
       n.bass?.id ?? "",
@@ -304,16 +347,19 @@ export function draw(
       "#15c5aa",
       "translate(" + 2 * press + " 0)",
     );
-    lastKey = n.rest ? "" : n.key.id;
+    lastKey = n.rest ? "" : (n.key?.id ?? "");
     lastBass = n.bass?.id ?? "";
     current = [true, false].map((left, j) => {
       const s = left ? "L" : "R",
         sign = left ? 1 : -1,
-        index = (left ? n.left : n.rest ? 0 : n.finger) - 1;
+        index = (left ? n.left : n.rest || !n.key ? 0 : n.finger) - 1;
       const next = pose(n, left),
         old = previous[j] ?? next;
-      const x = blend(old.x, next.x, moving),
+      const idleOffset = index < 0 ? (left ? -34 : 34) : 0;
+      const x = blend(old.x, next.x, moving) + idleOffset,
         y = blend(old.y, next.y, moving);
+      get(s + "hand").style.opacity =
+        index < 0 ? ".45" : left && zoom === "left" ? ".82" : "1";
       transform(
         s + "palm",
         "translate(" + x + " " + y + ") scale(" + sign + " 1)",
@@ -324,10 +370,13 @@ export function draw(
         const active = i === index;
         const depth = left
           ? 2
-          : (-n.key.depth * (n.key.x - n.key.hinge)) / n.key.width;
+          : key
+            ? (-key.depth * (key.x - key.hinge)) / key.width
+            : 0;
         const lift = active ? 1 - touch : 1;
         let px =
-          blend(old.points[i][0], tx, moving) -
+          blend(old.points[i][0], tx, moving) +
+          idleOffset -
           sign * lift * (active ? 12 : 19) +
           (active ? depth * press : 0);
         let py = blend(old.points[i][1], ty, moving);
@@ -425,7 +474,9 @@ export function draw(
   }
   for (const side of ["left", "right"]) {
     const left = side === "left",
-      point = left ? (n.bass ?? buttons[55]) : n.key;
+      point = left
+        ? (n.bass ?? { x: 278, y: 295 })
+        : (key ?? { x: 812, y: 190 });
     const cx = point.x + (left ? dx : 0);
     const view = (w: number, h: number) =>
       [(front ? 1000 - cx : cx) - w / 2, point.y - h / 2, w, h].join(" ");
@@ -435,4 +486,34 @@ export function draw(
   }
   if (!same && zoom === "all")
     get("scene").setAttribute("viewBox", "0 0 1000 580");
+  if (context)
+    submit3dFrame({
+      note: n,
+      time: t,
+      openness: spread,
+      zoom,
+      front,
+      reduce,
+      press,
+      ...context,
+    });
+}
+
+let lastRange = "";
+function applyRange(range: Range) {
+  const order = range.treble + "/" + range.bass;
+  if (lastRange === order) return;
+  lastRange = order;
+  for (const k of keys) {
+    const wrapper = get(k.id).parentElement!;
+    const available = keyAvailable(k, range);
+    wrapper.setAttribute("opacity", available ? "1" : ".18");
+    wrapper.setAttribute("pointer-events", available ? "auto" : "none");
+  }
+  for (const b of buttons) {
+    const wrapper = get(b.id).parentElement!;
+    const available = buttonAvailable(b, range);
+    wrapper.setAttribute("opacity", available ? "1" : ".18");
+    wrapper.setAttribute("pointer-events", available ? "auto" : "none");
+  }
 }

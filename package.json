@@ -1,14 +1,27 @@
 {
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "@types/three": "0.180.0",
     "esbuild": "^0.28.2",
     "fflate": "^0.8.4",
+    "gltf-validator": "2.0.0-dev.3.10",
     "linkedom": "^0.18.15",
+    "playwright": "1.62.1",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2"
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "tsc && node tests/verify.mjs"
+    "test": "tsc && node tests/data.mjs && node tests/verify.mjs",
+    "check:data": "node tests/data.mjs",
+    "check:assets": "node tools/check-assets.mjs",
+    "test:offline": "node tests/offline.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/playback-browser.mjs",
+    "render:assets": "node source/render-assets.mjs",
+    "test:render": "node tests/render-browser.mjs",
+    "test:performance": "node tests/performance-browser.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
   }
 }

@@ -1,0 +1,1237 @@
+{
+  "origin": {
+    "repository": "kimyounggaur/hamonica_edu_3d",
+    "commit": "d5c26b4407abf7124679382b7923e9ae5b8a74bf",
+    "sha256": "c7652bcf45ad18e82f9715a69d6fa81250042cbef3f3b45591d2aa716ba80a27"
+  },
+  "skinTextureNote": "Original 1024x1024 textures reused in both tiers. Delivered standalone HandSkin PNGs are bicubic/Lanczos enlargements to 2048; no original high-res hand asset available.",
+  "status": "development-preview",
+  "independentCollisionValidation": false,
+  "contactReference": "actual deformed distal support mesh at maximum press; final post-export geometry validation separate",
+  "steps": [
+    {
+      "clip": "Ex_C_position",
+      "n": 1,
+      "node": "Key_C4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.0606584376683568,
+      "rootCalibrationMm": 4.418510664719663,
+      "solverResidualMm": [
+        4.253705382341053,
+        5.980057710027114,
+        3.6473061319564097,
+        7.553160865857822,
+        8.26224332169537
+      ]
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 2,
+      "node": "Key_D4",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.140224670729168,
+      "rootCalibrationMm": 1.7973671011474122,
+      "solverResidualMm": [
+        2.8137825479082044,
+        0.1469772778004083,
+        4.945293566146867,
+        8.144002068781408,
+        5.763497605914292
+      ]
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 3,
+      "node": "Key_E4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 1.3877787807814457e-14,
+      "approxIdleClearanceMm": 2.347942886328105,
+      "rootCalibrationMm": 1.5394294372778652,
+      "solverResidualMm": [
+        2.711541541481598,
+        7.027044667669587,
+        0.13197730980000016,
+        7.914949026475526,
+        5.6585247411936415
+      ]
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 4,
+      "node": "Key_F4",
+      "finger": 4,
+      "skinSupportVertex": 3148,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 3.4509753868196738,
+      "rootCalibrationMm": 1.0546790009542701,
+      "solverResidualMm": [
+        2.572931441425694,
+        7.353318966678054,
+        5.032686823541097,
+        0.1281100104421174,
+        6.049980519555284
+      ]
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 5,
+      "node": "Key_G4",
+      "finger": 5,
+      "skinSupportVertex": 2711,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.8058166841627337,
+      "rootCalibrationMm": 0.10961531884368934,
+      "solverResidualMm": [
+        1.7037742621685386,
+        7.191905509946159,
+        4.913212829813558,
+        8.400221542115617,
+        0.2337757014254084
+      ]
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 1,
+      "node": "Key_D4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 2.7755575615628914e-14,
+      "approxIdleClearanceMm": 1.0606537735115875,
+      "rootCalibrationMm": 4.418522213152664,
+      "solverResidualMm": [
+        4.253701562437468,
+        5.98005590407466,
+        3.6472991580164624,
+        7.553158935724654,
+        8.262243377291835
+      ]
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 2,
+      "node": "Key_E4",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.1405405758392666,
+      "rootCalibrationMm": 1.7973417888803522,
+      "solverResidualMm": [
+        2.813546039361789,
+        0.1469763339367087,
+        4.9449265280940855,
+        8.143689077381497,
+        5.763397726584013
+      ]
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 3,
+      "node": "Key_F4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.348259163010338,
+      "rootCalibrationMm": 1.5394064671488363,
+      "solverResidualMm": [
+        2.711833350085035,
+        7.02667044659159,
+        0.1319765766782724,
+        7.914636168248707,
+        5.658433440050488
+      ]
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 4,
+      "node": "Key_G4",
+      "finger": 4,
+      "skinSupportVertex": 3148,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 3.4509767129492133,
+      "rootCalibrationMm": 1.0546796978082678,
+      "solverResidualMm": [
+        2.5729027774331743,
+        7.353317356959992,
+        5.032684334729529,
+        0.12811028985987694,
+        6.049976646678631
+      ]
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 5,
+      "node": "Key_A4",
+      "finger": 5,
+      "skinSupportVertex": 2711,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.8058165067356882,
+      "rootCalibrationMm": 0.10961558829995037,
+      "solverResidualMm": [
+        1.703796106205521,
+        7.191905672454551,
+        4.913211431915981,
+        8.400221723529066,
+        0.23377565839937595
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 1,
+      "node": "Key_C4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.0606584376683568,
+      "rootCalibrationMm": 4.418510664719663,
+      "solverResidualMm": [
+        4.253705382341053,
+        5.980057710027114,
+        3.6473061319564097,
+        7.553160865857822,
+        8.26224332169537
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 2,
+      "node": "Key_D4",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.140224670729168,
+      "rootCalibrationMm": 1.7973671011474122,
+      "solverResidualMm": [
+        2.8137825479082044,
+        0.1469772778004083,
+        4.945293566146867,
+        8.144002068781408,
+        5.763497605914292
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 3,
+      "node": "Key_E4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 1.3877787807814457e-14,
+      "approxIdleClearanceMm": 2.347942886328105,
+      "rootCalibrationMm": 1.5394294372778652,
+      "solverResidualMm": [
+        2.711541541481598,
+        7.027044667669587,
+        0.13197730980000016,
+        7.914949026475526,
+        5.6585247411936415
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 4,
+      "node": "Key_F4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.0606499442526776,
+      "rootCalibrationMm": 4.418547212127753,
+      "solverResidualMm": [
+        4.2536861792377225,
+        5.98006103264155,
+        3.647294246363858,
+        7.5531639361745775,
+        8.262247942073042
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 5,
+      "node": "Key_G4",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.1402228298668025,
+      "rootCalibrationMm": 1.797367211564448,
+      "solverResidualMm": [
+        2.813791871678235,
+        0.14697731670113104,
+        4.945294931828387,
+        8.144003555621776,
+        5.7634907353686105
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 6,
+      "node": "Key_A4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.3482639369848313,
+      "rootCalibrationMm": 1.5394060067552544,
+      "solverResidualMm": [
+        2.711864997436284,
+        7.026665948475523,
+        0.13197653761054012,
+        7.914631089749015,
+        5.658426889453375
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 7,
+      "node": "Key_B4",
+      "finger": 4,
+      "skinSupportVertex": 3148,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 3.469446951953614e-15,
+      "approxIdleClearanceMm": 3.4509749888176113,
+      "rootCalibrationMm": 1.0546794800501056,
+      "solverResidualMm": [
+        2.5728770548829667,
+        7.353319020676691,
+        5.032684278754764,
+        0.12811022970272884,
+        6.049975772804695
+      ]
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 8,
+      "node": "Key_C5",
+      "finger": 5,
+      "skinSupportVertex": 2711,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.8058166251000483,
+      "rootCalibrationMm": 0.1096162624801003,
+      "solverResidualMm": [
+        1.7037697408751908,
+        7.191905410873975,
+        4.913208200948478,
+        8.400222046016061,
+        0.23377471362138305
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 1,
+      "node": "Key_G4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.060657709829929,
+      "rootCalibrationMm": 4.418503382466142,
+      "solverResidualMm": [
+        4.253702142274227,
+        5.980059199566415,
+        3.6472874281510412,
+        7.553162091118242,
+        8.26224687781255
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 2,
+      "node": "Key_A4",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.1405371773140693,
+      "rootCalibrationMm": 1.7973418681867637,
+      "solverResidualMm": [
+        2.813561345883516,
+        0.14697637944786843,
+        4.944927628190454,
+        8.143692703839966,
+        5.763401713827026
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 3,
+      "node": "Key_B4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.3482678078428956,
+      "rootCalibrationMm": 1.5394056135047889,
+      "solverResidualMm": [
+        2.7118864500222197,
+        7.026662287808566,
+        0.13197651576877603,
+        7.9146270821863105,
+        5.658421812159276
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 4,
+      "node": "Key_C5",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": -1.3869534394697812e-14,
+      "desiredLateralMm": 4.785500109894471e-16,
+      "approxIdleClearanceMm": 4.388381846504979,
+      "rootCalibrationMm": 1.6459651051164157,
+      "solverResidualMm": [
+        1.8457384699701878,
+        1.7096677669094607,
+        2.1623669699113295,
+        1.7671450734771652,
+        5.639810170013156
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 5,
+      "node": "Key_D5",
+      "finger": 2,
+      "skinSupportVertex": 9660,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 1.734723475976807e-15,
+      "approxIdleClearanceMm": 5.795556382496685,
+      "rootCalibrationMm": 0.997424812703225,
+      "solverResidualMm": [
+        0.05495493584443133,
+        0.1446975901483671,
+        1.3043170952656964,
+        0.662921402092358,
+        5.342932573022995
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 6,
+      "node": "Key_E5",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 5.848427361016614,
+      "rootCalibrationMm": 1.9359741543603577,
+      "solverResidualMm": [
+        0.052954959666039046,
+        0.5916037348275497,
+        0.13190202154460898,
+        0.7307053977246089,
+        5.418869958728317
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 7,
+      "node": "Key_Fs5",
+      "finger": 4,
+      "skinSupportVertex": 3228,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 0.9043193750011476,
+      "rootCalibrationMm": 0.6552149316634943,
+      "solverResidualMm": [
+        0.0544808861392779,
+        5.111232500824266,
+        3.4568332482812956,
+        0.0810246669974766,
+        9.749180355564233
+      ]
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 8,
+      "node": "Key_G5",
+      "finger": 5,
+      "skinSupportVertex": 2713,
+      "desiredGapMm": 1.3869534394697812e-14,
+      "desiredLateralMm": 4.785500109894471e-16,
+      "approxIdleClearanceMm": 8.251386740076782,
+      "rootCalibrationMm": 1.9386819027809594,
+      "solverResidualMm": [
+        0.04767963315503241,
+        2.032366674493895,
+        1.2703506517980476,
+        1.3523294607044274,
+        1.6337380829599766
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 1,
+      "node": "Key_F4",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 4.840912260148063,
+      "rootCalibrationMm": 1.5123458449661502,
+      "solverResidualMm": [
+        1.4973864828379395,
+        2.8105829412410275,
+        2.1159784083253554,
+        0.358980447785247,
+        4.582215915127952
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 2,
+      "node": "Key_G4",
+      "finger": 2,
+      "skinSupportVertex": 9661,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 5.729213869291141,
+      "rootCalibrationMm": 0.7051592499220575,
+      "solverResidualMm": [
+        0.059022150514704115,
+        0.14119909733777308,
+        1.559524897483067,
+        0.3356823328290613,
+        4.404618549918698
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 3,
+      "node": "Key_A4",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 5.840180239931663,
+      "rootCalibrationMm": 1.7286777970239608,
+      "solverResidualMm": [
+        0.057914351679935104,
+        2.2446391107032557,
+        0.12910417112371847,
+        0.33455857945789796,
+        4.319365088511588
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 4,
+      "node": "Key_As4",
+      "finger": 4,
+      "skinSupportVertex": 3227,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 0.8688963717885301,
+      "rootCalibrationMm": 0.5113024332799586,
+      "solverResidualMm": [
+        0.0654794209734803,
+        5.628404665543813,
+        4.059675676523995,
+        0.05822980615506555,
+        9.25760491882076
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 5,
+      "node": "Key_C5",
+      "finger": 1,
+      "skinSupportVertex": 2598,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 1.0606630787050513,
+      "rootCalibrationMm": 4.418480107993498,
+      "solverResidualMm": [
+        4.253706174967129,
+        5.980060919921302,
+        3.647274277785974,
+        7.553163649329494,
+        8.262248557580659
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 6,
+      "node": "Key_D5",
+      "finger": 2,
+      "skinSupportVertex": 9672,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.140222988570242,
+      "rootCalibrationMm": 1.7973669292431922,
+      "solverResidualMm": [
+        2.8137919643979568,
+        0.14697726107722767,
+        4.945291136213711,
+        8.144003529186909,
+        5.7634932371138
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 7,
+      "node": "Key_E5",
+      "finger": 3,
+      "skinSupportVertex": 9949,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 2.347945589114003,
+      "rootCalibrationMm": 1.5394285465635091,
+      "solverResidualMm": [
+        2.7115627785961656,
+        7.02704196444139,
+        0.1319772524977916,
+        7.9149461190186,
+        5.658520770830119
+      ]
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 8,
+      "node": "Key_F5",
+      "finger": 4,
+      "skinSupportVertex": 3148,
+      "desiredGapMm": -1.3869534394697812e-14,
+      "desiredLateralMm": 4.785500109894471e-16,
+      "approxIdleClearanceMm": 3.450974285364053,
+      "rootCalibrationMm": 1.0546794985943322,
+      "solverResidualMm": [
+        2.572894985895849,
+        7.353320357065015,
+        5.032682402913247,
+        0.12811021608225065,
+        6.049979421725341
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_bass_chord",
+      "n": 1,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3154,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.523817791235142,
+      "rootCalibrationMm": 0.9164584533938275,
+      "solverResidualMm": [
+        0.16989527633182314,
+        0.1945238045195554,
+        0.1708139696481458,
+        0.09221898249949892,
+        4.122867240962687
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_bass_chord",
+      "n": 2,
+      "node": "Btn_MAJ_c00",
+      "finger": 3,
+      "skinSupportVertex": 9967,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 14.85817767582105,
+      "rootCalibrationMm": 1.4104680053351182,
+      "solverResidualMm": [
+        0.17175328691343933,
+        0.26215731868259756,
+        0.1077497508781471,
+        4.501000688581832,
+        4.520223160390684
+      ]
+    },
+    {
+      "clip": "Ex_LH_G_bass_chord",
+      "n": 1,
+      "node": "Btn_FB_p01",
+      "finger": 4,
+      "skinSupportVertex": 3154,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 4.3368086899420177e-16,
+      "approxIdleClearanceMm": 18.52381737031658,
+      "rootCalibrationMm": 0.916458481674588,
+      "solverResidualMm": [
+        0.16989517848755523,
+        0.19452382194575307,
+        0.1708140007195256,
+        0.09221897534914279,
+        4.12286750000071
+      ]
+    },
+    {
+      "clip": "Ex_LH_G_bass_chord",
+      "n": 2,
+      "node": "Btn_MAJ_p01",
+      "finger": 3,
+      "skinSupportVertex": 9967,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 4.3368086899420177e-16,
+      "approxIdleClearanceMm": 14.8581779724493,
+      "rootCalibrationMm": 1.4104681306364182,
+      "solverResidualMm": [
+        0.17175327211784785,
+        0.26215721981083817,
+        0.1077497463974977,
+        4.5010004993471,
+        4.520223195905907
+      ]
+    },
+    {
+      "clip": "Ex_LH_F_bass_chord",
+      "n": 1,
+      "node": "Btn_FB_m01",
+      "finger": 4,
+      "skinSupportVertex": 3154,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.523817231108445,
+      "rootCalibrationMm": 0.9164584923380951,
+      "solverResidualMm": [
+        0.16989525499075483,
+        0.19452380760400462,
+        0.17081400252004555,
+        0.09221898297318598,
+        4.122866967073838
+      ]
+    },
+    {
+      "clip": "Ex_LH_F_bass_chord",
+      "n": 2,
+      "node": "Btn_MAJ_m01",
+      "finger": 3,
+      "skinSupportVertex": 9967,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 6.938893903907228e-15,
+      "approxIdleClearanceMm": 14.85817774933301,
+      "rootCalibrationMm": 1.4104678037943479,
+      "solverResidualMm": [
+        0.1717532877193147,
+        0.2621573926795498,
+        0.1077497548158831,
+        4.501000689647076,
+        4.520223115121217
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 1,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3154,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.523817791235142,
+      "rootCalibrationMm": 0.9164584533938275,
+      "solverResidualMm": [
+        0.16989527633182314,
+        0.1945238045195554,
+        0.1708139696481458,
+        0.09221898249949892,
+        4.122867240962687
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 2,
+      "node": "Btn_MAJ_c00",
+      "finger": 3,
+      "skinSupportVertex": 9967,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 14.85817767582105,
+      "rootCalibrationMm": 1.4104680053351182,
+      "solverResidualMm": [
+        0.17175328691343933,
+        0.26215731868259756,
+        0.1077497508781471,
+        4.501000688581832,
+        4.520223160390684
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 3,
+      "node": "Btn_FB_p01",
+      "finger": 2,
+      "skinSupportVertex": 700,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 6.938893903907228e-15,
+      "approxIdleClearanceMm": 14.4472364008395,
+      "rootCalibrationMm": 1.3022528957875183,
+      "solverResidualMm": [
+        0.1688828368831219,
+        0.09319043291181496,
+        0.17592965036108324,
+        4.927767539212259,
+        4.64706108723573
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 4,
+      "node": "Btn_MAJ_c00",
+      "finger": 3,
+      "skinSupportVertex": 9967,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 14.85817767582105,
+      "rootCalibrationMm": 1.4104680053351182,
+      "solverResidualMm": [
+        0.17175328691343933,
+        0.26215731868259756,
+        0.1077497508781471,
+        4.501000688581832,
+        4.520223160390684
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 1,
+      "node": "Btn_FB_p01",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 4.3368086899420177e-16,
+      "approxIdleClearanceMm": 18.90216910438724,
+      "rootCalibrationMm": 0.5937190837291133,
+      "solverResidualMm": [
+        0.16491663280806762,
+        0.1790152696359011,
+        0.16741123288154758,
+        0.08712209100891671,
+        12.22011125496831
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 2,
+      "node": "Btn_SEV_p01",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.909500669485398,
+      "rootCalibrationMm": 1.0532097313734303,
+      "solverResidualMm": [
+        0.15841990873195444,
+        0.09723354273884267,
+        0.40273969461530346,
+        7.3202122780372685,
+        8.40847604778779
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 3,
+      "node": "Btn_FB_p02",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.254956706236442,
+      "rootCalibrationMm": 1.118644373428416,
+      "solverResidualMm": [
+        0.17089127509361676,
+        0.1831285688361914,
+        0.10134096796231638,
+        3.8965424945791467,
+        8.472583316041455
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 4,
+      "node": "Btn_SEV_p01",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.909500669485398,
+      "rootCalibrationMm": 1.0532097313734303,
+      "solverResidualMm": [
+        0.15841990873195444,
+        0.09723354273884267,
+        0.40273969461530346,
+        7.3202122780372685,
+        8.40847604778779
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 1,
+      "node": "Btn_FB_p02",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.9021690953052,
+      "rootCalibrationMm": 0.5937189511497709,
+      "solverResidualMm": [
+        0.16491660620498128,
+        0.1790152692693849,
+        0.16741097794496201,
+        0.08712207514992851,
+        12.22011242261403
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 2,
+      "node": "Btn_MIN_p02",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.909516923451779,
+      "rootCalibrationMm": 1.0532014529114266,
+      "solverResidualMm": [
+        0.15841989204273074,
+        0.09723343023044505,
+        0.40255154396274717,
+        7.320197845837328,
+        8.408518198067002
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 3,
+      "node": "Btn_FB_p03",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.254957186919878,
+      "rootCalibrationMm": 1.1186443327921334,
+      "solverResidualMm": [
+        0.17089130470772354,
+        0.18312857202125193,
+        0.10134097586248597,
+        3.8965420283192618,
+        8.472578197299287
+      ]
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 4,
+      "node": "Btn_MIN_p02",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.909516923451779,
+      "rootCalibrationMm": 1.0532014529114266,
+      "solverResidualMm": [
+        0.15841989204273074,
+        0.09723343023044505,
+        0.40255154396274717,
+        7.320197845837328,
+        8.408518198067002
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 1,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 3.469446951953614e-15,
+      "approxIdleClearanceMm": 18.90216909502054,
+      "rootCalibrationMm": 0.5937189841588382,
+      "solverResidualMm": [
+        0.1649165593709796,
+        0.17901527089179747,
+        0.1674115189278464,
+        0.08712208814443229,
+        12.220110147329773
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 2,
+      "node": "Btn_FB_p02",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.911892460983006,
+      "rootCalibrationMm": 1.0529346764301435,
+      "solverResidualMm": [
+        0.17002800921081193,
+        0.09722224730438932,
+        0.4085875100061571,
+        7.317744803189305,
+        8.408612504106188
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 3,
+      "node": "Btn_CB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.902167830636568,
+      "rootCalibrationMm": 0.5935534154819252,
+      "solverResidualMm": [
+        0.17849125197079027,
+        0.17900875052556084,
+        0.1674026918422483,
+        0.08711268962196012,
+        12.220897566607276
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 4,
+      "node": "Btn_FB_m01",
+      "finger": 5,
+      "skinSupportVertex": 2707,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.737261228284554,
+      "rootCalibrationMm": 7.023005569066093,
+      "solverResidualMm": [
+        0.1758503332283477,
+        0.3352384925392885,
+        0.738492293717188,
+        4.235761027238254,
+        6.959524132356387
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 5,
+      "node": "Btn_FB_p01",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.254958198898505,
+      "rootCalibrationMm": 1.1186437161814815,
+      "solverResidualMm": [
+        0.17089127269815546,
+        0.18312854980492466,
+        0.10134097422027853,
+        3.8965409856382434,
+        8.472560039204241
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 6,
+      "node": "Btn_CB_m01",
+      "finger": 5,
+      "skinSupportVertex": 2707,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.738522880453445,
+      "rootCalibrationMm": 7.024067361726275,
+      "solverResidualMm": [
+        0.18880882554931375,
+        0.33461683421210037,
+        0.7377018658417527,
+        4.233841498165441,
+        6.960764920716115
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 7,
+      "node": "Btn_CB_p01",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.256930905012647,
+      "rootCalibrationMm": 1.1184931081655214,
+      "solverResidualMm": [
+        0.1814678133509282,
+        0.18311715910349594,
+        0.1013349067622409,
+        3.894529932618291,
+        8.47284337482224
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 8,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 3.469446951953614e-15,
+      "approxIdleClearanceMm": 18.90216909502054,
+      "rootCalibrationMm": 0.5937189841588382,
+      "solverResidualMm": [
+        0.1649165593709796,
+        0.17901527089179747,
+        0.1674115189278464,
+        0.08712208814443229,
+        12.220110147329773
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 1,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 3.469446951953614e-15,
+      "approxIdleClearanceMm": 18.90216909502054,
+      "rootCalibrationMm": 0.5937189841588382,
+      "solverResidualMm": [
+        0.1649165593709796,
+        0.17901527089179747,
+        0.1674115189278464,
+        0.08712208814443229,
+        12.220110147329773
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 2,
+      "node": "Btn_CB_p01",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.256930905012647,
+      "rootCalibrationMm": 1.1184931081655214,
+      "solverResidualMm": [
+        0.1814678133509282,
+        0.18311715910349594,
+        0.1013349067622409,
+        3.894529932618291,
+        8.47284337482224
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 3,
+      "node": "Btn_CB_m01",
+      "finger": 5,
+      "skinSupportVertex": 2707,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.738522880453445,
+      "rootCalibrationMm": 7.024067361726275,
+      "solverResidualMm": [
+        0.18880882554931375,
+        0.33461683421210037,
+        0.7377018658417527,
+        4.233841498165441,
+        6.960764920716115
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 4,
+      "node": "Btn_FB_p01",
+      "finger": 3,
+      "skinSupportVertex": 4004,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 15.254958198898505,
+      "rootCalibrationMm": 1.1186437161814815,
+      "solverResidualMm": [
+        0.17089127269815546,
+        0.18312854980492466,
+        0.10134097422027853,
+        3.8965409856382434,
+        8.472560039204241
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 5,
+      "node": "Btn_FB_m01",
+      "finger": 5,
+      "skinSupportVertex": 2707,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.737261228284554,
+      "rootCalibrationMm": 7.023005569066093,
+      "solverResidualMm": [
+        0.1758503332283477,
+        0.3352384925392885,
+        0.738492293717188,
+        4.235761027238254,
+        6.959524132356387
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 6,
+      "node": "Btn_CB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 18.902167830636568,
+      "rootCalibrationMm": 0.5935534154819252,
+      "solverResidualMm": [
+        0.17849125197079027,
+        0.17900875052556084,
+        0.1674026918422483,
+        0.08711268962196012,
+        12.220897566607276
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 7,
+      "node": "Btn_FB_p02",
+      "finger": 2,
+      "skinSupportVertex": 639,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 0.0,
+      "approxIdleClearanceMm": 11.911892460983006,
+      "rootCalibrationMm": 1.0529346764301435,
+      "solverResidualMm": [
+        0.17002800921081193,
+        0.09722224730438932,
+        0.4085875100061571,
+        7.317744803189305,
+        8.408612504106188
+      ]
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 8,
+      "node": "Btn_FB_c00",
+      "finger": 4,
+      "skinSupportVertex": 3175,
+      "desiredGapMm": 0.0,
+      "desiredLateralMm": 3.469446951953614e-15,
+      "approxIdleClearanceMm": 18.90216909502054,
+      "rootCalibrationMm": 0.5937189841588382,
+      "solverResidualMm": [
+        0.1649165593709796,
+        0.17901527089179747,
+        0.1674115189278464,
+        0.08712208814443229,
+        12.220110147329773
+      ]
+    }
+  ]
+}

@@ -885,3 +885,299 @@ dialog select {
     height: 70px;
   }
 }
+
+/* v2.0 range, left-hand board, and renderer controls. */
+[hidden] {
+  display: none !important;
+}
+main.wrap {
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+.renderbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 18px;
+  font-size: 12px;
+  color: #52607a;
+  min-height: 32px;
+}
+.renderbar label {
+  gap: 7px;
+  font-weight: 650;
+}
+.renderbar select {
+  appearance: auto;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #d6e0ec;
+  border-radius: 8px;
+  background: white;
+  font-size: 12px;
+}
+#rendererStatus {
+  overflow-wrap: anywhere;
+}
+#leftInput {
+  margin: 10px 0;
+}
+.bass-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 7px;
+}
+.bass-heading span,
+.bass-guide {
+  font-size: 12px;
+  color: #52617a;
+}
+#bassBoard {
+  max-height: 236px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  border: 1px solid #d8e2ee;
+  background: #edf2f8;
+}
+.bass-grid {
+  display: grid;
+  gap: 5px;
+  align-items: stretch;
+  padding: 6px;
+  min-width: max-content;
+}
+.bass-col-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #e1eaf4;
+  color: #415978;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 2px;
+  border-radius: 7px;
+}
+.bass-root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 650;
+  color: #44607b;
+  padding: 2px;
+}
+#bassBoard button {
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  padding: 3px 2px;
+  border-radius: 9px;
+  flex-direction: column;
+  gap: 0;
+  font-size: 13px;
+  background: white;
+  border-bottom: 3px solid #c6d3df;
+  touch-action: manipulation;
+}
+#bassBoard button small {
+  font-size: 10px;
+  color: #687b91;
+  font-weight: 500;
+}
+#bassBoard button[data-row="CB"] {
+  background: #e9f3fe;
+}
+#bassBoard button[data-row="FB"] {
+  background: #edf8f2;
+}
+#bassBoard button.selected {
+  outline: 2px solid #136e6b;
+  outline-offset: -2px;
+  border-bottom-color: #136e6b;
+}
+#bassBoard button.playing {
+  background: #146f6a;
+  color: white;
+  border-color: #0a524e;
+}
+#bassBoard button.playing small {
+  color: #e1f6f4;
+}
+#bassBoard button:focus-visible {
+  outline-offset: 1px;
+  z-index: 2;
+}
+.bass-guide {
+  margin: 5px 0;
+}
+#listenMelody {
+  color: #245bd8;
+  min-height: 44px;
+  margin: 4px auto 8px;
+}
+#still[aria-pressed="true"] {
+  color: #245bd8;
+  background: #e6efff;
+}
+.playback {
+  flex-wrap: wrap;
+}
+#hint {
+  min-height: 1.4em;
+}
+#digits button {
+  min-width: 44px;
+}
+.seg button,
+.tools button,
+.playback button,
+#rendererMode,
+nav button,
+#sharp {
+  min-height: 44px;
+}
+nav button,
+#expand {
+  min-width: 44px;
+}
+#note {
+  overflow-wrap: anywhere;
+}
+body[data-mode="left"] .readout .note {
+  flex-wrap: wrap;
+}
+body[data-mode="left"] #note {
+  font-size: clamp(23px, 3vw, 42px);
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 580px) {
+  nav button {
+    width: 36px;
+    min-width: 36px;
+  }
+  #sound,
+  #settings,
+  #help {
+    min-height: 44px;
+  }
+  .renderbar {
+    margin: 0 9px;
+    gap: 1px 8px;
+  }
+  #rendererMode {
+    min-height: 44px;
+  }
+  .selectors select {
+    height: 44px;
+  }
+  .strip,
+  .tools {
+    gap: 3px;
+    padding: 5px 5px;
+    flex-wrap: wrap;
+  }
+  .strip .seg button {
+    min-height: 44px;
+    padding: 0 5px;
+  }
+  #zoom {
+    flex: auto;
+    justify-content: space-around;
+  }
+  #speed {
+    flex: auto;
+    justify-content: space-around;
+  }
+  #style button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 355px) {
+  #digits {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  .wrap {
+    width: calc(100% - 12px);
+  }
+  #oct button {
+    padding: 0 5px;
+  }
+  #sharp {
+    padding: 0 5px;
+  }
+  h1 {
+    font-size: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 581px) {
+  main.wrap {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 39%);
+    gap: 6px;
+  }
+  .top {
+    grid-column: 1/-1;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column-reverse;
+    min-width: 0;
+  }
+  .stage .tools {
+    position: relative;
+  }
+  aside .details {
+    grid-template-columns: 1fr 1fr;
+  }
+  .part button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .art {
+    height: clamp(140px, 45vh, 210px);
+  }
+  .pad {
+    min-width: 0;
+  }
+  #digits {
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+  .renderbar {
+    margin: 0 6px;
+  }
+  .strip {
+    flex-wrap: wrap;
+  }
+  .playback button,
+  .seg button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 580px) {
+  nav button {
+    width: 44px;
+    min-width: 44px;
+  }
+  header h1 {
+    min-width: 0;
+    line-height: 1.15;
+  }
+  header h1 svg {
+    flex-shrink: 0;
+  }
+  header nav {
+    flex-shrink: 0;
+  }
+  #expand,
+  .tools button {
+    min-width: 44px;
+  }
+}

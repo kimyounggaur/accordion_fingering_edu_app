@@ -114,6 +114,35 @@ for (let oct = 3; oct <= 5; oct++)
     }
 assert.equal(new Set(records.map((r) => r[0])).size, 36);
 assert(maxError < 2);
+// All explicit source motions must have a matching SVG contact, including
+// non-FB bass rows, every finger, and an actually resting opposite hand.
+let sourceContacts=0;
+const sourceLessons=Object.entries(lessons).filter(([,steps])=>steps[0]?.clip);
+assert.equal(sourceLessons.length,13);
+for (const [lesson,steps] of sourceLessons) {
+  for (let i=0;i<steps.length;i++) {
+    const step=steps[i], leftOnly=step.midi===null;
+    const n=resolve(step.midi,leftOnly?"left":"melody",lesson,i);
+    assert.equal(n.step.clip,step.clip);
+    const goal=leftOnly?n.bass:n.key;
+    const side=leftOnly?"L":"R";
+    const finger=leftOnly?n.left:n.finger;
+    assert.equal(goal.node,step.node);
+    assert.equal(finger,step.finger);
+    for(const spread of [0.07,0.5,0.93]){
+      startPose();
+      draw(n,500,spread,"all",false,false,false);
+      const [x,y]=get(side+(finger-1)).dataset.tip.split(",").map(Number);
+      const moved=get(goal.id).getAttribute("transform");
+      const xGoal=leftOnly ? goal.x+Number(moved.match(/translate\(([^ ]+)/)[1])
+        : goal.hinge+(goal.x-goal.hinge)*Number(moved.match(/scale\(([^ ]+)/)[1]);
+      assert(Math.hypot(x-xGoal,y-goal.y)<2,lesson+"/"+step.n);
+    }
+    sourceContacts++;
+  }
+}
+assert.equal(sourceContacts,68);
+
 fs.mkdirSync("review", { recursive: true });
 fs.writeFileSync(
   "review/36-notes.csv",
@@ -198,4 +227,5 @@ console.log({
   buttons: buttons.length,
   rows: imported.length,
   contactError: maxError,
+  sourceContacts,
 });

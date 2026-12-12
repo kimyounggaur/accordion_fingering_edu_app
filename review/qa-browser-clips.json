@@ -1,0 +1,175 @@
+{
+  "model": "accordion_hands_light",
+  "modelSha256": "298160c236d60c73495f145cf2ec77376e59b34ae7b6829b35085b81eb623daa",
+  "clips": [
+    {
+      "clip": "Bellows_Open",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_C_position",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_D_position",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_C_bass_chord",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_G_bass_chord",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_F_bass_chord",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Ready",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Slide",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Press_1",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Press_2",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Press_3",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Press_4",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "R_Press_5",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Ready",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Slide",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Press_2",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Press_3",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Press_4",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Press_5",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    },
+    {
+      "clip": "L_Air",
+      "status": "loaded",
+      "drawCalls": 228,
+      "triangles": 87896
+    }
+  ],
+  "consoleErrors": []
+}

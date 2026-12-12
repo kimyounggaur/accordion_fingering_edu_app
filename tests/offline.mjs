@@ -1,0 +1,11 @@
+import { readFileSync } from "node:fs";
+import { unzipSync, strFromU8 } from "fflate";
+import assert from "node:assert/strict";
+const zip = unzipSync(readFileSync("dist/accordion-kit.zip"));
+const html = strFromU8(zip["index.html"]);
+assert(html.includes('id="scene"'));
+assert(!/scene3d-[a-f0-9]{16}\.mjs/.test(html));
+assert(!/<script[^>]+src=/.test(html));
+assert(!Object.keys(zip).some(x => /^(public|asset-pack|node_modules|qa)\//.test(x) || /\.glb$/.test(x)));
+assert(zip["data/accordion_layout.json"] && zip["data/accordion_exercises.json"]);
+console.log("Offline ZIP integrity: "+Object.keys(zip).length+" files; self-contained HTML; no 3D payload");

@@ -3,12 +3,12 @@
 <header><div class="wrap"><h1><svg width="39" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true"><g transform="rotate(-9 20 18)"><rect x="7" y="7" width="26" height="22" rx="3" fill="#24376d"/><path d="M14 7v22m4-22v22m4-22v22" stroke="#91b6ff" stroke-width="2"/><rect x="2" y="4" width="9" height="28" rx="3" fill="#3266eb"/><rect x="25" y="4" width="13" height="28" rx="3" fill="#3266eb"/><path d="M29 9h6m-6 4h6m-6 4h6m-6 4h6m-6 4h6M6 13h1m-1 5h1m-1 5h1" stroke="white" stroke-width="2.6"/></g></svg>아코디언 운지 연습실</h1>
 <nav><button id="sound" title="소리 끄기"></button><button id="settings" title="설정" data-icon="gear"></button><button id="help" title="도움말" data-icon="help"></button></nav></div></header>
 <main class="wrap">
-<div class="top"><div class="selectors"><label><i data-icon="book"></i><select id="lesson" aria-label="레슨"></select></label><label><i data-icon="hands"></i><select id="mode" aria-label="수업 모드"><option value="match">양손 음이름 맞추기</option><option value="melody">선율 익히기</option><option value="back">반주 익히기</option></select></label></div>
+<div class="top"><div class="selectors"><label><i data-icon="book"></i><select id="lesson" aria-label="레슨"></select></label><label><i data-icon="hands"></i><select id="mode" aria-label="수업 모드"><option value="match">양손 음이름 맞추기</option><option value="melody">선율 익히기</option><option value="back">반주 익히기</option><option value="left">왼손 익히기</option></select></label></div>
 <div class="seg" id="style"><button data-id="demo"><i data-icon="play"></i>시범</button><button data-id="live"><i data-icon="hand"></i>직접 연주</button></div></div>
 <section class="panel">
 <div class="stage"><div class="tools"><button id="view" data-icon="eye">연주자 시점</button><span id="phase"></span><button id="expand" data-icon="expand" title="전체 화면"></button></div>
 <div class="art"><svg id="scene" viewBox="0 0 1000 580" aria-label="아코디언 양손 운지"></svg></div>
-<div class="strip"><div id="zoom" class="seg"><button data-id="left">왼손 확대</button><button data-id="all">전체</button><button data-id="right">오른손 확대</button></div><div class="seg" id="speed"><button data-id="0.5">0.5×</button><button data-id="1">1×</button></div></div></div>
+<div class="renderbar"><label class="render-label" for="rendererMode">표시 방식<select id="rendererMode" aria-label="표시 방식"><option value="auto">자동</option><option value="svg">2D 운지</option><option value="3d">3D 운지 검수</option><option value="body">3D 악기 보기</option></select></label><span id="rendererStatus" role="status"></span></div><div class="strip"><div id="zoom" class="seg"><button data-id="left">왼손 확대</button><button data-id="all">전체</button><button data-id="right">오른손 확대</button></div><div class="seg" id="speed"><button data-id="0.5">0.5×</button><button data-id="1">1×</button></div></div></div>
 <aside><div class="readout" aria-live="polite"><div class="note"><strong id="note"></strong><b id="pitch"></b></div><div class="routing"><span id="actual"></span><span id="physical"></span></div></div>
 <div class="details">
 <div class="part right"><button aria-label="오른손 접점 크게 보기" title="오른손 확대" id="rightZoom"><svg id="rightCrop"></svg></button><div><small>오른손 <i data-icon="sound"></i></small><strong id="right"></strong><span id="key"></span></div></div>
@@ -17,21 +17,23 @@
 </aside></section>
 <section class="pad"><div class="row"><div class="seg" id="oct"><button data-id="3">낮은</button><button data-id="4">가온</button><button data-id="5">높은</button></div>
 <button id="sharp"><b>♯ / ♭</b> 반음 <em></em></button><div id="hint" role="status"></div></div>
-<div id="digits"></div>
-<div class="playback"><button id="prev" data-icon="prev">이전</button><button id="replay" data-icon="repeat">다시 보기</button><button id="pause" title="일시정지" data-icon="pause"></button><button id="next">다음<i data-icon="next"></i></button><button id="auto" data-icon="play">이어 보기</button></div>
+<div id="digits" aria-label="오른손 계이름 선택"></div>
+<div id="leftInput" hidden><div class="bass-heading"><strong>왼손 버튼 선택</strong><span>C 기본베이스에는 촉각 표시가 있어요.</span></div><div id="bassBoard" role="group" aria-label="왼손 베이스 버튼판"></div><p class="bass-guide">화살표 키로 버튼을 이동하고 Enter 또는 Space로 선택할 수 있어요. 같은 소리라도 줄과 칸이 정확해야 합니다.</p></div>
+<button id="listenMelody" hidden>선율로 듣기</button>
+<div class="playback"><button id="prev" data-icon="prev">이전</button><button id="replay" data-icon="repeat">다시 보기</button><button id="pause" title="일시정지" data-icon="pause"></button><button id="next">다음<i data-icon="next"></i></button><button id="auto" data-icon="play">이어 보기</button><button id="still">정지 보기</button></div>
 </section></main>
 <dialog id="options"><form method="dialog"><button data-icon="x" title="닫기"></button></form><h2>연습 설정</h2>
 <label>오른손 음량<input id="treble" type="range" min="0" max="100" value="75"></label>
 <label>왼손 음량<input id="low" type="range" min="0" max="100" value="55"></label>
 <label>악기 레지스터<select id="profile"><option>8′ + 16′ 자동</option><option>8′ 전용</option></select></label>
-<label>반주 시 오른손 쉬기<input id="rest" type="checkbox"></label>
+<label>건반 범위<select id="trebleSize"><option value="41">41건반</option><option value="37">37건반</option><option value="34">34건반</option><option value="26">26건반</option></select></label><label>베이스 범위<select id="bassSize"><option value="120">120베이스 (6줄)</option><option value="100">100베이스 (5줄)</option><option value="96">96베이스 (6줄)</option><option value="80">80베이스 (5줄)</option><option value="72">72베이스 (6줄)</option><option value="60">60베이스 (5줄)</option><option value="48">48베이스 (6줄)</option><option value="40">40베이스 (5줄)</option></select></label><label>반주 시 오른손 쉬기<input id="rest" type="checkbox"></label>
 <label>동작 줄이기<input id="reduce" type="checkbox"></label>
 <label>시범 동작별 멈춤<input id="step" type="checkbox"></label>
-<p>41건반 · 120베이스 교육용 모델입니다. 8′ 전용의 최저 실음은 F3입니다. 실물로 따라 할 때는 저음 수업에서 직접 16′를 선택하세요.</p><button id="reset">초기화</button></dialog>
+<p>41건반/120베이스 모형에서 선택 범위를 표시합니다. 범위 밖 건반·버튼은 연주되지 않습니다. 41건반 8′ 전용의 최저 실음은 F3입니다. 실물로 따라 할 때는 저음 수업에서 직접 16′를 선택하세요.</p><button id="reset">초기화</button></dialog>
 <dialog id="guide"><form method="dialog"><button data-icon="x" title="닫기"></button></form><h2>연습 방법</h2>
 <p>숫자 1~7은 도~시를 선택합니다. 손끝 원 안의 1~5는 엄지, 검지, 중지, 약지, 소지입니다. 확대창을 눌러 손끝을 크게 보세요.</p>
 <h3>음역과 반음</h3><p>Ctrl은 낮은 음, Shift는 높은 음, Alt는 반음입니다. 함께 누를 수 있어요. 브라우저에서 탭이 바뀌면 화면의 음역 버튼을 사용하세요. 미–파와 시–도는 이미 반음 간격입니다.</p>
-<h3>수업과 재생</h3><p>자유 연습에서는 원하는 음을, 레슨에서는 표시된 목표를 누르세요. 이전·다음은 단계를 이동하고 이어 보기는 레슨을 자동 시연합니다. 직접 연주는 누르는 동안 소리를 냅니다. 설정에서 동작별 멈춤을 켜면 재개 버튼으로 접촉과 발음을 나눠 볼 수 있습니다.</p>
-<p>선율은 왼손으로 벨로즈만 움직입니다. 양손은 같은 음이름의 기본 베이스를, 반주는 C 베이스와 C 장화음을 연습합니다. 왼손 단음 찾기에는 약지를 쓰며 실제 곡의 운지는 달라집니다.</p>
-<h3>현재 운지 자료</h3><p id="source"></p><p>8′와 16′는 같은 건반에서 한 옥타브 차이가 납니다. 베이스는 수업용 C2~B2로 합성합니다. 도면과 자세는 교육용 예시이며 연주자 감수 전입니다.</p><a href="https://drive.google.com/drive/folders/1HfWw0oig11X9_BpZ0zEHxoLcBnluFX9C" target="_blank" rel="noreferrer">교재 및 도면 자료실</a><p><a href="./accordion-kit.zip" download>오프라인 앱 · 원본 코드 · 감수 자료 받기</a></p></dialog>
+<h3>수업과 재생</h3><p>자유 연습에서는 원하는 음을, 레슨에서는 표시된 목표를 누르세요. 이전·다음은 단계를 이동하고 이어 보기는 레슨을 자동 시연합니다. 정지 보기는 현재 단계의 누름 자세를 소리 없이 보여 줍니다. 직접 연주는 누르는 동안 소리를 냅니다. 설정에서 동작별 멈춤을 켜면 재개 버튼으로 접촉과 발음을 나눠 볼 수 있습니다.</p>
+<p>선율은 왼손으로 벨로즈만 움직입니다. 양손은 같은 음이름의 기본 베이스를, 반주는 C 베이스와 C 장화음을 연습합니다. 자유 연습의 왼손 단음 찾기에는 약지를 씁니다. 왼손 수업에서는 기본·카운터베이스와 화음의 실제 줄·칸을 선택하고 교본의 손가락 순서를 따릅니다.</p>
+<h3>3D 운지와 악기</h3><p>원문 수업에서 선율 익히기 또는 왼손 익히기를 선택하고 표시 방식을 3D 운지 검수로 변경하세요. 정면·손 확대에서 접촉 위치와 모션을 검토할 수 있습니다. 정지 접점과 건반·버튼 이동 검사는 통과했으나 손가락 사이 겹침과 손목 자세를 보완해야 합니다. 3D 악기 보기는 회전 가능한 본체입니다. 자동 수업과 미검증 양손·자유 조합은 2D로 제공합니다.</p><h3>현재 운지 자료</h3><p id="source"></p><p>8′와 16′는 같은 건반에서 한 옥타브 차이가 납니다. 베이스는 수업용 C2~B2로 합성합니다. 도면과 자세는 교육용 예시이며 연주자 감수 전입니다.</p><a href="https://drive.google.com/drive/folders/1HfWw0oig11X9_BpZ0zEHxoLcBnluFX9C" target="_blank" rel="noreferrer">교재 및 도면 자료실</a><p><a href="./accordion-kit.zip" download>오프라인 앱 · 원본 코드 · 감수 자료 받기</a></p></dialog>
 <script>/*app*/</script></body></html>

@@ -1,0 +1,688 @@
+{
+  "method": "Separated digit triangle-pair non-coplanar crossing tests and skin versus static case/strap triangle surfaces at n+0.5 s. Dominant digit weight > .75; exclude palm and mixed web triangles. Left parent local coordinates represent closed and open Bass parenting. This does not evaluate coplanar touching, inter-frame crossings, penetration depth, ergonomic strap alignment.",
+  "sha256": "298160c236d60c73495f145cf2ec77376e59b34ae7b6829b35085b81eb623daa",
+  "file": "accordion_hands_light.glb",
+  "testedSteps": 68,
+  "selfCrossingStepCount": 68,
+  "caseCrossingStepCount": 0,
+  "steps": [
+    {
+      "clip": "Ex_C_position",
+      "n": 1,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 4,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 69
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_position",
+      "n": 5,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "3-4": 28
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 1,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 4,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 69
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_D_position",
+      "n": 5,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "3-4": 28
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 1,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 4,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 5,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 6,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 7,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 69
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_C_major_1oct_ascending",
+      "n": 8,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "3-4": 28
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 1,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 4,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "2-3": 8,
+        "4-5": 47
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 5,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 159,
+        "4-5": 49
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 6,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "1-2": 133,
+        "4-5": 47
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 7,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "1-2": 80,
+        "2-3": 8,
+        "4-5": 76
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_G_major_1oct_ascending",
+      "n": 8,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "1-2": 129,
+        "2-3": 8
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 1,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 10,
+        "4-5": 17
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 152,
+        "3-4": 10,
+        "4-5": 17
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "1-2": 109,
+        "3-4": 22,
+        "4-5": 17
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 4,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "1-2": 71,
+        "2-3": 58,
+        "3-4": 3,
+        "4-5": 20
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 5,
+      "finger": 1,
+      "selfCrossingTrianglePairs": {
+        "3-4": 24,
+        "4-5": 19
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 6,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 91,
+        "3-4": 34,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 7,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 102,
+        "4-5": 18
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_F_major_1oct_ascending",
+      "n": 8,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 69
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_bass_chord",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "2-3": 390,
+        "4-5": 182
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_bass_chord",
+      "n": 2,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "2-3": 119,
+        "3-4": 339,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_G_bass_chord",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "2-3": 390,
+        "4-5": 182
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_G_bass_chord",
+      "n": 2,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "2-3": 119,
+        "3-4": 339,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_F_bass_chord",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "2-3": 390,
+        "4-5": 182
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_F_bass_chord",
+      "n": 2,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "2-3": 119,
+        "3-4": 339,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "2-3": 390,
+        "4-5": 182
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 2,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "2-3": 119,
+        "3-4": 339,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 3,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 160,
+        "3-4": 333,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_C_major",
+      "n": 4,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "2-3": 119,
+        "3-4": 339,
+        "4-5": 21
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_G7",
+      "n": 4,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 3,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_alt_bass_Dm",
+      "n": 4,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 2,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 3,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 4,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "2-3": 166
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 5,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 6,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "2-3": 167
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 7,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_ascending",
+      "n": 8,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 1,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 2,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 3,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "2-3": 167
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 4,
+      "finger": 3,
+      "selfCrossingTrianglePairs": {
+        "3-4": 116,
+        "4-5": 4
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 5,
+      "finger": 5,
+      "selfCrossingTrianglePairs": {
+        "2-3": 166
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 6,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 7,
+      "finger": 2,
+      "selfCrossingTrianglePairs": {
+        "2-3": 143,
+        "4-5": 22
+      },
+      "caseCrossingTrianglePairs": {}
+    },
+    {
+      "clip": "Ex_LH_C_major_bass_scale_descending",
+      "n": 8,
+      "finger": 4,
+      "selfCrossingTrianglePairs": {
+        "4-5": 179
+      },
+      "caseCrossingTrianglePairs": {}
+    }
+  ]
+}

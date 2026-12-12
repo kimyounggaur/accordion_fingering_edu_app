@@ -1,0 +1,595 @@
+{
+  "method": "Post-export GLB quaternion/translation evaluation, deformed full skin mesh vertices, conservative playable surface top footprints (1mm inset keyboard; 2.7mm radial bass, bevels excluded). Closed-coordinate sampling at 60Hz + exact step timing boundaries, rigid Bass parenting preserves hand/panel relative transforms when opening. No side, triangle-triangle, strap/case or self-collision validation.",
+  "limits": {
+    "maxPenetrationMm": 0.3,
+    "minIdleClearanceMm": 1.5
+  },
+  "models": [
+    {
+      "model": "accordion_hands_light.glb",
+      "sha256": "298160c236d60c73495f145cf2ec77376e59b34ae7b6829b35085b81eb623daa",
+      "results": [
+        {
+          "clip": "Ex_C_position",
+          "samples": 421,
+          "worstPenetrationMm": [
+            0.010686315197516727,
+            "Key_E4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000751245006,
+            "Key_C4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_D_position",
+          "samples": 421,
+          "worstPenetrationMm": [
+            0.010681947897175914,
+            "Key_F4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000003595754508,
+            "Key_D4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_C_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.010686761664574496,
+            "Key_A4",
+            6.233333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000751245006,
+            "Key_C4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_G_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.011361777649390725,
+            "Key_E5",
+            6.233333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000001353812946,
+            "Key_G5",
+            9.0,
+            5
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_F_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.011362660433500427,
+            "Key_A4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999996987542545,
+            "Key_F5",
+            9.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.20454777675328e-06,
+            "Btn_MAJ_c00",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989913672513,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_G_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.288786809169558e-06,
+            "Btn_MAJ_p01",
+            2.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999990006626867,
+            "Btn_FB_p01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_F_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.245141971425674e-06,
+            "Btn_MAJ_m01",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989685662431,
+            "Btn_FB_m01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_C_major",
+          "samples": 361,
+          "worstPenetrationMm": [
+            9.20454777675328e-06,
+            "Btn_MAJ_c00",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989913672513,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_G7",
+          "samples": 361,
+          "worstPenetrationMm": [
+            1.011508776738168e-05,
+            "Btn_FB_p02",
+            3.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.00000057897961,
+            "Btn_FB_p01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_Dm",
+          "samples": 361,
+          "worstPenetrationMm": [
+            9.594414721036948e-06,
+            "Btn_FB_p03",
+            3.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999998675406921,
+            "Btn_MIN_p02",
+            5.0,
+            2
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_major_bass_scale_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            9.260986422177098e-06,
+            "Btn_FB_p01",
+            5.933333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000386221785,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_major_bass_scale_descending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            9.260986422177098e-06,
+            "Btn_FB_p01",
+            4.933333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000386221785,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        }
+      ],
+      "pass": true
+    },
+    {
+      "model": "accordion_hands.glb",
+      "sha256": "a98831bc2a251ba4d8bb740dd9510c5060f267248f5527ddcb75ca7646a9837f",
+      "results": [
+        {
+          "clip": "Ex_C_position",
+          "samples": 421,
+          "worstPenetrationMm": [
+            0.010686315197516727,
+            "Key_E4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000751245006,
+            "Key_C4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_D_position",
+          "samples": 421,
+          "worstPenetrationMm": [
+            0.010681947897175914,
+            "Key_F4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000003595754508,
+            "Key_D4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_C_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.010686761664574496,
+            "Key_A4",
+            6.233333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000751245006,
+            "Key_C4",
+            0.0,
+            1
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_G_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.011361777649390725,
+            "Key_E5",
+            6.233333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000001353812946,
+            "Key_G5",
+            9.0,
+            5
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_F_major_1oct_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            0.011362660433500427,
+            "Key_A4",
+            3.2333333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999996987542545,
+            "Key_F5",
+            9.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.20454777675328e-06,
+            "Btn_MAJ_c00",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989913672513,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_G_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.288786809169558e-06,
+            "Btn_MAJ_p01",
+            2.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999990006626867,
+            "Btn_FB_p01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_F_bass_chord",
+          "samples": 241,
+          "worstPenetrationMm": [
+            9.245141971425674e-06,
+            "Btn_MAJ_m01",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989685662431,
+            "Btn_FB_m01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_C_major",
+          "samples": 361,
+          "worstPenetrationMm": [
+            9.20454777675328e-06,
+            "Btn_MAJ_c00",
+            2.283333333333333,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999989913672513,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_G7",
+          "samples": 361,
+          "worstPenetrationMm": [
+            1.011508776738168e-05,
+            "Btn_FB_p02",
+            3.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.00000057897961,
+            "Btn_FB_p01",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_alt_bass_Dm",
+          "samples": 361,
+          "worstPenetrationMm": [
+            9.594414721036948e-06,
+            "Btn_FB_p03",
+            3.95,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -9.999998675406921,
+            "Btn_MIN_p02",
+            5.0,
+            2
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_major_bass_scale_ascending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            9.260986422177098e-06,
+            "Btn_FB_p01",
+            5.933333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000386221785,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        },
+        {
+          "clip": "Ex_LH_C_major_bass_scale_descending",
+          "samples": 601,
+          "worstPenetrationMm": [
+            9.260986422177098e-06,
+            "Btn_FB_p01",
+            4.933333333333334,
+            3
+          ],
+          "maxIdlePenetrationMm": [
+            -10.000000386221785,
+            "Btn_FB_c00",
+            0.0,
+            4
+          ],
+          "penetratingFrames": 0,
+          "holdPenetratingFrames": 0,
+          "idleUnderClearanceFrames": 0,
+          "holdIdleUnderClearanceFrames": 0,
+          "worstPenetrationExamples": [],
+          "worstIdleExamples": []
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
