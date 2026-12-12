@@ -1,0 +1,59 @@
+﻿악기,손,exercise_id,연습명,방향,순번,음명_옥타브,계이름_고정도,손가락번호,손가락명,출처,페이지,검증 구분
+piano_accordion,right,C_position,C 포지션,position,1,C4,도,1,엄지,Alfred Teach Yourself to Play Accordion,PDF 4쪽 / 교본 16쪽,교본 5음 기본 배치
+piano_accordion,right,C_position,C 포지션,position,2,D4,레,2,검지,Alfred Teach Yourself to Play Accordion,PDF 4쪽 / 교본 16쪽,교본 5음 기본 배치
+piano_accordion,right,C_position,C 포지션,position,3,E4,미,3,중지,Alfred Teach Yourself to Play Accordion,PDF 4쪽 / 교본 16쪽,교본 5음 기본 배치
+piano_accordion,right,C_position,C 포지션,position,4,F4,파,4,약지,Alfred Teach Yourself to Play Accordion,PDF 4쪽 / 교본 16쪽,교본 5음 기본 배치
+piano_accordion,right,C_position,C 포지션,position,5,G4,솔,5,소지,Alfred Teach Yourself to Play Accordion,PDF 4쪽 / 교본 16쪽,교본 5음 기본 배치
+piano_accordion,right,D_position,D 포지션,position,1,D4,레,1,엄지,Alfred Teach Yourself to Play Accordion,PDF 5쪽 / 교본 24쪽,교본 5음 기본 배치
+piano_accordion,right,D_position,D 포지션,position,2,E4,미,2,검지,Alfred Teach Yourself to Play Accordion,PDF 5쪽 / 교본 24쪽,교본 5음 기본 배치
+piano_accordion,right,D_position,D 포지션,position,3,F4,파,3,중지,Alfred Teach Yourself to Play Accordion,PDF 5쪽 / 교본 24쪽,교본 5음 기본 배치
+piano_accordion,right,D_position,D 포지션,position,4,G4,솔,4,약지,Alfred Teach Yourself to Play Accordion,PDF 5쪽 / 교본 24쪽,교본 5음 기본 배치
+piano_accordion,right,D_position,D 포지션,position,5,A4,라,5,소지,Alfred Teach Yourself to Play Accordion,PDF 5쪽 / 교본 24쪽,교본 5음 기본 배치
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,1,C4,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,2,D4,레,2,검지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,3,E4,미,3,중지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,4,F4,파,1,엄지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,5,G4,솔,2,검지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,6,A4,라,3,중지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,7,B4,시,4,약지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,ascending,8,C5,도,5,소지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,시험 기준에 번호 명시
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,1,C5,도,5,소지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,2,B4,시,4,약지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,3,A4,라,3,중지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,4,G4,솔,2,검지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,5,F4,파,1,엄지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,6,E4,미,3,중지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,7,D4,레,2,검지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,C_major_1oct,다장조 1옥타브,descending,8,C4,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 12쪽 / 인쇄 10쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,1,G4,솔,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,2,A4,라,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,3,B4,시,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,4,C5,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,5,D5,레,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,6,E5,미,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,7,F#5,파♯,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,ascending,8,G5,솔,5,소지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,1,G5,솔,5,소지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,2,F#5,파♯,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,3,E5,미,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,4,D5,레,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,5,C5,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,6,B4,시,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,7,A4,라,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,G_major_1oct,사장조 1옥타브,descending,8,G4,솔,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,1,F4,파,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,2,G4,솔,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,3,A4,라,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,4,Bb4,시♭,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,5,C5,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,6,D5,레,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,7,E5,미,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,ascending,8,F5,파,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,시험 기준에 번호 명시
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,1,F5,파,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,2,E5,미,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,3,D5,레,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,4,C5,도,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,5,Bb4,시♭,4,약지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,6,A4,라,3,중지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,7,G4,솔,2,검지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님
+piano_accordion,right,F_major_1oct,바장조 1옥타브,descending,8,F4,파,1,엄지,LCME Accordion Grades Repertoire List,PDF 14쪽 / 인쇄 12쪽,상행 역순으로 만든 교육용 예시; 원문 직접 명시 아님

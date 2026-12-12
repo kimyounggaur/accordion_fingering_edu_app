@@ -1,0 +1,2325 @@
+{
+  "profile": {
+    "id": "teaching-41-120",
+    "trebleMin": 53,
+    "trebleMax": 93,
+    "registers": [
+      8,
+      16
+    ],
+    "trebleKeys": [
+      {
+        "id": "treble-53",
+        "midi": 53,
+        "dark": false,
+        "x": 812,
+        "y": 60,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-54",
+        "midi": 54,
+        "dark": true,
+        "x": 757,
+        "y": 70,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-55",
+        "midi": 55,
+        "dark": false,
+        "x": 812,
+        "y": 80,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-56",
+        "midi": 56,
+        "dark": true,
+        "x": 757,
+        "y": 90,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-57",
+        "midi": 57,
+        "dark": false,
+        "x": 812,
+        "y": 100,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-58",
+        "midi": 58,
+        "dark": true,
+        "x": 757,
+        "y": 110,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-59",
+        "midi": 59,
+        "dark": false,
+        "x": 812,
+        "y": 120,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-60",
+        "midi": 60,
+        "dark": false,
+        "x": 812,
+        "y": 140,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-61",
+        "midi": 61,
+        "dark": true,
+        "x": 757,
+        "y": 150,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-62",
+        "midi": 62,
+        "dark": false,
+        "x": 812,
+        "y": 160,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-63",
+        "midi": 63,
+        "dark": true,
+        "x": 757,
+        "y": 170,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-64",
+        "midi": 64,
+        "dark": false,
+        "x": 812,
+        "y": 180,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-65",
+        "midi": 65,
+        "dark": false,
+        "x": 812,
+        "y": 200,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-66",
+        "midi": 66,
+        "dark": true,
+        "x": 757,
+        "y": 210,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-67",
+        "midi": 67,
+        "dark": false,
+        "x": 812,
+        "y": 220,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-68",
+        "midi": 68,
+        "dark": true,
+        "x": 757,
+        "y": 230,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-69",
+        "midi": 69,
+        "dark": false,
+        "x": 812,
+        "y": 240,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-70",
+        "midi": 70,
+        "dark": true,
+        "x": 757,
+        "y": 250,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-71",
+        "midi": 71,
+        "dark": false,
+        "x": 812,
+        "y": 260,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-72",
+        "midi": 72,
+        "dark": false,
+        "x": 812,
+        "y": 280,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-73",
+        "midi": 73,
+        "dark": true,
+        "x": 757,
+        "y": 290,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-74",
+        "midi": 74,
+        "dark": false,
+        "x": 812,
+        "y": 300,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-75",
+        "midi": 75,
+        "dark": true,
+        "x": 757,
+        "y": 310,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-76",
+        "midi": 76,
+        "dark": false,
+        "x": 812,
+        "y": 320,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-77",
+        "midi": 77,
+        "dark": false,
+        "x": 812,
+        "y": 340,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-78",
+        "midi": 78,
+        "dark": true,
+        "x": 757,
+        "y": 350,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-79",
+        "midi": 79,
+        "dark": false,
+        "x": 812,
+        "y": 360,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-80",
+        "midi": 80,
+        "dark": true,
+        "x": 757,
+        "y": 370,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-81",
+        "midi": 81,
+        "dark": false,
+        "x": 812,
+        "y": 380,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-82",
+        "midi": 82,
+        "dark": true,
+        "x": 757,
+        "y": 390,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-83",
+        "midi": 83,
+        "dark": false,
+        "x": 812,
+        "y": 400,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-84",
+        "midi": 84,
+        "dark": false,
+        "x": 812,
+        "y": 420,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-85",
+        "midi": 85,
+        "dark": true,
+        "x": 757,
+        "y": 430,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-86",
+        "midi": 86,
+        "dark": false,
+        "x": 812,
+        "y": 440,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-87",
+        "midi": 87,
+        "dark": true,
+        "x": 757,
+        "y": 450,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-88",
+        "midi": 88,
+        "dark": false,
+        "x": 812,
+        "y": 460,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-89",
+        "midi": 89,
+        "dark": false,
+        "x": 812,
+        "y": 480,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-90",
+        "midi": 90,
+        "dark": true,
+        "x": 757,
+        "y": 490,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-91",
+        "midi": 91,
+        "dark": false,
+        "x": 812,
+        "y": 500,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      },
+      {
+        "id": "treble-92",
+        "midi": 92,
+        "dark": true,
+        "x": 757,
+        "y": 510,
+        "hinge": 716,
+        "width": 66,
+        "height": 12,
+        "depth": 2,
+        "label": 841
+      },
+      {
+        "id": "treble-93",
+        "midi": 93,
+        "dark": false,
+        "x": 812,
+        "y": 520,
+        "hinge": 716,
+        "width": 118,
+        "height": 19.4,
+        "depth": 4,
+        "label": 841
+      }
+    ],
+    "bassButtons": [
+      {
+        "id": "bass:counter:-9",
+        "pc": 1,
+        "col": -9,
+        "row": 0,
+        "x": 316,
+        "y": 467,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-9",
+        "pc": 9,
+        "col": -9,
+        "row": 1,
+        "x": 293,
+        "y": 475,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-9",
+        "pc": 9,
+        "col": -9,
+        "row": 2,
+        "x": 270,
+        "y": 483,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-9",
+        "pc": 9,
+        "col": -9,
+        "row": 3,
+        "x": 247,
+        "y": 491,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-9",
+        "pc": 9,
+        "col": -9,
+        "row": 4,
+        "x": 224,
+        "y": 499,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-9",
+        "pc": 9,
+        "col": -9,
+        "row": 5,
+        "x": 201,
+        "y": 507,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-8",
+        "pc": 8,
+        "col": -8,
+        "row": 0,
+        "x": 316,
+        "y": 447,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-8",
+        "pc": 4,
+        "col": -8,
+        "row": 1,
+        "x": 293,
+        "y": 455,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-8",
+        "pc": 4,
+        "col": -8,
+        "row": 2,
+        "x": 270,
+        "y": 463,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-8",
+        "pc": 4,
+        "col": -8,
+        "row": 3,
+        "x": 247,
+        "y": 471,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-8",
+        "pc": 4,
+        "col": -8,
+        "row": 4,
+        "x": 224,
+        "y": 479,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-8",
+        "pc": 4,
+        "col": -8,
+        "row": 5,
+        "x": 201,
+        "y": 487,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-7",
+        "pc": 3,
+        "col": -7,
+        "row": 0,
+        "x": 316,
+        "y": 427,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-7",
+        "pc": 11,
+        "col": -7,
+        "row": 1,
+        "x": 293,
+        "y": 435,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-7",
+        "pc": 11,
+        "col": -7,
+        "row": 2,
+        "x": 270,
+        "y": 443,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-7",
+        "pc": 11,
+        "col": -7,
+        "row": 3,
+        "x": 247,
+        "y": 451,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-7",
+        "pc": 11,
+        "col": -7,
+        "row": 4,
+        "x": 224,
+        "y": 459,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-7",
+        "pc": 11,
+        "col": -7,
+        "row": 5,
+        "x": 201,
+        "y": 467,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-6",
+        "pc": 10,
+        "col": -6,
+        "row": 0,
+        "x": 316,
+        "y": 407,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-6",
+        "pc": 6,
+        "col": -6,
+        "row": 1,
+        "x": 293,
+        "y": 415,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-6",
+        "pc": 6,
+        "col": -6,
+        "row": 2,
+        "x": 270,
+        "y": 423,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-6",
+        "pc": 6,
+        "col": -6,
+        "row": 3,
+        "x": 247,
+        "y": 431,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-6",
+        "pc": 6,
+        "col": -6,
+        "row": 4,
+        "x": 224,
+        "y": 439,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-6",
+        "pc": 6,
+        "col": -6,
+        "row": 5,
+        "x": 201,
+        "y": 447,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-5",
+        "pc": 5,
+        "col": -5,
+        "row": 0,
+        "x": 316,
+        "y": 387,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-5",
+        "pc": 1,
+        "col": -5,
+        "row": 1,
+        "x": 293,
+        "y": 395,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-5",
+        "pc": 1,
+        "col": -5,
+        "row": 2,
+        "x": 270,
+        "y": 403,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-5",
+        "pc": 1,
+        "col": -5,
+        "row": 3,
+        "x": 247,
+        "y": 411,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-5",
+        "pc": 1,
+        "col": -5,
+        "row": 4,
+        "x": 224,
+        "y": 419,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-5",
+        "pc": 1,
+        "col": -5,
+        "row": 5,
+        "x": 201,
+        "y": 427,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-4",
+        "pc": 0,
+        "col": -4,
+        "row": 0,
+        "x": 316,
+        "y": 367,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-4",
+        "pc": 8,
+        "col": -4,
+        "row": 1,
+        "x": 293,
+        "y": 375,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-4",
+        "pc": 8,
+        "col": -4,
+        "row": 2,
+        "x": 270,
+        "y": 383,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-4",
+        "pc": 8,
+        "col": -4,
+        "row": 3,
+        "x": 247,
+        "y": 391,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-4",
+        "pc": 8,
+        "col": -4,
+        "row": 4,
+        "x": 224,
+        "y": 399,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-4",
+        "pc": 8,
+        "col": -4,
+        "row": 5,
+        "x": 201,
+        "y": 407,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-3",
+        "pc": 7,
+        "col": -3,
+        "row": 0,
+        "x": 316,
+        "y": 347,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-3",
+        "pc": 3,
+        "col": -3,
+        "row": 1,
+        "x": 293,
+        "y": 355,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-3",
+        "pc": 3,
+        "col": -3,
+        "row": 2,
+        "x": 270,
+        "y": 363,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-3",
+        "pc": 3,
+        "col": -3,
+        "row": 3,
+        "x": 247,
+        "y": 371,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-3",
+        "pc": 3,
+        "col": -3,
+        "row": 4,
+        "x": 224,
+        "y": 379,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-3",
+        "pc": 3,
+        "col": -3,
+        "row": 5,
+        "x": 201,
+        "y": 387,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-2",
+        "pc": 2,
+        "col": -2,
+        "row": 0,
+        "x": 316,
+        "y": 327,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-2",
+        "pc": 10,
+        "col": -2,
+        "row": 1,
+        "x": 293,
+        "y": 335,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-2",
+        "pc": 10,
+        "col": -2,
+        "row": 2,
+        "x": 270,
+        "y": 343,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-2",
+        "pc": 10,
+        "col": -2,
+        "row": 3,
+        "x": 247,
+        "y": 351,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-2",
+        "pc": 10,
+        "col": -2,
+        "row": 4,
+        "x": 224,
+        "y": 359,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-2",
+        "pc": 10,
+        "col": -2,
+        "row": 5,
+        "x": 201,
+        "y": 367,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:-1",
+        "pc": 9,
+        "col": -1,
+        "row": 0,
+        "x": 316,
+        "y": 307,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:-1",
+        "pc": 5,
+        "col": -1,
+        "row": 1,
+        "x": 293,
+        "y": 315,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:-1",
+        "pc": 5,
+        "col": -1,
+        "row": 2,
+        "x": 270,
+        "y": 323,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:-1",
+        "pc": 5,
+        "col": -1,
+        "row": 3,
+        "x": 247,
+        "y": 331,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:-1",
+        "pc": 5,
+        "col": -1,
+        "row": 4,
+        "x": 224,
+        "y": 339,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:-1",
+        "pc": 5,
+        "col": -1,
+        "row": 5,
+        "x": 201,
+        "y": 347,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:0",
+        "pc": 4,
+        "col": 0,
+        "row": 0,
+        "x": 316,
+        "y": 287,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:0",
+        "pc": 0,
+        "col": 0,
+        "row": 1,
+        "x": 293,
+        "y": 295,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:0",
+        "pc": 0,
+        "col": 0,
+        "row": 2,
+        "x": 270,
+        "y": 303,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:0",
+        "pc": 0,
+        "col": 0,
+        "row": 3,
+        "x": 247,
+        "y": 311,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:0",
+        "pc": 0,
+        "col": 0,
+        "row": 4,
+        "x": 224,
+        "y": 319,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:0",
+        "pc": 0,
+        "col": 0,
+        "row": 5,
+        "x": 201,
+        "y": 327,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:1",
+        "pc": 11,
+        "col": 1,
+        "row": 0,
+        "x": 316,
+        "y": 267,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:1",
+        "pc": 7,
+        "col": 1,
+        "row": 1,
+        "x": 293,
+        "y": 275,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:1",
+        "pc": 7,
+        "col": 1,
+        "row": 2,
+        "x": 270,
+        "y": 283,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:1",
+        "pc": 7,
+        "col": 1,
+        "row": 3,
+        "x": 247,
+        "y": 291,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:1",
+        "pc": 7,
+        "col": 1,
+        "row": 4,
+        "x": 224,
+        "y": 299,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:1",
+        "pc": 7,
+        "col": 1,
+        "row": 5,
+        "x": 201,
+        "y": 307,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:2",
+        "pc": 6,
+        "col": 2,
+        "row": 0,
+        "x": 316,
+        "y": 247,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:2",
+        "pc": 2,
+        "col": 2,
+        "row": 1,
+        "x": 293,
+        "y": 255,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:2",
+        "pc": 2,
+        "col": 2,
+        "row": 2,
+        "x": 270,
+        "y": 263,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:2",
+        "pc": 2,
+        "col": 2,
+        "row": 3,
+        "x": 247,
+        "y": 271,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:2",
+        "pc": 2,
+        "col": 2,
+        "row": 4,
+        "x": 224,
+        "y": 279,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:2",
+        "pc": 2,
+        "col": 2,
+        "row": 5,
+        "x": 201,
+        "y": 287,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:3",
+        "pc": 1,
+        "col": 3,
+        "row": 0,
+        "x": 316,
+        "y": 227,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:3",
+        "pc": 9,
+        "col": 3,
+        "row": 1,
+        "x": 293,
+        "y": 235,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:3",
+        "pc": 9,
+        "col": 3,
+        "row": 2,
+        "x": 270,
+        "y": 243,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:3",
+        "pc": 9,
+        "col": 3,
+        "row": 3,
+        "x": 247,
+        "y": 251,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:3",
+        "pc": 9,
+        "col": 3,
+        "row": 4,
+        "x": 224,
+        "y": 259,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:3",
+        "pc": 9,
+        "col": 3,
+        "row": 5,
+        "x": 201,
+        "y": 267,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:4",
+        "pc": 8,
+        "col": 4,
+        "row": 0,
+        "x": 316,
+        "y": 207,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:4",
+        "pc": 4,
+        "col": 4,
+        "row": 1,
+        "x": 293,
+        "y": 215,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:4",
+        "pc": 4,
+        "col": 4,
+        "row": 2,
+        "x": 270,
+        "y": 223,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:4",
+        "pc": 4,
+        "col": 4,
+        "row": 3,
+        "x": 247,
+        "y": 231,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:4",
+        "pc": 4,
+        "col": 4,
+        "row": 4,
+        "x": 224,
+        "y": 239,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:4",
+        "pc": 4,
+        "col": 4,
+        "row": 5,
+        "x": 201,
+        "y": 247,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:5",
+        "pc": 3,
+        "col": 5,
+        "row": 0,
+        "x": 316,
+        "y": 187,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:5",
+        "pc": 11,
+        "col": 5,
+        "row": 1,
+        "x": 293,
+        "y": 195,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:5",
+        "pc": 11,
+        "col": 5,
+        "row": 2,
+        "x": 270,
+        "y": 203,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:5",
+        "pc": 11,
+        "col": 5,
+        "row": 3,
+        "x": 247,
+        "y": 211,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:5",
+        "pc": 11,
+        "col": 5,
+        "row": 4,
+        "x": 224,
+        "y": 219,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:5",
+        "pc": 11,
+        "col": 5,
+        "row": 5,
+        "x": 201,
+        "y": 227,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:6",
+        "pc": 10,
+        "col": 6,
+        "row": 0,
+        "x": 316,
+        "y": 167,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:6",
+        "pc": 6,
+        "col": 6,
+        "row": 1,
+        "x": 293,
+        "y": 175,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:6",
+        "pc": 6,
+        "col": 6,
+        "row": 2,
+        "x": 270,
+        "y": 183,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:6",
+        "pc": 6,
+        "col": 6,
+        "row": 3,
+        "x": 247,
+        "y": 191,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:6",
+        "pc": 6,
+        "col": 6,
+        "row": 4,
+        "x": 224,
+        "y": 199,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:6",
+        "pc": 6,
+        "col": 6,
+        "row": 5,
+        "x": 201,
+        "y": 207,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:7",
+        "pc": 5,
+        "col": 7,
+        "row": 0,
+        "x": 316,
+        "y": 147,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:7",
+        "pc": 1,
+        "col": 7,
+        "row": 1,
+        "x": 293,
+        "y": 155,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:7",
+        "pc": 1,
+        "col": 7,
+        "row": 2,
+        "x": 270,
+        "y": 163,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:7",
+        "pc": 1,
+        "col": 7,
+        "row": 3,
+        "x": 247,
+        "y": 171,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:7",
+        "pc": 1,
+        "col": 7,
+        "row": 4,
+        "x": 224,
+        "y": 179,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:7",
+        "pc": 1,
+        "col": 7,
+        "row": 5,
+        "x": 201,
+        "y": 187,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:8",
+        "pc": 0,
+        "col": 8,
+        "row": 0,
+        "x": 316,
+        "y": 127,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:8",
+        "pc": 8,
+        "col": 8,
+        "row": 1,
+        "x": 293,
+        "y": 135,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:8",
+        "pc": 8,
+        "col": 8,
+        "row": 2,
+        "x": 270,
+        "y": 143,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:8",
+        "pc": 8,
+        "col": 8,
+        "row": 3,
+        "x": 247,
+        "y": 151,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:8",
+        "pc": 8,
+        "col": 8,
+        "row": 4,
+        "x": 224,
+        "y": 159,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:8",
+        "pc": 8,
+        "col": 8,
+        "row": 5,
+        "x": 201,
+        "y": 167,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:9",
+        "pc": 7,
+        "col": 9,
+        "row": 0,
+        "x": 316,
+        "y": 107,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:9",
+        "pc": 3,
+        "col": 9,
+        "row": 1,
+        "x": 293,
+        "y": 115,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:9",
+        "pc": 3,
+        "col": 9,
+        "row": 2,
+        "x": 270,
+        "y": 123,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:9",
+        "pc": 3,
+        "col": 9,
+        "row": 3,
+        "x": 247,
+        "y": 131,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:9",
+        "pc": 3,
+        "col": 9,
+        "row": 4,
+        "x": 224,
+        "y": 139,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:9",
+        "pc": 3,
+        "col": 9,
+        "row": 5,
+        "x": 201,
+        "y": 147,
+        "depth": 2
+      },
+      {
+        "id": "bass:counter:10",
+        "pc": 2,
+        "col": 10,
+        "row": 0,
+        "x": 316,
+        "y": 87,
+        "depth": 2
+      },
+      {
+        "id": "bass:fund:10",
+        "pc": 10,
+        "col": 10,
+        "row": 1,
+        "x": 293,
+        "y": 95,
+        "depth": 2
+      },
+      {
+        "id": "bass:maj:10",
+        "pc": 10,
+        "col": 10,
+        "row": 2,
+        "x": 270,
+        "y": 103,
+        "depth": 2
+      },
+      {
+        "id": "bass:min:10",
+        "pc": 10,
+        "col": 10,
+        "row": 3,
+        "x": 247,
+        "y": 111,
+        "depth": 2
+      },
+      {
+        "id": "bass:seven:10",
+        "pc": 10,
+        "col": 10,
+        "row": 4,
+        "x": 224,
+        "y": 119,
+        "depth": 2
+      },
+      {
+        "id": "bass:dim:10",
+        "pc": 10,
+        "col": 10,
+        "row": 5,
+        "x": 201,
+        "y": 127,
+        "depth": 2
+      }
+    ],
+    "bassVoicing": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ]
+  },
+  "lessons": {
+    "free": [],
+    "P-C": [
+      {
+        "lesson": "P-C",
+        "id": "C_position/position/1",
+        "midi": 60,
+        "finger": 1,
+        "spelling": "C4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 4쪽 / 교본 16쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-C",
+        "id": "C_position/position/2",
+        "midi": 62,
+        "finger": 2,
+        "spelling": "D4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 4쪽 / 교본 16쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-C",
+        "id": "C_position/position/3",
+        "midi": 64,
+        "finger": 3,
+        "spelling": "E4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 4쪽 / 교본 16쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-C",
+        "id": "C_position/position/4",
+        "midi": 65,
+        "finger": 4,
+        "spelling": "F4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 4쪽 / 교본 16쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-C",
+        "id": "C_position/position/5",
+        "midi": 67,
+        "finger": 5,
+        "spelling": "G4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 4쪽 / 교본 16쪽",
+        "evidence": "source",
+        "review": "draft"
+      }
+    ],
+    "P-D": [
+      {
+        "lesson": "P-D",
+        "id": "D_position/position/1",
+        "midi": 62,
+        "finger": 1,
+        "spelling": "D4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 5쪽 / 교본 24쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-D",
+        "id": "D_position/position/2",
+        "midi": 64,
+        "finger": 2,
+        "spelling": "E4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 5쪽 / 교본 24쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-D",
+        "id": "D_position/position/3",
+        "midi": 65,
+        "finger": 3,
+        "spelling": "F4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 5쪽 / 교본 24쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-D",
+        "id": "D_position/position/4",
+        "midi": 67,
+        "finger": 4,
+        "spelling": "G4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 5쪽 / 교본 24쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "P-D",
+        "id": "D_position/position/5",
+        "midi": 69,
+        "finger": 5,
+        "spelling": "A4",
+        "source": "Alfred Teach Yourself to Play Accordion · PDF 5쪽 / 교본 24쪽",
+        "evidence": "source",
+        "review": "draft"
+      }
+    ],
+    "S-C": [
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/1",
+        "midi": 60,
+        "finger": 1,
+        "spelling": "C4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/2",
+        "midi": 62,
+        "finger": 2,
+        "spelling": "D4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/3",
+        "midi": 64,
+        "finger": 3,
+        "spelling": "E4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/4",
+        "midi": 65,
+        "finger": 1,
+        "spelling": "F4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/5",
+        "midi": 67,
+        "finger": 2,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/6",
+        "midi": 69,
+        "finger": 3,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/7",
+        "midi": 71,
+        "finger": 4,
+        "spelling": "B4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C",
+        "id": "C_major_1oct/ascending/8",
+        "midi": 72,
+        "finger": 5,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "source",
+        "review": "draft"
+      }
+    ],
+    "S-C-down": [
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/1",
+        "midi": 72,
+        "finger": 5,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/2",
+        "midi": 71,
+        "finger": 4,
+        "spelling": "B4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/3",
+        "midi": 69,
+        "finger": 3,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/4",
+        "midi": 67,
+        "finger": 2,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/5",
+        "midi": 65,
+        "finger": 1,
+        "spelling": "F4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/6",
+        "midi": 64,
+        "finger": 3,
+        "spelling": "E4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/7",
+        "midi": 62,
+        "finger": 2,
+        "spelling": "D4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-C-down",
+        "id": "C_major_1oct/descending/8",
+        "midi": 60,
+        "finger": 1,
+        "spelling": "C4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 12쪽 / 인쇄 10쪽",
+        "evidence": "derived",
+        "review": "draft"
+      }
+    ],
+    "S-G": [
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/1",
+        "midi": 67,
+        "finger": 1,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/2",
+        "midi": 69,
+        "finger": 2,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/3",
+        "midi": 71,
+        "finger": 3,
+        "spelling": "B4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/4",
+        "midi": 72,
+        "finger": 1,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/5",
+        "midi": 74,
+        "finger": 2,
+        "spelling": "D5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/6",
+        "midi": 76,
+        "finger": 3,
+        "spelling": "E5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/7",
+        "midi": 78,
+        "finger": 4,
+        "spelling": "F♯5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G",
+        "id": "G_major_1oct/ascending/8",
+        "midi": 79,
+        "finger": 5,
+        "spelling": "G5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      }
+    ],
+    "S-G-down": [
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/1",
+        "midi": 79,
+        "finger": 5,
+        "spelling": "G5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/2",
+        "midi": 78,
+        "finger": 4,
+        "spelling": "F♯5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/3",
+        "midi": 76,
+        "finger": 3,
+        "spelling": "E5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/4",
+        "midi": 74,
+        "finger": 2,
+        "spelling": "D5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/5",
+        "midi": 72,
+        "finger": 1,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/6",
+        "midi": 71,
+        "finger": 3,
+        "spelling": "B4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/7",
+        "midi": 69,
+        "finger": 2,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-G-down",
+        "id": "G_major_1oct/descending/8",
+        "midi": 67,
+        "finger": 1,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      }
+    ],
+    "S-F": [
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/1",
+        "midi": 65,
+        "finger": 1,
+        "spelling": "F4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/2",
+        "midi": 67,
+        "finger": 2,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/3",
+        "midi": 69,
+        "finger": 3,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/4",
+        "midi": 70,
+        "finger": 4,
+        "spelling": "B♭4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/5",
+        "midi": 72,
+        "finger": 1,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/6",
+        "midi": 74,
+        "finger": 2,
+        "spelling": "D5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/7",
+        "midi": 76,
+        "finger": 3,
+        "spelling": "E5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F",
+        "id": "F_major_1oct/ascending/8",
+        "midi": 77,
+        "finger": 4,
+        "spelling": "F5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "source",
+        "review": "draft"
+      }
+    ],
+    "S-F-down": [
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/1",
+        "midi": 77,
+        "finger": 4,
+        "spelling": "F5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/2",
+        "midi": 76,
+        "finger": 3,
+        "spelling": "E5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/3",
+        "midi": 74,
+        "finger": 2,
+        "spelling": "D5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/4",
+        "midi": 72,
+        "finger": 1,
+        "spelling": "C5",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/5",
+        "midi": 70,
+        "finger": 4,
+        "spelling": "B♭4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/6",
+        "midi": 69,
+        "finger": 3,
+        "spelling": "A4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/7",
+        "midi": 67,
+        "finger": 2,
+        "spelling": "G4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      },
+      {
+        "lesson": "S-F-down",
+        "id": "F_major_1oct/descending/8",
+        "midi": 65,
+        "finger": 1,
+        "spelling": "F4",
+        "source": "LCME Accordion Grades Repertoire List · PDF 14쪽 / 인쇄 12쪽",
+        "evidence": "derived",
+        "review": "draft"
+      }
+    ],
+    "BLACK-5": [
+      {
+        "id": "BLACK-5/0",
+        "midi": 61,
+        "finger": 3,
+        "source": "NWAS 2015 · PDF 33쪽",
+        "spelling": "C♯4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "BLACK-5/1",
+        "midi": 63,
+        "finger": 3,
+        "source": "NWAS 2015 · PDF 33쪽",
+        "spelling": "D♯4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "BLACK-5/2",
+        "midi": 66,
+        "finger": 3,
+        "source": "NWAS 2015 · PDF 33쪽",
+        "spelling": "F♯4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "BLACK-5/3",
+        "midi": 68,
+        "finger": 3,
+        "source": "NWAS 2015 · PDF 33쪽",
+        "spelling": "G♯4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "BLACK-5/4",
+        "midi": 70,
+        "finger": 3,
+        "source": "NWAS 2015 · PDF 33쪽",
+        "spelling": "A♯4",
+        "evidence": "teaching",
+        "review": "draft"
+      }
+    ],
+    "B-C": [
+      {
+        "id": "B-C/0",
+        "midi": 60,
+        "finger": 1,
+        "source": "Holzschuh · 왼손 입문 1쪽",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "B-C/1",
+        "midi": 60,
+        "finger": 1,
+        "source": "Holzschuh · 왼손 입문 1쪽",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      }
+    ],
+    "W-C": [
+      {
+        "id": "W-C/0",
+        "midi": 60,
+        "finger": 1,
+        "source": "3/4박자 수업 예시",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "W-C/1",
+        "midi": 60,
+        "finger": 1,
+        "source": "3/4박자 수업 예시",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "W-C/2",
+        "midi": 60,
+        "finger": 1,
+        "source": "3/4박자 수업 예시",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      }
+    ],
+    "M-C": [
+      {
+        "id": "M-C/0",
+        "midi": 60,
+        "finger": 1,
+        "source": "AAA · PDF 1·6쪽",
+        "spelling": "C4",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "M-C/1",
+        "midi": 72,
+        "finger": 1,
+        "source": "AAA · PDF 1·6쪽",
+        "spelling": "C5",
+        "evidence": "teaching",
+        "review": "draft"
+      },
+      {
+        "id": "M-C/2",
+        "midi": 48,
+        "finger": 1,
+        "source": "AAA · PDF 1·6쪽",
+        "spelling": "C3",
+        "evidence": "teaching",
+        "review": "draft"
+      }
+    ]
+  }
+}

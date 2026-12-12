@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "linkedom": "^0.18.15",
+    "prettier": "^3.10.2",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "tsc && node tests/verify.mjs"
+  }
+}

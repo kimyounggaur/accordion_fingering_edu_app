@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><title>연습실 기기 검수</title>
+  <style>
+    body {
+      margin: 0;
+      font: 14px sans-serif;
+    }
+    iframe {
+      border: 0;
+      vertical-align: top;
+    }
+    pre {
+      margin: 4px;
+    }
+    button {
+      padding: 8px;
+    }
+  </style>
+  <button id="start">입력 및 60초 반복 검사</button>
+  <pre id="report"></pre>
+  <script>
+    const log = (s) => (document.querySelector("pre").textContent += s + "\n");
+    const sizes = [
+      [360, 800],
+      [320, 720],
+      [390, 844],
+      [667, 375],
+    ];
+    const frames = sizes.map(([width, height]) => {
+      const f = document.createElement("iframe");
+      f.width = width;
+      f.height = height;
+      f.src = "index.html";
+      document.body.append(f);
+      return f;
+    });
+    window.onload = () => {
+      for (const f of frames) {
+        const d = f.contentDocument;
+        const buttons = [...d.querySelectorAll("#digits button")].map((b) =>
+          b.getBoundingClientRect(),
+        );
+        log(
+          f.width +
+            "×" +
+            f.height +
+            " · width " +
+            d.documentElement.scrollWidth +
+            " · min pad " +
+            Math.floor(Math.min(...buttons.map((b) => b.width))) +
+            " · pad bottom " +
+            Math.ceil(buttons.at(-1).bottom),
+        );
+      }
+    };
+    document.querySelector("button").onclick = async function () {
+      this.disabled = true;
+      frames.slice(1).forEach((other) => other.remove());
+      const f = frames[0],
+        w = f.contentWindow,
+        d = f.contentDocument;
+      const q = (s) => d.querySelector(s),
+        click = (s) => q(s).click();
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const key = (n, down, options = {}) =>
+        d.body.dispatchEvent(
+          new w.KeyboardEvent(down ? "keydown" : "keyup", {
+            bubbles: true,
+            code: "Digit" + n,
+            ...options,
+          }),
+        );
+      const check = (v, name) =>
+        log(
+          (v ? "PASS " : "FAIL ") +
+            name +
+            (v
+              ? ""
+              : " · " +
+                q("#pitch").textContent +
+                " " +
+                q("#phase").textContent),
+        );
+      w.addEventListener("error", (e) => log("Error " + e.message));
+      const idle = [];
+      let stamp = performance.now();
+      for (let i = 0; i < 12; i++) {
+        const next = await new Promise(requestAnimationFrame);
+        idle.push(next - stamp);
+        stamp = next;
+      }
+      log("idle median " + idle.sort((a, b) => a - b)[6].toFixed(1) + "ms");
+      click("#digits button");
+      await wait(500);
+      check(
+        q(".right.active") &&
+          q(".left.active") &&
+          q("#sound").title === "소리 끄기",
+        "both and audio",
+      );
+      click("#style button:last-child");
+      key(1, true, { shiftKey: true });
+      await wait(130);
+      check(q("#pitch").textContent === "C5", "shift");
+      key(1, false);
+      key(2, true);
+      key(3, true);
+      key(2, false);
+      await wait(130);
+      check(q("#pitch").textContent === "E4" && q(".right.active"), "owner");
+      key(3, false);
+      await wait(120);
+      const pad = q("#digits button");
+      key(1, true);
+      const capture = pad.setPointerCapture;
+      pad.setPointerCapture = () => {};
+      const pointer = (type) =>
+        pad.dispatchEvent(
+          new w.PointerEvent(type, { pointerId: 20, button: 0 }),
+        );
+      pointer("pointerdown");
+      await wait(150);
+      key(1, false);
+      await wait(120);
+      check(q(".right.active"), "same note overlap");
+      pointer("pointercancel");
+      await wait(180);
+      check(!q(".right.active") && !q(".playing"), "pointercancel");
+      pad.setPointerCapture = capture;
+      click("#style button:first-child");
+      key(4, true, { ctrlKey: true, altKey: true });
+      await wait(450);
+      check(
+        q("#physical").textContent.includes("F♯4") &&
+          q("#pitch").textContent.includes("F♯3"),
+        "low accidental",
+      );
+      w.dispatchEvent(new w.Event("blur"));
+      check(!q(".playing") && !q(".active"), "blur");
+      const choose = (id, value) => {
+        const el = q("#" + id);
+        el.value = value;
+        el.dispatchEvent(new w.Event("change"));
+      };
+      choose("lesson", "S-C");
+      click("#speed button");
+      click("#next");
+      click("#next");
+      check(q("#right").textContent.includes("3번"), "E4 middle");
+      click("#next");
+      check(
+        q("#right").textContent.includes("1번") &&
+          q("#pitch").textContent === "F4",
+        "F4 thumb",
+      );
+      click("#pause");
+      check(q("#pause").title === "재개", "pause");
+      choose("mode", "melody");
+      check(q("#bass").textContent === "버튼 쉬기", "melody");
+      choose("mode", "back");
+      click("#next");
+      check(q("#bass").textContent.includes("장화음"), "chord");
+      choose("mode", "match");
+      choose("lesson", "free");
+      click("#speed button:last-child");
+      const intervals = [];
+      log("single view");
+      let last = performance.now(),
+        begin = last,
+        i = 0;
+      function measure(t) {
+        if (t - last > 0) intervals.push(t - last);
+        last = t;
+        if (t - begin < 60000) requestAnimationFrame(measure);
+        else
+          log(
+            "p95 " +
+              intervals
+                .sort((a, b) => a - b)
+                [Math.floor(intervals.length * 0.95)].toFixed(1) +
+              "ms",
+          );
+      }
+      requestAnimationFrame(measure);
+      while (performance.now() - begin < 60000) {
+        key((i % 7) + 1, true);
+        key((i % 7) + 1, false);
+        click("#zoom button:nth-child(" + (1 + (i % 3)) + ")");
+        i++;
+        await wait(i < 100 ? 100 : 670);
+      }
+      await wait(1100);
+      check(!q(".playing") && !q(".active") && q("#pause").disabled, "rest");
+    };
+  </script>
+</html>
