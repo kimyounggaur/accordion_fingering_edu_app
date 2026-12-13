@@ -1,4 +1,5 @@
 {
+  "private": true,
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "esbuild": "^0.28.2",
@@ -9,6 +10,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "tsc && node tests/verify.mjs"
+    "test": "tsc && node tests/verify.mjs",
+    "review": "node tests/verify.mjs --generate-review"
   }
 }

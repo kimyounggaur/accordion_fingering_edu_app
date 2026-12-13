@@ -29,7 +29,6 @@ export const keys = Array.from({ length: 41 }, (_, i) => {
     width: dark ? 66 : 118,
     height: dark ? 12 : 19.4,
     depth: dark ? 2 : 4,
-    label: 841,
   };
 });
 export const rows = ["counter", "fund", "maj", "min", "seven", "dim"];
@@ -77,20 +76,72 @@ const ids: Record<string, string> = {
   G_major_1oct: "S-G",
   F_major_1oct: "S-F",
 };
+const REQUIRED_HEADERS = [
+  "exercise_id",
+  "방향",
+  "순번",
+  "음명_옥타브",
+  "계이름_고정도",
+  "손가락번호",
+  "출처",
+  "페이지",
+] as const;
+
+function parseCsvLine(line: string): string[] {
+  const fields: string[] = [];
+  let field = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      fields.push(field);
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (inQuotes) throw Error("닫히지 않은 CSV 따옴표가 있습니다.");
+  fields.push(field);
+  return fields;
+}
+
 export function parse(csv: string) {
   const [head, ...lines] = csv
     .replace(/^\uFEFF/, "")
     .trim()
     .split(/\r?\n/);
-  const columns = head.split(","),
+  const columns = parseCsvLine(head),
     seen = new Set<string>();
+  for (const header of REQUIRED_HEADERS) {
+    if (!columns.includes(header))
+      throw Error("필수 CSV 열이 없습니다: " + header);
+  }
+  const colIndex = new Map(columns.map((name, idx) => [name, idx]));
   return lines.map((line, index) => {
-    const cells = line.split(","),
-      field = (name: string) => cells[columns.indexOf(name)];
+    const cells = parseCsvLine(line),
+      field = (name: string) => cells[colIndex.get(name)!] ?? "";
     const descending = field("방향") === "descending",
       exercise = field("exercise_id");
     const id = [exercise, field("방향"), field("순번")].join("/");
-    const spelling = field("음명_옥타브").replace("#", "♯").replace("b", "♭");
+    const spelling = field("음명_옥타브")
+      .replaceAll("#", "♯")
+      .replaceAll("b", "♭");
+    const solfege = field("계이름_고정도")
+      .replaceAll("#", "♯")
+      .replaceAll("b", "♭");
     const midi = keys.find((k) =>
       [pitch(k.midi), pitch(k.midi, true)].includes(spelling),
     )?.midi;
@@ -99,13 +150,12 @@ export function parse(csv: string) {
     if (
       !ids[exercise] ||
       seen.has(id) ||
-      !midi ||
+      midi === undefined ||
       !bassFor(midi % 12) ||
       !Number.isInteger(finger) ||
       finger < 1 ||
       finger > 5 ||
-      (field("계이름_고정도")[0] !== names[midi % 12][0] &&
-        field("계이름_고정도")[0] !== flatNames[midi % 12][0])
+      (solfege !== names[midi % 12] && solfege !== flatNames[midi % 12])
     )
       throw Error([index + 2, id, spelling].join(" "));
     seen.add(id);
@@ -153,6 +203,12 @@ export const titles: Record<string, string> = {
   "W-C": "3박자 반주",
   "M-C": "세 옥타브 비교",
 };
+export const isChordStep = (mode: string, index: number) =>
+  mode === "back" && index % 3 !== 0;
+
+export const bassName = (col: number, pc: number) =>
+  (col < 0 ? flats : letters)[pc];
+
 export function resolve(
   midi: number,
   mode = "match",
@@ -161,15 +217,23 @@ export function resolve(
   single = false,
   rest = false,
 ) {
-  const step = lessons[lesson][index],
+  const list = lessons[lesson];
+  if (!list) throw Error("알 수 없는 레슨입니다: " + lesson);
+  const step = list[index],
     pc = midi % 12,
     register = midi < 60 && !single ? 16 : 8;
   const key = keys.find((k) => k.midi === midi + (register === 16 ? 12 : 0));
-  if (!key) throw Error("이 설정의 최저 실음은 F3입니다.");
+  if (!key) {
+    throw Error(
+      midi < profile.trebleMin
+        ? "이 설정의 최저 실음은 F3입니다."
+        : "지원 음역을 벗어난 음입니다.",
+    );
+  }
   const finger =
     step?.finger ??
     (black(midi) ? 3 : [1, 2, 3, 1, 2, 3, 4][natural.indexOf(pc)]);
-  const chord = mode === "back" && index % 3 !== 0;
+  const chord = isChordStep(mode, index);
   const bass =
     mode === "melody" ? null : bassFor(mode === "back" ? 0 : pc, chord ? 2 : 1);
   const left = bass ? (chord ? 3 : 4) : 0;

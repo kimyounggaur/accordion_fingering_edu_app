@@ -1,21 +1,40 @@
 import { frequency, Note } from "./music";
+
+const MASTER_GAIN = 0.34;
+const ATTACK_SEC = 0.023;
+const RELEASE_TAU = 0.009;
+
 let context: AudioContext | undefined, master: GainNode, reed: PeriodicWave;
 let parts: GainNode[] = [];
 let voices: { osc: OscillatorNode; gain: GainNode }[] = [];
+let rightVol = 0.75,
+  leftVol = 0.55;
 export let muted = false;
+
 export const clock = () =>
   context?.state === "running" ? context.currentTime * 1000 : performance.now();
 export const ready = () => context?.state === "running";
+
+function holdAndCancel(param: AudioParam, now: number) {
+  if (typeof param.cancelAndHoldAtTime === "function") {
+    param.cancelAndHoldAtTime(now);
+  } else {
+    param.cancelScheduledValues(now);
+    param.setValueAtTime(param.value, now);
+  }
+}
+
 export function enable(notify: () => void) {
   if (muted) return;
   try {
     if (!context) {
       context = new AudioContext();
       master = context.createGain();
-      master.gain.value = 0.34;
+      master.gain.value = MASTER_GAIN;
       master.connect(context.destination);
-      parts = [0, 1, 2].map(() => {
+      parts = [rightVol, leftVol].map((vol) => {
         const part = context!.createGain();
+        part.gain.value = vol;
         part.connect(master);
         return part;
       });
@@ -33,43 +52,49 @@ export function enable(notify: () => void) {
     notify();
   }
 }
+
 export function volume(right: number, left: number) {
+  rightVol = right / 100;
+  leftVol = left / 100;
   if (!context) return;
-  parts.forEach((g, i) =>
-    g.gain.setTargetAtTime(
-      (i ? left : right) / 100,
-      context!.currentTime,
-      0.01,
-    ),
-  );
+  const now = context.currentTime;
+  parts[0]?.gain.setTargetAtTime(rightVol, now, 0.01);
+  parts[1]?.gain.setTargetAtTime(leftVol, now, 0.01);
 }
+
 export function mute(value: boolean) {
   muted = value;
   if (value) stop();
 }
+
 export function reverse() {
   if (!context) return;
   const now = context.currentTime;
-  master.gain.cancelScheduledValues(now);
-  master.gain.setValueAtTime(0.34, now);
+  holdAndCancel(master.gain, now);
   master.gain.linearRampToValueAtTime(0.055, now + 0.035);
-  master.gain.linearRampToValueAtTime(0.34, now + 0.1);
+  master.gain.linearRampToValueAtTime(MASTER_GAIN, now + 0.1);
 }
+
 export function stop() {
   if (!context) return;
   const now = context.currentTime;
   for (const { osc, gain } of voices) {
-    gain.gain.cancelScheduledValues(now);
-    gain.gain.setTargetAtTime(0, now, 0.009);
-    osc.stop(now + 0.045);
+    holdAndCancel(gain.gain, now);
+    gain.gain.setTargetAtTime(0, now, RELEASE_TAU);
+    try {
+      osc.stop(now + 0.045);
+    } catch {}
   }
   voices = [];
 }
+
 export function start(note: Note, delay: number, length: number) {
   stop();
-  if (!context || !ready() || muted) return;
+  if (!context || !ready() || muted || length <= 0) return;
   const ctx = context,
-    when = ctx.currentTime + Math.max(0, delay) / 1000;
+    when = ctx.currentTime + Math.max(0, delay) / 1000,
+    durationSec = Number.isFinite(length) ? length / 1000 : Infinity,
+    attack = Math.min(ATTACK_SEC, durationSec);
   function pipe(midi: number, channel: number, cents: number, level: number) {
     const osc = ctx.createOscillator(),
       gain = ctx.createGain();
@@ -78,11 +103,11 @@ export function start(note: Note, delay: number, length: number) {
     osc.detune.value = cents;
     gain.gain.value = 0;
     gain.gain.setValueAtTime(0, when);
-    gain.gain.linearRampToValueAtTime(level, when + 0.023);
+    gain.gain.linearRampToValueAtTime(level, when + attack);
     osc.start(when);
-    if (Number.isFinite(length)) {
-      gain.gain.setTargetAtTime(0, when + length / 1000, 0.009);
-      osc.stop(when + length / 1000 + 0.06);
+    if (Number.isFinite(durationSec)) {
+      gain.gain.setTargetAtTime(0, when + durationSec, RELEASE_TAU);
+      osc.stop(when + durationSec + 0.06);
     }
     osc.connect(gain);
     gain.connect(parts[channel]);
@@ -97,7 +122,5 @@ export function start(note: Note, delay: number, length: number) {
     pipe(note.midi, 0, 0, 0.74);
     pipe(note.midi, 0, 7, 0.28);
   }
-  note.notes.forEach((m) =>
-    pipe(m, note.chord ? 2 : 1, 0, note.chord ? 0.32 : 0.85),
-  );
+  note.notes.forEach((m) => pipe(m, 1, 0, note.chord ? 0.32 : 0.85));
 }

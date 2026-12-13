@@ -3,9 +3,13 @@ import { parseHTML } from "linkedom";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { Resvg } from "@resvg/resvg-js";
+
+const writeReview = process.argv.includes("--generate-review");
+
 const { outputFiles } = await build({
   stdin: {
-    contents: 'export * from "./src/music"; export * from "./src/scene"',
+    contents:
+      'export * as music from "./src/music"; export * as scene from "./src/scene"; export * as audio from "./src/audio";',
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -13,6 +17,12 @@ const { outputFiles } = await build({
   format: "esm",
   loader: { ".csv": "text" },
 });
+
+const { music, scene, audio } = await import(
+  "data:text/javascript;base64," +
+    Buffer.from(outputFiles[0].contents).toString("base64")
+);
+
 const {
   keys,
   buttons,
@@ -22,22 +32,36 @@ const {
   pitch,
   frequency,
   target,
-  draw,
-  artwork,
-  startPose,
   profile,
   parse,
-} = await import(
-  "data:text/javascript;base64," +
-    Buffer.from(outputFiles[0].contents).toString("base64")
-);
+  isChordStep,
+  bassName,
+} = music;
+
+const { draw, artwork, startPose, initDetails, pose, resetScene } = scene;
+
+// 1. Music & CSV validation
 assert.equal(keys.length, 41);
 assert.equal(keys.filter((k) => k.dark).length, 17);
+assert.equal("label" in keys[0], false);
 assert.equal(new Set(buttons.map((b) => b.id)).size, 120);
 assert.equal(imported.length, 58);
+
 const csv = fs.readFileSync("src/steps.csv", "utf8").trim();
 assert.throws(() => parse(csv + "\n" + csv.split("\n")[1]));
 assert.throws(() => parse(csv.replace("C4,도,1", "C4,도,8")));
+assert.throws(() => parse(csv.replace("F#5,파♯,4", "F#5,파,4")));
+assert.throws(() => parse(csv.replace(",손가락번호,", ",")));
+assert.equal(
+  parse(
+    csv.replace(
+      "Alfred Teach Yourself to Play Accordion",
+      '"Alfred, Teach Yourself"',
+    ),
+  ).length,
+  58,
+);
+
 assert.deepEqual(
   ["P-C", "P-D", "S-C"].map(
     (id) => lessons[id].find((s) => s.midi === 65).finger,
@@ -47,9 +71,17 @@ assert.deepEqual(
 assert.equal(lessons["S-G"][6].finger, 4);
 assert.equal(lessons["BLACK-5"][2].finger, 3);
 assert.equal(lessons["S-C"][7].finger, 5);
-assert.throws(() => resolve(48, "match", "free", 0, true));
+assert.throws(() => resolve(48, "match", "free", 0, true), /최저 실음은 F3/);
+assert.throws(() => resolve(94), /지원 음역/);
+assert.throws(() => resolve(60, "match", "UNKNOWN"), /알 수 없는 레슨/);
 assert.equal(resolve(60, "melody").bass, null);
 assert.deepEqual(resolve(60, "back", "W-C", 1).notes, [48, 52, 55]);
+assert.deepEqual(
+  [0, 1, 2, 3].map((i) => isChordStep("back", i)),
+  [false, true, true, false],
+);
+assert.equal(bassName(-2, 10), "B♭");
+assert.equal(bassName(6, 6), "F♯");
 assert.deepEqual(
   [48, 60, 72].map((m) => resolve(m).key.midi),
   [60, 60, 72],
@@ -58,15 +90,24 @@ assert.deepEqual(
   [48, 60, 72].map((m) => frequency(m).toFixed(2)),
   ["130.81", "261.63", "523.25"],
 );
-const { document } = parseHTML(
-  '<html><body><svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="0 0 1000 580">' +
-    artwork() +
-    '</svg><svg id="leftCrop"></svg><svg id="rightCrop"></svg></body></html>',
-);
-globalThis.document = document;
+
+// 2. Scene geometric contact verification across all 36 notes
+function makeDom() {
+  const { document } = parseHTML(
+    '<html><body><svg xmlns="http://www.w3.org/2000/svg" id="scene" viewBox="0 0 1000 580">' +
+      artwork() +
+      '</svg><svg id="leftCrop"></svg><svg id="rightCrop"></svg></body></html>',
+  );
+  globalThis.document = document;
+  return document;
+}
+
+resetScene();
+let doc = makeDom();
 const records = [];
-const get = (id) => document.getElementById(id);
+let get = (id) => doc.getElementById(id);
 let maxError = 0;
+
 for (let oct = 3; oct <= 5; oct++)
   for (const sharp of [false, true])
     for (let i = 1; i <= 7; i++) {
@@ -114,84 +155,337 @@ for (let oct = 3; oct <= 5; oct++)
     }
 assert.equal(new Set(records.map((r) => r[0])).size, 36);
 assert(maxError < 2);
-fs.mkdirSync("review", { recursive: true });
-fs.writeFileSync(
-  "review/36-notes.csv",
-  "\ufeffMIDI,실음,플랫 표기,Hz,건반 ID,레지스터,오른손,베이스 ID,왼손\n" +
-    records
-      .sort((a, b) => a[0] - b[0])
-      .map((r) => r.join(","))
-      .join("\n"),
-);
-fs.writeFileSync(
-  "review/profile.json",
-  JSON.stringify({ profile, lessons }, null, 2),
-);
-let cards =
-  "# 연주자 감수 카드\n\n2026-12-12 · SVG 타임라인의 시작 후 300ms 접촉, 500ms 누름 시점과 복귀 980ms 시점입니다. 각 장면의 실기 판정은 대기 중입니다. 판정에는 승인, 수정 후 재검, 자료 추가 중 하나와 감수자 및 날짜를 기록합니다.\n";
-for (const [lesson, index, shortcut, action] of [
-  ["S-C", 3, "4", "미에서 파로 엄지 통과"],
-  ["S-F", 4, "Shift+1", "시♭에서 도로 이동"],
-  ["S-G", 6, "Shift+Alt+4", "검은건반 약지"],
-  ["BLACK-5", 2, "Alt+4", "검은건반 중지"],
-  ["W-C", 0, "1", "기본 베이스"],
-  ["W-C", 1, "1", "장화음"],
-  ["M-C", 2, "Ctrl+1", "저음 레지스터"],
-  ["S-C-down", 0, "Shift+1", "벨로즈 닫기"],
-]) {
-  const n = resolve(
-    lessons[lesson][index].midi,
-    lesson === "W-C" ? "back" : "match",
-    lesson,
-    index,
+
+// 3. Optional review artifact generation (only when --generate-review is passed)
+if (writeReview) {
+  fs.mkdirSync("review", { recursive: true });
+  fs.writeFileSync(
+    "review/36-notes.csv",
+    "\ufeffMIDI,실음,플랫 표기,Hz,건반 ID,레지스터,오른손,베이스 ID,왼손\n" +
+      records
+        .sort((a, b) => a[0] - b[0])
+        .map((r) => r.join(","))
+        .join("\n"),
   );
-  cards +=
-    "\n## " +
-    action +
-    " · " +
-    lesson +
-    " · " +
-    (index + 1) +
-    "단계\n\n" +
-    shortcut +
-    " → " +
-    pitch(n.midi) +
-    " · " +
-    n.key.id +
-    " / " +
-    n.register +
-    "′ · " +
-    n.bass.id +
-    " · 오른손 " +
-    n.finger +
-    "번 / 왼손 " +
-    n.left +
-    "번\n\n";
-  const image = (t) => {
-    draw(n, t, lesson.endsWith("down") ? 0.7 : 0.4, "all", false, false, false);
-    const svg = get("scene").outerHTML.replaceAll(
-      "lineargradient",
-      "linearGradient",
+  fs.writeFileSync(
+    "review/profile.json",
+    JSON.stringify({ profile, lessons }, null, 2),
+  );
+  const stamp = new Date().toISOString().slice(0, 10);
+  let cards =
+    "# 연주자 감수 카드\n\n" +
+    stamp +
+    " · SVG 타임라인의 시작 후 300ms 접촉, 500ms 누름 시점과 복귀 980ms 시점입니다. 각 장면의 실기 판정은 대기 중입니다. 판정에는 승인, 수정 후 재검, 자료 추가 중 하나와 감수자 및 날짜를 기록합니다.\n";
+  for (const [lesson, index, shortcut, action] of [
+    ["S-C", 3, "4", "미에서 파로 엄지 통과"],
+    ["S-F", 4, "Shift+1", "시♭에서 도로 이동"],
+    ["S-G", 6, "Shift+Alt+4", "검은건반 약지"],
+    ["BLACK-5", 2, "Alt+4", "검은건반 중지"],
+    ["W-C", 0, "1", "기본 베이스"],
+    ["W-C", 1, "1", "장화음"],
+    ["M-C", 2, "Ctrl+1", "저음 레지스터"],
+    ["S-C-down", 0, "Shift+1", "벨로즈 닫기"],
+  ]) {
+    const n = resolve(
+      lessons[lesson][index].midi,
+      lesson === "W-C" ? "back" : "match",
+      lesson,
+      index,
     );
-    if (t === 500) fs.writeFileSync("review/" + file + ".svg", svg);
-    return new Resvg(svg, { fitTo: { mode: "width", value: 800 } })
-      .render()
-      .asPng();
-  };
-  const file = lesson + "-" + index;
-  for (const t of [300, 500, 980]) {
-    const name = file + "-" + t + ".png";
-    fs.writeFileSync("review/" + name, image(t));
     cards +=
-      "![" +
-      (t === 300 ? "접촉" : t === 500 ? "누름" : "복귀") +
-      "](" +
-      name +
-      ")\n\n";
+      "\n## " +
+      action +
+      " · " +
+      lesson +
+      " · " +
+      (index + 1) +
+      "단계\n\n" +
+      shortcut +
+      " → " +
+      pitch(n.midi) +
+      " · " +
+      n.key.id +
+      " / " +
+      n.register +
+      "′ · " +
+      n.bass.id +
+      " · 오른손 " +
+      n.finger +
+      "번 / 왼손 " +
+      n.left +
+      "번\n\n";
+    const file = lesson + "-" + index;
+    const image = (t) => {
+      draw(
+        n,
+        t,
+        lesson.endsWith("down") ? 0.7 : 0.4,
+        "all",
+        false,
+        false,
+        false,
+      );
+      const svg = get("scene").outerHTML.replaceAll(
+        "lineargradient",
+        "linearGradient",
+      );
+      if (t === 500) fs.writeFileSync("review/" + file + ".svg", svg);
+      return new Resvg(svg, { fitTo: { mode: "width", value: 800 } })
+        .render()
+        .asPng();
+    };
+    for (const t of [300, 500, 980]) {
+      const name = file + "-" + t + ".png";
+      fs.writeFileSync("review/" + name, image(t));
+      cards +=
+        "![" +
+        (t === 300 ? "접촉" : t === 500 ? "누름" : "복귀") +
+        "](" +
+        name +
+        ")\n\n";
+    }
+    cards += "감수 의견 및 판정　________________________\n";
   }
-  cards += "감수 의견 및 판정　________________________\n";
+  fs.writeFileSync("review/cards.md", cards);
 }
-fs.writeFileSync("review/cards.md", cards);
+
+// 4. Scene details, front-view label mirroring, contrast, reduce+cross, and poseGen cache
+{
+  const observers = [];
+  const PrevObserver = globalThis.MutationObserver;
+  globalThis.MutationObserver = class {
+    constructor(callback) {
+      this.callback = callback;
+      this.disconnected = false;
+      observers.push(this);
+    }
+    observe(target, options) {
+      this.target = target;
+      this.options = options;
+    }
+    disconnect() {
+      this.disconnected = true;
+    }
+  };
+
+  try {
+    resetScene();
+    doc = makeDom();
+    get = (id) => doc.getElementById(id);
+    initDetails();
+
+    assert.equal(observers.length, 1);
+    assert.equal(observers[0].target, get("world"));
+    assert.equal(get("leftCrop").querySelectorAll("[id]").length, 0);
+    assert.equal(get("rightCrop").querySelectorAll("[id]").length, 0);
+    assert.equal(get("leftCrop").children.length, 1);
+    assert.equal(get("rightCrop").children.length, 1);
+
+    // Simulate attribute and text mutations and check mirror propagation
+    const c4Key = get("treble-60");
+    const rBadgeText = get("Rbadge").lastElementChild;
+    get("world").setAttribute("transform", "translate(1000 0) scale(-1 1)");
+    c4Key.setAttribute("transform", "scale(0.97 1)");
+    rBadgeText.textContent = "3";
+    observers[0].callback([
+      { target: get("world"), attributeName: "transform" },
+      { target: c4Key, attributeName: "transform" },
+      { target: rBadgeText, attributeName: null },
+    ]);
+    assert.equal(
+      get("leftCrop").firstElementChild.getAttribute("transform"),
+      "translate(1000 0) scale(-1 1)",
+    );
+    assert.equal(
+      get("rightCrop").firstElementChild.getAttribute("transform"),
+      "translate(1000 0) scale(-1 1)",
+    );
+    assert.equal(
+      get("rightCrop").lastElementChild.lastElementChild.lastElementChild
+        .textContent,
+      "3",
+    );
+
+    // Front-view key-label mirroring & pressed key-label contrast
+    const c4Note = resolve(60);
+    const d4Note = resolve(62);
+    draw(c4Note, 500, 0.4, "all", true, false, false);
+    const keyLabels = Array.from(get("treble").querySelectorAll(".key-label"));
+    assert.equal(keyLabels.length, 3);
+    for (const lbl of keyLabels) {
+      assert.equal(
+        lbl.getAttribute("transform"),
+        "translate(74 0) scale(-1 1)",
+      );
+    }
+    const c4Label = c4Key.querySelector(".key-label");
+    assert.equal(c4Label.getAttribute("fill"), "#ffffff");
+
+    // Moving to D4 in normal view restores C4 label transform and fill
+    draw(d4Note, 500, 0.4, "all", false, false, false);
+    for (const lbl of keyLabels) {
+      assert.equal(lbl.getAttribute("transform"), "translate(74 0)");
+    }
+    assert.equal(c4Label.getAttribute("fill"), "#5c6478");
+
+    // Pressing C4 then releasing at 980ms restores fill
+    draw(c4Note, 500, 0.4, "all", false, false, false);
+    assert.equal(c4Label.getAttribute("fill"), "#ffffff");
+    draw(c4Note, 980, 0.4, "all", false, false, false);
+    assert.equal(c4Label.getAttribute("fill"), "#5c6478");
+
+    // reduce + cross behavior and poseGen cache invalidation
+    const sC2 = resolve(64, "match", "S-C", 2);
+    const sC3 = resolve(65, "match", "S-C", 3);
+    const oldPose = pose(sC2, false);
+
+    draw(sC2, 500, 0.4, "all", false, false, false);
+    startPose();
+    draw(sC3, 0, 0.4, "all", false, false, true);
+    const [tuckX, tuckY] = get("R0").dataset.tip.split(",").map(Number);
+    assert(
+      Math.hypot(tuckX - (oldPose.x - 25), tuckY - (oldPose.y + 6)) < 1e-6,
+    );
+
+    // Re-draw same target note at t = 0 with reduce = true: cross tuck must NOT occur
+    draw(sC2, 500, 0.4, "all", false, false, false);
+    startPose();
+    draw(sC3, 0, 0.4, "all", false, true, true);
+    const [redX, redY] = get("R0").dataset.tip.split(",").map(Number);
+    assert(Math.hypot(redX - (oldPose.x - 25), redY - (oldPose.y + 6)) > 5);
+
+    // Drawing same note at t = 0 after changing starting pose & calling startPose() must invalidate cache
+    draw(resolve(72), 500, 0.4, "all", false, false, false);
+    startPose();
+    draw(sC3, 0, 0.4, "all", false, false, false);
+    const tipFromC5 = get("R0").dataset.tip;
+    draw(resolve(55), 500, 0.4, "all", false, false, false);
+    startPose();
+    draw(sC3, 0, 0.4, "all", false, false, false);
+    const tipFromG3 = get("R0").dataset.tip;
+    assert.notEqual(tipFromC5, tipFromG3);
+  } finally {
+    resetScene();
+    globalThis.MutationObserver = PrevObserver;
+  }
+}
+
+// 5. Audio scheduling & safety unit tests
+{
+  const createdOscs = [];
+  const createdGains = [];
+  const PrevAudioContext = globalThis.AudioContext;
+
+  function makeParam(initial = 1) {
+    const events = [];
+    let val = initial;
+    return {
+      events,
+      get value() {
+        return val;
+      },
+      set value(v) {
+        val = v;
+      },
+      setValueAtTime(v, t) {
+        events.push(["setValueAtTime", v, t]);
+      },
+      linearRampToValueAtTime(v, t) {
+        events.push(["linearRampToValueAtTime", v, t]);
+      },
+      setTargetAtTime(v, t, tau) {
+        events.push(["setTargetAtTime", v, t, tau]);
+      },
+      cancelScheduledValues(t) {
+        events.push(["cancelScheduledValues", t]);
+      },
+      cancelAndHoldAtTime(t) {
+        events.push(["cancelAndHoldAtTime", t]);
+      },
+    };
+  }
+
+  globalThis.AudioContext = class {
+    constructor() {
+      this.state = "running";
+      this.currentTime = 1.0;
+      this.destination = {};
+    }
+    createGain() {
+      const node = { gain: makeParam(1), connect() {}, disconnect() {} };
+      createdGains.push(node);
+      return node;
+    }
+    createOscillator() {
+      const osc = {
+        frequency: { value: 0 },
+        detune: { value: 0 },
+        setPeriodicWave() {},
+        start() {},
+        stop() {},
+        connect() {},
+        disconnect() {},
+      };
+      createdOscs.push(osc);
+      return osc;
+    }
+    createPeriodicWave() {
+      return {};
+    }
+    resume() {
+      return Promise.resolve();
+    }
+  };
+
+  try {
+    // volume(0, 0) before enable() initializes both part GainNodes at 0 immediately
+    audio.volume(0, 0);
+    audio.enable(() => {});
+    assert.equal(createdGains[0].gain.value, 0.34);
+    assert.equal(createdGains[1].gain.value, 0);
+    assert.equal(createdGains[2].gain.value, 0);
+
+    // Short duration (< 23ms): attack end <= release start
+    audio.volume(75, 55);
+    const oscStartIdx = createdOscs.length;
+    const gainStartIdx = createdGains.length;
+    audio.start(resolve(60), 0, 10);
+    assert(createdOscs.length > oscStartIdx);
+    const voiceGain = createdGains[gainStartIdx];
+    const ramp = voiceGain.gain.events.find(
+      (e) => e[0] === "linearRampToValueAtTime",
+    );
+    const release = voiceGain.gain.events.find(
+      (e) => e[0] === "setTargetAtTime",
+    );
+    assert(ramp && release);
+    assert(ramp[2] <= release[2]);
+
+    // length <= 0 spawns 0 oscillators
+    const countBeforeZero = createdOscs.length;
+    audio.start(resolve(60), 0, 0);
+    assert.equal(createdOscs.length, countBeforeZero);
+
+    // stop() handles osc.stop() throwing InvalidStateError gracefully
+    audio.start(resolve(60), 0, 400);
+    createdOscs.at(-1).stop = () => {
+      throw new Error("InvalidStateError");
+    };
+    assert.doesNotThrow(() => audio.stop());
+  } finally {
+    globalThis.AudioContext = PrevAudioContext;
+  }
+}
+
+// 6. HTML / CSS consistency assertions
+{
+  const html = fs.readFileSync("src/index.html", "utf8");
+  const css = fs.readFileSync("src/style.css", "utf8");
+  assert.match(html, /id="prev"[^>]*>\s*<i data-icon="prev"><\/i>/);
+  assert.match(html, /id="next"[^>]*>[^<]*<i data-icon="next"><\/i>/);
+  assert.doesNotMatch(css, /^\s*em\s*(?::after)?\s*\{/m);
+}
+
 console.log({
   notes: records.length,
   keys: keys.length,

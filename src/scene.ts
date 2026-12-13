@@ -124,7 +124,7 @@ export function artwork() {
  <g id="base">${housing(132, 218)}${rect(331, 44, 18, 490, 5, steel)}${rect(178, 53, 151, 470, 13, "#771125")}${rect(181, 55, 145, 464, 12, "url(#black)")}
  ${buttons.map((b) => '<g transform="translate(' + b.x + " " + b.y + ')">' + circle(0, 1, 8.6, "#10101a") + circle(0, 0, 7.7, steel) + '<g id="' + b.id + '">' + circle(0, 0, 6.6, "#fff9eb") + ([0, 4, -4].includes(b.col) && b.row === 1 ? circle(0, 0, 3, "#807572") : "") + "</g></g>").join("")}
  ${handMarkup("L")}<g id="strap">${rect(139, 69, 40, 439, 17, "#131622")}${rect(144, 70, 29, 435, 12, "url(#black)", 'stroke="#706471" stroke-dasharray="5 4" stroke-width="2"')}${times(2, (i) => rect(137, 65 + i * 418, 44, 28, 6, steel) + circle(159, 78 + i * 418, 6, ink))}</g></g>
- ${housing(586, 279)}${rect(581, 44, 18, 490, 4, steel)}${rect(607, 51, 84, 477, 32, "#9c1426")}${rect(613, 58, 72, 462, 29, "url(#mesh)")}
+ <g id="treble">${housing(586, 279)}${rect(581, 44, 18, 490, 4, steel)}${rect(607, 51, 84, 477, 32, "#9c1426")}${rect(613, 58, 72, 462, 29, "url(#mesh)")}
  ${times(2, (i) => '<g transform="translate(0 ' + i * 575 + ") scale(1 " + (i ? -1 : 1) + ')">' + times(6, (j) => '<path d="M614 ' + (95 + j * 24) + ' l35 -16 35 16" fill="none" stroke="url(#steel)" stroke-width="7" stroke-linejoin="round"/>') + "</g>")}
  ${rect(613, 236, 72, 103, 17, red)}${times(3, (i) => rect(622, 246 + i * 29, 54, 24, 6, i === 1 ? ink : "url(#ivory)") + circle(649, 258 + i * 29, 7, "none", 'stroke="' + (i === 1 ? "white" : ink) + '"') + circle(649, 258 + i * 29, 2.6, i === 1 ? "white" : ink))}
  ${rect(702, 42, 145, 497, 9, ink)}
@@ -152,67 +152,152 @@ export function artwork() {
        ) +
        (k.dark ? rect(1, -5, 56, 1, 0, "#71727a") : "") +
        (k.midi % 12 === 0
-         ? '<text x="74" y="4" font-size="11" fill="#5c6478" text-anchor="middle">' +
+         ? '<text class="key-label" transform="translate(74 0)" x="0" y="4" font-size="11" fill="#5c6478" text-anchor="middle">' +
            pitch(k.midi) +
            "</text>"
          : "") +
        "</g></g>",
    )
    .join("")}
- ${handMarkup("R")}
+ ${handMarkup("R")}</g>
  ${["L", "R"].map((s) => '<g id="' + s + 'badge"><circle r="18" fill="' + (s === "L" ? "#008579" : "#2859de") + '" stroke="white" stroke-width="3"/><text fill="white" font-size="23" font-weight="bold" y="8" text-anchor="middle"></text></g>').join("")}</g>`;
 }
-const get = (id: string) => document.getElementById(id)!;
+
+let cacheDoc: Document | null = null;
+const nodeCache = new Map<string, HTMLElement>();
+const fingerCache = new Map<string, { paths: Element[]; nail: Element }>();
+const keyLabelMap = new Map<Element, Element>();
+let keyLabels: Element[] = [];
+let detailObserver: MutationObserver | null = null;
+
+function ensureCache() {
+  if (cacheDoc !== document) {
+    cacheDoc = document;
+    nodeCache.clear();
+    fingerCache.clear();
+    keyLabelMap.clear();
+    keyLabels = [];
+  }
+}
+
+const maybe = (id: string): HTMLElement | null => {
+  ensureCache();
+  let el = nodeCache.get(id);
+  if (el) return el;
+  el = document.getElementById(id) ?? undefined;
+  if (el) nodeCache.set(id, el);
+  return el ?? null;
+};
+
+const get = (id: string): HTMLElement => {
+  const el = maybe(id);
+  if (!el) throw Error("Missing SVG element: " + id);
+  return el;
+};
+
+function getKeyLabels(): Element[] {
+  ensureCache();
+  if (!keyLabels.length) {
+    const treble = maybe("treble") ?? maybe("world");
+    if (treble) {
+      keyLabels = Array.from(treble.querySelectorAll(".key-label"));
+      for (const lbl of keyLabels) {
+        if (lbl.parentElement) keyLabelMap.set(lbl.parentElement, lbl);
+      }
+    }
+  }
+  return keyLabels;
+}
+
+function getFingerNodes(id: string) {
+  ensureCache();
+  let entry = fingerCache.get(id);
+  if (!entry) {
+    const digit = get(id);
+    entry = {
+      paths: Array.from(digit.querySelectorAll("path[stroke-linecap]")),
+      nail: digit.querySelector(".nail")!,
+    };
+    fingerCache.set(id, entry);
+  }
+  return entry;
+}
+
+const setAttr = (el: Element, name: string, value: string) => {
+  if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+};
+
+const removeAttr = (el: Element, name: string) => {
+  if (el.hasAttribute(name)) el.removeAttribute(name);
+};
+
 // Project only the relevant half of each pose into the two detail windows.
 // Keep independent drawing nodes so a changing fingertip cannot invalidate the entire instrument.
 export function initDetails() {
+  detailObserver?.disconnect();
+  detailObserver = null;
+  cacheDoc = document;
+  nodeCache.clear();
+  fingerCache.clear();
+  keyLabelMap.clear();
+  keyLabels = [];
+
+  const world = get("world");
+  const mirrors = new WeakMap<Node, Element[]>();
+  const addMirror = (source: Node, copy: Element) => {
+    const list = mirrors.get(source);
+    if (list) list.push(copy);
+    else mirrors.set(source, [copy]);
+  };
+  const link = (source: Element, copy: Element) => {
+    addMirror(source, copy);
+    copy.removeAttribute("id");
+    for (let i = 0; i < source.children.length; i++)
+      link(source.children[i], copy.children[i]);
+  };
+
   for (const left of [true, false]) {
     const side = left ? "left" : "right";
     const crop = get(side + "Crop");
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
     crop.replaceChildren(group);
-    const mirrors = new WeakMap<Node, Element>();
-    const link = (source: Element, copy: Element) => {
-      mirrors.set(source, copy);
-      copy.removeAttribute("id");
-      for (let i = 0; i < source.children.length; i++)
-        link(source.children[i], copy.children[i]);
-    };
+    addMirror(world, group);
     const sources = left
       ? [get("base"), get("Lbadge")]
-      : [...Array.from(get("world").children).slice(2, -2), get("Rbadge")];
-    mirrors.set(get("world"), group);
+      : [get("treble"), get("Rbadge")];
     for (const source of sources) {
       const copy = source.cloneNode(true) as Element;
       link(source, copy);
       group.append(copy);
     }
-    const observer = new MutationObserver((records) => {
-      for (const r of records) {
-        const target = mirrors.get(r.target);
-        if (!target) continue;
-        const name = r.attributeName;
-        if (name) {
-          if (name === "data-tip") continue;
-          const value = (r.target as Element).getAttribute(name);
-          if (value === null) target.removeAttribute(name);
-          else target.setAttribute(name, value);
-        } else if (r.target.nodeName === "text")
-          target.textContent = r.target.textContent;
-      }
-    });
-    observer.observe(get("world"), {
-      attributes: true,
-      subtree: true,
-      childList: true,
-    });
   }
+
+  detailObserver = new MutationObserver((records) => {
+    for (const r of records) {
+      const targets = mirrors.get(r.target);
+      if (!targets) continue;
+      const name = r.attributeName;
+      if (name) {
+        if (name === "data-tip") continue;
+        const value = (r.target as Element).getAttribute(name);
+        for (const target of targets) {
+          if (value === null) removeAttr(target, name);
+          else setAttr(target, name, value);
+        }
+      } else if (r.target.nodeName.toLowerCase() === "text") {
+        const text = r.target.textContent;
+        for (const target of targets) target.textContent = text;
+      }
+    }
+  });
+  detailObserver.observe(world, {
+    attributes: true,
+    subtree: true,
+    childList: true,
+  });
 }
 let cachedPose = "";
-const transform = (id: string, t: string) => {
-  const item = get(id);
-  if (item.getAttribute("transform") !== t) item.setAttribute("transform", t);
-};
+const transform = (id: string, t: string) => setAttr(get(id), "transform", t);
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const ease = (v: number) => clamp(v) ** 2 * (3 - 2 * clamp(v));
 const blend = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -230,9 +315,26 @@ export function pose(n: Note, left: boolean): Pose {
 let previous: Pose[] = [],
   current: Pose[] = [],
   lastKey = "",
-  lastBass = "";
+  lastBass = "",
+  poseGen = 0;
 export function startPose() {
   previous = current;
+  poseGen++;
+}
+export function resetScene() {
+  detailObserver?.disconnect();
+  detailObserver = null;
+  cacheDoc = null;
+  nodeCache.clear();
+  fingerCache.clear();
+  keyLabelMap.clear();
+  keyLabels = [];
+  cachedPose = "";
+  previous = [];
+  current = [];
+  lastKey = "";
+  lastBass = "";
+  poseGen = 0;
 }
 export function draw(
   n: Note,
@@ -258,39 +360,59 @@ export function draw(
     ((n.lesson === "S-C" && n.index === 2) ||
       (n.lesson === "S-G" && n.index === 2) ||
       (n.lesson === "S-F" && n.index === 3));
+  const crossing = !reduce && cross;
   const cacheKey = [
     n.lesson,
     n.index,
     n.key.id,
     n.finger,
-    n.bass?.id,
+    n.bass?.id ?? "",
+    n.left,
     n.rest,
     front,
     zoom,
+    reduce,
+    crossing,
+    poseGen,
     !tuck && t >= 350 && t < 800 ? "hold" : t,
   ].join(":");
   const same = cachedPose === cacheKey;
   cachedPose = cacheKey;
   if (!same) {
     transform("world", front ? "translate(1000 0) scale(-1 1)" : "");
-    get("scene").style.overflow = zoom === "all" ? "visible" : "hidden";
-    get("strap").style.opacity = zoom === "left" ? ".12" : "1";
+    const labelTransform = front
+      ? "translate(74 0) scale(-1 1)"
+      : "translate(74 0)";
+    for (const lbl of getKeyLabels()) setAttr(lbl, "transform", labelTransform);
+    const sceneEl = get("scene");
+    const overflow = zoom === "all" ? "visible" : "hidden";
+    if (sceneEl.style.overflow !== overflow) sceneEl.style.overflow = overflow;
+    const strapEl = get("strap");
+    const strapOpacity = zoom === "left" ? ".12" : "1";
+    if (strapEl.style.opacity !== strapOpacity)
+      strapEl.style.opacity = strapOpacity;
     function highlight(id: string, last: string, color: string, depth: string) {
+      getKeyLabels();
       if (last && last !== id) {
         const old = get(last);
-        old.removeAttribute("transform");
-        old.firstElementChild!.removeAttribute("style");
+        removeAttr(old, "transform");
+        removeAttr(old.firstElementChild!, "style");
+        const oldLabel = keyLabelMap.get(old);
+        if (oldLabel) setAttr(oldLabel, "fill", "#5c6478");
       }
       if (!id) return;
       const el = get(id);
-      el.setAttribute("transform", depth);
-      el.firstElementChild!.setAttribute(
+      setAttr(el, "transform", depth);
+      setAttr(
+        el.firstElementChild!,
         "style",
         "stroke:" +
           color +
           ";stroke-width:2.8;" +
           (press > 0 ? "fill:" + color : ""),
       );
+      const label = keyLabelMap.get(el);
+      if (label) setAttr(label, "fill", press > 0 ? "#ffffff" : "#5c6478");
     }
     highlight(
       n.rest ? "" : n.key.id,
@@ -319,7 +441,9 @@ export function draw(
         "translate(" + x + " " + y + ") scale(" + sign + " 1)",
       );
       const badge = get(s + "badge");
-      badge.style.display = index < 0 ? "none" : "";
+      const badgeDisplay = index < 0 ? "none" : "";
+      if (badge.style.display !== badgeDisplay)
+        badge.style.display = badgeDisplay;
       const points = next.points.map(([tx, ty], i) => {
         const active = i === index;
         const depth = left
@@ -336,7 +460,7 @@ export function draw(
           px = blend(px, x - 25, u);
           py = blend(py, y + 6, u);
         }
-        if (!left && cross && t < 300) {
+        if (!left && crossing && t < 300) {
           const u = ease(t / 300);
           if (i === 0) {
             px = blend(old.x - 25, tx, u);
@@ -369,22 +493,21 @@ export function draw(
           (px - sign * radius) +
           " " +
           py;
-        const digit = get(s + i);
-        digit
-          .querySelectorAll("path[stroke-linecap]")
-          .forEach((p) => p.setAttribute("d", path));
-        digit
-          .querySelector(".nail")!
-          .setAttribute(
-            "transform",
-            "translate(" +
-              (px - sign * 12) +
-              " " +
-              py +
-              ") scale(" +
-              sign +
-              " 1)",
-          );
+        const digitId = s + i;
+        const digit = get(digitId);
+        const { paths, nail } = getFingerNodes(digitId);
+        for (const p of paths) setAttr(p, "d", path);
+        setAttr(
+          nail,
+          "transform",
+          "translate(" +
+            (px - sign * 12) +
+            " " +
+            py +
+            ") scale(" +
+            sign +
+            " 1)",
+        );
         if (active) {
           transform(
             s + "badge",
@@ -408,8 +531,8 @@ export function draw(
       return { x, y, points };
     });
   } else {
-    const tip = get("L" + (n.left - 1))
-      ?.dataset.tip?.split(",")
+    const tip = (n.left ? maybe("L" + (n.left - 1)) : null)?.dataset.tip
+      ?.split(",")
       .map(Number);
     if (tip)
       transform(
@@ -429,10 +552,8 @@ export function draw(
     const cx = point.x + (left ? dx : 0);
     const view = (w: number, h: number) =>
       [(front ? 1000 - cx : cx) - w / 2, point.y - h / 2, w, h].join(" ");
-    if (!same || left)
-      get(side + "Crop").setAttribute("viewBox", view(180, 112));
-    if (zoom === side) get("scene").setAttribute("viewBox", view(430, 266));
+    if (!same || left) setAttr(get(side + "Crop"), "viewBox", view(180, 112));
+    if (zoom === side) setAttr(get("scene"), "viewBox", view(430, 266));
   }
-  if (!same && zoom === "all")
-    get("scene").setAttribute("viewBox", "0 0 1000 580");
+  if (!same && zoom === "all") setAttr(get("scene"), "viewBox", "0 0 1000 580");
 }

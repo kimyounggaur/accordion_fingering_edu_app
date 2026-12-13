@@ -3,13 +3,14 @@ import {
   octave,
   pitch,
   target,
-  letters,
   names,
   flatNames,
   fingers,
   lessons,
   titles,
   resolve,
+  isChordStep,
+  bassName,
   Note,
 } from "./music";
 import { artwork, draw, startPose, initDetails } from "./scene";
@@ -21,6 +22,10 @@ const input = (id: string) => el(id) as HTMLInputElement;
 const btn = (id: string) => el(id) as HTMLButtonElement;
 const label = (id: string, text: string) => {
   if (el(id).textContent !== text) el(id).textContent = text;
+};
+const setTip = (button: HTMLElement, text: string) => {
+  button.title = text;
+  button.setAttribute("aria-label", text);
 };
 const on = (id: string, action: () => void) =>
   el(id).addEventListener("click", action);
@@ -89,16 +94,17 @@ const single = () => select("profile").selectedIndex === 1;
 const resolveAt = (midi: number) =>
   resolve(midi, mode, lesson, index, single(), input("rest").checked);
 const reduced = () => input("reduce").checked;
+const isAudioBlocked = () => !audio.ready() && !audio.muted && playing;
 function soundIcon() {
-  const blocked = !audio.ready() && !audio.muted && playing;
+  const blocked = isAudioBlocked();
   btn("sound").innerHTML =
     icon(audio.muted || blocked ? "mute" : "sound") + (blocked ? " 재개" : "");
   btn("sound").style.width = blocked ? "85px" : "";
-  btn("sound").title = blocked
-    ? "소리 재개"
-    : audio.muted
-      ? "소리 켜기"
-      : "소리 끄기";
+  setTip(
+    btn("sound"),
+    blocked ? "소리 재개" : audio.muted ? "소리 켜기" : "소리 끄기",
+  );
+  btn("sound").setAttribute("aria-pressed", String(audio.muted));
 }
 function gain() {
   audio.volume(+input("treble").value, +input("low").value);
@@ -155,14 +161,19 @@ function paint() {
 }
 function describe() {
   const m = note.midi,
-    pc = m % 12;
-  label("note", names[pc]);
-  label("pitch", pitch(m) + (black(m) ? " / " + pitch(m, true) : ""));
+    pc = m % 12,
+    preferFlat = note.spelling.includes("♭"),
+    solfege = (preferFlat ? flatNames : names)[pc],
+    altSolfege = (preferFlat ? names : flatNames)[pc],
+    primaryPitch = pitch(m, preferFlat),
+    altPitch = pitch(m, !preferFlat);
+  label("note", solfege);
+  label("pitch", primaryPitch + (black(m) ? " / " + altPitch : ""));
   label(
     "actual",
     "들리는 음 " +
-      pitch(m) +
-      (black(m) ? " · " + flatNames[pc] : " · " + band(m) + " 음역"),
+      primaryPitch +
+      (black(m) ? " · " + altSolfege : " · " + band(m) + " 음역"),
   );
   label(
     "physical",
@@ -187,7 +198,8 @@ function describe() {
   label(
     "bass",
     note.bass
-      ? letters[note.bass.pc] + (note.chord ? " 장화음" : " 기본 베이스")
+      ? bassName(note.bass.col, note.bass.pc) +
+          (note.chord ? " 장화음" : " 기본 베이스")
       : "버튼 쉬기",
   );
   label(
@@ -205,13 +217,25 @@ function describe() {
       .join(" "),
   );
 }
+function updateExpand() {
+  const expanded =
+    !!document.fullscreenElement || document.body.classList.contains("full");
+  setTip(btn("expand"), expanded ? "전체 화면 종료" : "전체 화면");
+  btn("expand").setAttribute("aria-pressed", String(expanded));
+}
 function updateControls() {
   btn("pause").disabled = !playing || direct;
   btn("pause").innerHTML = icon(paused ? "play" : "pause");
-  btn("pause").title = paused ? "재개" : "일시정지";
+  setTip(btn("pause"), paused ? "재개" : "일시정지");
+  btn("pause").setAttribute("aria-pressed", String(paused));
   btn("auto").hidden = !steps().length;
   btn("auto").innerHTML =
     icon(auto ? "pause" : "play") + (auto ? "중지" : "이어 보기");
+  btn("auto").setAttribute("aria-pressed", String(auto));
+  btn("view").setAttribute("aria-pressed", String(front));
+  document
+    .querySelector(".readout")!
+    .setAttribute("aria-live", auto && playing ? "off" : "polite");
   btn("prev").disabled = steps().length
     ? note.index === 0
     : note.midi <= (single() ? 53 : 48);
@@ -223,6 +247,7 @@ function updateControls() {
   active("speed", speed);
   active("style", live ? "live" : "demo");
   btn("sharp").setAttribute("aria-pressed", String(sharp));
+  updateExpand();
   soundIcon();
 }
 function pad() {
@@ -269,9 +294,13 @@ function hint() {
           steps().length +
           "　목표 " +
           current.spelling +
-          (mode === "back" ? (index ? " · C 장화음" : " · C 베이스") : "") +
+          (mode === "back"
+            ? isChordStep(mode, index)
+              ? " · C 장화음"
+              : " · C 베이스"
+            : "") +
           "　현재 " +
-          pitch(note.midi)
+          pitch(note.midi, note.spelling.includes("♭"))
       : sharp
         ? "3 미와 7 시에는 검은건반이 없어요."
         : single() && oct === 3
@@ -359,8 +388,7 @@ function tick() {
         spread +
           direction *
             Math.min(elapsed, 60) *
-            (direct ? 0.0002 : 0.000125) *
-            speed,
+            (direct ? 0.0002 : 0.000125 * speed),
       ),
     );
     if (
@@ -592,6 +620,7 @@ for (const side of ["left", "right"])
 on("view", () => {
   front = !front;
   btn("view").innerHTML = icon("eye") + (front ? "교사 정면" : "연주자 시점");
+  btn("view").setAttribute("aria-pressed", String(front));
   paint();
 });
 on("expand", async () => {
@@ -601,7 +630,9 @@ on("expand", async () => {
   } catch {
     document.body.classList.toggle("full");
   }
+  updateExpand();
 });
+document.addEventListener("fullscreenchange", updateExpand);
 on("prev", () => navigate(-1));
 on("next", () => navigate(1));
 on("pause", pause);
@@ -621,9 +652,15 @@ on("auto", () => {
   demoStep();
 });
 on("sound", () => {
-  audio.mute(audio.ready() && !audio.muted);
-  scheduled = false;
-  if (!audio.muted) enable();
+  if (isAudioBlocked()) {
+    audio.mute(false);
+    scheduled = false;
+    enable();
+  } else {
+    audio.mute(!audio.muted);
+    scheduled = false;
+    if (!audio.muted) enable();
+  }
   soundIcon();
 });
 for (const [button, id] of [
@@ -669,7 +706,9 @@ colors.forEach((c, i) => {
   };
   b.onpointerdown = (e) => {
     if (live && e.button === 0) {
-      b.setPointerCapture(e.pointerId);
+      try {
+        b.setPointerCapture(e.pointerId);
+      } catch {}
       choose(n, "p" + e.pointerId);
     }
   };
