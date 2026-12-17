@@ -1,6 +1,7 @@
-// Map the original app's physical note and fingering to exact R3 authored segments.
-// Never translate a neighboring note's motion or substitute a different finger.
-import type { Note } from "./music";
+// Match exact instrument part and finger. R3 course segments and R4 individual
+// presses both contain baked poses: runtime never moves a neighbouring pose.
+import { letters as pitchNames, names, pitch, type Note } from "./music";
+import expanded from "./r4-clips.json";
 import { r3Lessons, type R3Hand, type R3Lesson, type R3Step } from "./r3-catalogue";
 export { r3Lessons };
 export type { R3Hand, R3Lesson, R3Step } from "./r3-catalogue";
@@ -53,11 +54,26 @@ function timeAt(s: R3Step, ms: number) {
   while (ms > x[i]) i++;
   return y[i-1] + (y[i] - y[i-1]) * ((ms - x[i-1]) / (x[i] - x[i-1]));
 }
-function makeSlice(lesson: R3Lesson, step: R3Step): R3Slice {
+function makeSlice(lesson: Pick<R3Lesson, "clip" | "hand">, step: R3Step): R3Slice {
   return { ...step, clip: lesson.clip, hand: lesson.hand, step: step.n,
     timeAt: (ms) => timeAt(step, ms) };
 }
-const slices = r3Lessons.flatMap(l => l.steps.map(s => makeSlice(l, s)));
+type R4Entry = Pick<R3Step, "node" | "finger" | "midi" | "pc" | "row" | "col"> &
+  Pick<R3Lesson, "clip" | "hand">;
+const pressTime = Object.freeze({
+  start: 0, touch: 0.15, full: 0.30, still: 0.50, release: 0.80, returned: 0.95, end: 1,
+});
+// R4 uses one one-second clip per physical part/finger combination. Pitch is
+// metadata, not a substitute for the exact row and column of a bass button.
+export const r4Presses = (expanded as R4Entry[]).map((item) => {
+  const pc = item.midi !== undefined ? item.midi % 12 : item.pc!;
+  return makeSlice(item, {
+    ...item, n: 1, time: pressTime, solfege: names[pc],
+    sound: item.midi !== undefined ? pitch(item.midi) : pitchNames[pc],
+  });
+});
+const lessons = r3Lessons.flatMap(l => l.steps.map(s => makeSlice(l, s)));
+const slices = [...lessons, ...r4Presses];
 const index = new Map(slices.map(s => [s.clip + "#" + s.step, s]));
 export function sliceFor(clip: string, n: number): R3Slice | undefined {
   return index.get(clip + "#" + n);
@@ -65,6 +81,8 @@ export function sliceFor(clip: string, n: number): R3Slice | undefined {
 
 function selectSlice(hand: R3Hand, node: string | null, finger: number, clip: string | undefined, step: number, midiOrPc: number): R3Slice | undefined {
   if (!node) return undefined;
+  // Course-specific gestures (e.g. a thumb crossing) always take priority.
+  // Matching R3 segments keep their original step, including F5's longer lift.
   const candidates = slices.filter(s => s.hand === hand && s.node === node &&
     s.finger === finger && (hand === "right" ? s.midi : s.pc) === midiOrPc);
   return candidates.find(s => s.clip === clip && s.step === step) ??
@@ -74,11 +92,11 @@ function selectSlice(hand: R3Hand, node: string | null, finger: number, clip: st
 /**
  * Return exact independent authored segments, or null if any active hand
  * cannot be represented. The caller must show the original SVG in that case.
- * The right/left and Bellows_Open channels have disjoint targets in R3.
+ * The right/left and Bellows_Open channels have disjoint targets in R4.
  * Consecutive separate slice selections are intentionally discrete; creating
  * a blended motion between them is outside the audit scope.
  */
-export function resolveR3(note: Note): R3Selection | null {
+export function resolveR4(note: Note): R3Selection | null {
   const out: R3Selection = {};
   if (!note.rest) {
     const right = selectSlice("right", keyNode(note.key.midi), note.finger,
@@ -94,6 +112,9 @@ export function resolveR3(note: Note): R3Selection | null {
   }
   return out.right || out.left ? out : null;
 }
+
+// Preserve the established player API for existing callers.
+export const resolveR3 = resolveR4;
 
 /** Use in the separate R3 practice catalogue for an exact lesson step. */
 export function r3LessonSelection(clip: string, n: number): R3Selection | null {

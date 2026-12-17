@@ -4,7 +4,7 @@ Start a server with python3 -m http.server --directory dist 8791.
 """
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import sys,os, tempfile
+import sys,os, tempfile, zipfile
 base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8791/'
 chromium=os.environ.get('CHROMIUM')
 args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']
@@ -34,9 +34,49 @@ with sync_playwright() as p:
  pg.locator('#r3-mode [data-id="clay"]').click();state('ready');shot('clay')
  pg.locator('#r3-mode [data-id="svg"]').click();state('disabled')
  pg.locator('#r3-mode [data-id="skin"]').click();state('ready')
- # Unsupported single-note matching pair retains exact notation and SVG.
+ # Previously missing E4 must use the E fundamental, never C-column counterbass.
+ pg.locator('#oct [data-id="4"]').click()
+ pg.locator('#digits button').nth(2).click();pg.wait_for_timeout(550);state('ready')
+ assert pg.locator('#pitch').inner_text()=='E4'
+ stage=pg.locator('#r3-stage')
+ def check_e4():
+  assert stage.get_attribute('data-left-node')=='Btn_FB_p04'
+  assert stage.get_attribute('data-left-clip')=='R4_Btn_FB_p04_F4'
+  assert stage.get_attribute('data-left-finger')=='4'
+  assert stage.get_attribute('data-right-node')=='Key_E4'
+  assert stage.get_attribute('data-right-finger')=='3'
+ check_e4();shot('e4')
+ # Check default 8'/16' automatic registers, naturals, sharps and flat spellings.
+ for material in ['skin','clay']:
+  pg.locator(f'#r3-mode [data-id="{material}"]').click();state('ready')
+  actual=pg.evaluate('''() => {
+   const $=s=>document.querySelector(s), stage=$('#r3-stage'), rows=[];
+   for(const oct of [3,4,5]) {
+    $('#oct [data-id="'+oct+'"]').click();
+    for(const black of [false,true]) {
+     if(black)$('#sharp').click();
+     for(const i of (black?[0,1,3,4,5]:[0,1,2,3,4,5,6])) {
+       $('#digits').children[i].click();
+       rows.push([$('#pitch').textContent.split(' / ')[0],stage.dataset.rightNode,stage.dataset.leftNode,
+            stage.dataset.rightFinger,stage.dataset.leftFinger,$('#r3-status').dataset.state,stage.hidden]);
+     }
+     if(black)$('#sharp').click();
+    }
+   }
+   return rows;
+  }''')
+  assert len(actual)==36
+  for row, (octave,pc) in zip(actual,[(o,p) for o in [3,4,5] for p in [0,2,4,5,7,9,11,1,3,6,8,10]]):
+   pitch='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split()[pc]
+   part='Key_'+pitch.replace('♯','s')+str(max(octave,4))
+   col=['c00','m05','p02','m03','p04','m01','p06','p01','m04','p03','m02','p05'][pc]
+   finger='132331323334'[pc]
+   assert row==[pitch+str(octave),part,'Btn_FB_'+col,finger,'4','ready',False],row
+  print(material,'36/36 notes in WebGL, exact physical keys and fundamental bass buttons')
+ pg.locator('#r3-mode [data-id="skin"]').click();state('ready')
+ # Former fallback on B5 must now play in 3D.
  pg.locator('#oct [data-id="5"]').click()
- pg.locator('#digits button').nth(6).click();pg.wait_for_timeout(1200);state('unsupported')
+ pg.locator('#digits button').nth(6).click();pg.wait_for_timeout(1200);state('ready')
  assert pg.locator('#pitch').inner_text()=='B5'
  # Melody lesson: exact mapped F4 using fourth finger in C position.
  pg.locator('#mode').select_option('melody');pg.locator('#lesson').select_option('P-C')
@@ -53,5 +93,25 @@ with sync_playwright() as p:
  shot('studio')
  assert not errors,errors
  assert not failed,failed
- print("R3 main integrated browser test passed",flush=True)
+ pg.goto(base.rstrip('/')+'/?midi=64',wait_until='domcontentloaded');state('ready')
+ check_e4();shot('e4mobile')
+ assert pg.locator('#pitch').inner_text()=='E4'
+ assert pg.locator('#phase').inner_text()==''
+ assert not errors and not failed,(errors,failed)
+ assert pg.locator('.bass-guide').is_visible()
+ if os.getenv('OFFLINE_KIT'):
+  with tempfile.TemporaryDirectory() as directory:
+   with zipfile.ZipFile(os.environ['OFFLINE_KIT']) as z:
+    for name in ['index.html','r3/index.html']:
+     z.extract(name,directory)
+   pg.context.set_offline(True)
+   pg.goto((Path(directory)/'index.html').as_uri()+'?midi=64',wait_until='load')
+   state('ready');check_e4()
+   pg.locator('#r3-mode [data-id="clay"]').click()
+   state('ready');check_e4()
+   pg.locator('#r3-studio-link').click()
+   pg.wait_for_function('document.body.dataset.ready==="skin"',timeout=60000)
+   assert not errors and not failed,(errors,failed)
+   print("Offline E4, skin, clay and studio passed")
+ print("R4 main integrated browser test passed",flush=True)
  b.close()

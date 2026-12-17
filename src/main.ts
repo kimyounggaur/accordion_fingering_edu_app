@@ -96,11 +96,12 @@ const resolveAt = (midi: number) =>
   resolve(midi, mode, lesson, index, single(), input("rest").checked);
 const reduced = () => input("reduce").checked;
 const isAudioBlocked = () => !audio.ready() && !audio.muted && playing;
-let displayMode: "skin" | "clay" | "svg" = location.protocol === "file:" ? "svg" : "skin";
+let displayMode: "skin" | "clay" | "svg" = location.protocol === "file:" &&
+  !document.getElementById("local-skin") ? "svg" : "skin";
 const displayStatus = {
-  ready: "R3 3D",
+  ready: "R4 3D",
   loading: "3D 불러오는 중 · SVG 표시",
-  unsupported: "R3 검증 범위 밖 · SVG 표시",
+  unsupported: "3D 동작 없음 · SVG 표시",
   error: "3D 사용 불가 · SVG 표시",
   disabled: "SVG 운지 표시",
 };
@@ -240,12 +241,10 @@ function describe() {
         ? "상행 역순 예시"
         : titles[note.lesson]),
   );
-  el("scene").setAttribute(
-    "aria-label",
-    [el("actual"), el("physical"), el("right"), el("left"), el("bass")]
-      .map((e) => e.textContent)
-      .join(" "),
-  );
+  const description = [el("actual"), el("physical"), el("right"), el("left"), el("bass")]
+    .map((e) => e.textContent).join(" ");
+  el("scene").setAttribute("aria-label", description);
+  el("r3-stage").setAttribute("aria-label", "3D 운지 " + description);
 }
 function updateExpand() {
   const expanded =
@@ -784,4 +783,18 @@ window.addEventListener("pagehide", (event) => {
   stop();
   if (!event.persisted) r3.dispose();
 });
-resetLesson();
+// Shared note previews open silently at full contact. Keep normal entry,
+// manual practice, replay and lesson resets independent of the URL.
+const previewMidi = new URLSearchParams(location.search).get("midi");
+if (previewMidi !== null && /^\d{2}$/.test(previewMidi) &&
+    Number(previewMidi) >= 48 && Number(previewMidi) <= 83) {
+  note = resolveAt(Number(previewMidi));
+  time = 500;
+  sync(note.midi);
+  describe();
+  pad();
+  paint();
+  label("hint", "다시 보기를 누르면 운지와 소리를 함께 확인할 수 있어요.");
+} else {
+  resetLesson();
+}

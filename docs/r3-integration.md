@@ -1,5 +1,7 @@
 # R3 3D 운지 적용
 
+> 이 문서는 2026-12-17 배포 당시 기록이다. 현행 사양은 [R4 개별 운지와 양손 연주](r4-integration.md)에서 확인한다.
+
 2026-12-17. 최종 R3 경량 GLB 형상·재질을 그대로 사용한다. 모델 소스는 사용자 승인 R3 패키지의
 `accordion_hands_light.glb` 및 `accordion_hands_light_clay.glb`이다. 해시 검사를 빌드에서 수행한다.
 

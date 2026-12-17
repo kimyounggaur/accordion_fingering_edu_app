@@ -1,0 +1,14 @@
+{
+  "revision": "accordion-3d-r4",
+  "sha256": {
+    "accordion_hands_light.glb": "98d76f07514778e49a6e5e29421c1e6e5307cb544ab8d7a854a5249391f30899",
+    "accordion_hands_light_clay.glb": "60460945e68740385052443d1a4042ebb56a5dabbfd7db9c751a23522529b160"
+  },
+  "baseR3": {
+    "accordion_hands_light.glb": "79a8ab7452239bbd7c9884db08c418aa47ed5fe461a9a1f679e968a619708a3e",
+    "accordion_hands_light_clay.glb": "d7f178735138cc8e4d2267f579ca89a3d184b682f1c24af832ceaed84397e81d"
+  },
+  "presses": 176,
+  "keys": 41,
+  "buttons": 120
+}

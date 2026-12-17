@@ -5,7 +5,29 @@ const $=id=>document.getElementById(id), group=selector=>[...document.querySelec
 $('retry').onclick=()=>location.reload();
 $('dismissLoad').onclick=()=>{$('load').hidden=true};
 const payload=JSON.parse($('dataset').textContent);$('dataset').remove();
-const data=payload.exercises,renderFiles=payload.models;
+const renderFiles=payload.models;
+const sharpNames='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
+const columns='B♭♭ F♭ C♭ G♭ D♭ A♭ E♭ B♭ F C G D A E B F♯ C♯ G♯ D♯ A♯'.split(' ');
+const counters='D♭ A♭ E♭ B♭ F C G D A E B F♯ C♯ G♯ D♯ A♯ F C G D'.split(' ');
+const rows={FB:['기본 베이스',''],CB:['카운터베이스',''],MAJ:['장화음','M'],MIN:['단화음','m'],SEV:['7화음','7'],DIM:['감7화음','dim']};
+const solfege=name=>('도레미파솔라시'['CDEFGAB'.indexOf(name[0])]+name.slice(1));
+function singleExercise(s){
+ const right=s.hand==='right', octave=right?Math.floor(s.midi/12)-1:null;
+ const root=right?sharpNames[s.midi%12]:columns[s.col+9];
+ const note=s.row==='CB'?counters[s.col+9]:root;
+ const sound=note+(right?octave:rows[s.row][1]);
+ const category=right?({3:'F3 – B3',4:'C4 – B4',5:'C5 – B5',6:'C6 – A6'})[octave]:rows[s.row][0];
+ const location=right?(note.includes('♯')?'검은건반':'흰건반'):root+'열 '+category;
+ const subject=right?sound+' '+solfege(note):s.row==='CB'?sound+' · '+location:sound+' '+category;
+ const label=subject+' · '+s.finger+'번';
+ return {mode:'single',hand:s.hand,clip:s.clip,name_ko:label,category,location,
+  source:'개별 운지 시범',page:'연주 문맥에 따라 손가락 번호가 달라질 수 있습니다.',
+  steps:[{...s,n:0,solfege:solfege(note),sound}]};
+}
+const singles=payload.singles.slice().sort((a,b)=>a.hand.localeCompare(b.hand)||
+ (a.hand==='right'?a.midi-b.midi:Object.keys(rows).indexOf(a.row)-Object.keys(rows).indexOf(b.row)||a.col-b.col)||a.finger-b.finger).map(singleExercise);
+const data=[...payload.exercises,...singles];
+const phases=[['준비',0,.05],['누르기',.15,.225],['유지',.30,.5],['떼기',.8,.875],['복귀',.95,1]];
 function fail(e){document.querySelector('main').inert=false;$('variant').inert=false;$('load').hidden=false;$('loadMessage').textContent='3D 모형을 열지 못했습니다. 인터넷 연결 및 WebGL 2 지원 여부를 확인해 주세요.';$('retry').hidden=false;$('dismissLoad').hidden=true;console.error(e)}
 function distribute(buttons,ok){buttons.forEach(b=>b.setAttribute('aria-pressed',ok(b)?'true':'false'))}
 function init(){
@@ -24,10 +46,16 @@ function init(){
    l.shadow.mapSize.set(2048,2048);l.shadow.normalBias=.00029;l.shadow.bias=-.00003;l.shadow.camera.updateProjectionMatrix()
   }
   scene.add(l)});
+ let replaySingle=false;
  let root,mix,open,gesture,animations,exercise,side='right',view='hand',current=0,duration=0,running=false,looping=false,lastTick=0,prevAnchor=null,prior=null,refresh=null,dirty=true;
  const names=['','엄지','검지','중지','약지','새끼손가락'];
  const tips=['','thumb','index-finger','middle-finger','ring-finger','pinky-finger'];
- const previous={right:'Ex_C_position',left:'Ex_LH_alt_bass_C_major'};
+ const previous={
+  lesson:{right:'Ex_C_position',left:'Ex_LH_alt_bass_C_major'},
+  single:{right:'R4_Key_E4_F3',left:'R4_Btn_FB_p04_F4'}
+ };
+ const single=()=>exercise?.mode==='single';
+ const practice=()=>single()?'single':'lesson';
  const tint=new Map();
  const spot=new T.Mesh(new T.RingGeometry(.006,.00725,48),new T.MeshBasicMaterial({color:0xffbe57,toneMapped:false,transparent:true,opacity:.9,side:T.DoubleSide,depthTest:false,depthWrite:false}));spot.renderOrder=500;spot.visible=false;
  
@@ -39,7 +67,11 @@ function init(){
  new ResizeObserver(fit).observe($('stage'));fit();ctrl.addEventListener('change',()=>dirty=true);
  function anchor(){
   if(view==='front'){const b=root.getObjectByName('Bass').getWorldPosition(v());return b.multiplyScalar(.5).add(v(-.115,0,.025))}
-  if(view==='strap')return root.getObjectByName('Bass').localToWorld(v(.118,-.015,.055));
+  if(view==='strap'){
+   const bass=root.getObjectByName('Bass');
+   const y=single()&&side==='left'?root.getObjectByName(exercise.steps[0].node).position.y:-.015;
+   return bass.localToWorld(v(.118,y,.055));
+  }
   const right=side==='right',s=right?'R':'L';
   if(view==='tip'){
    const pt=n=>{
@@ -52,6 +84,10 @@ function init(){
   const m=root.getObjectByName(s+'_middle-finger-phalanx-proximal'), wrist=root.getObjectByName(s+'_wrist');
   if(!m||!wrist)return right?v(-.24,.10,.11):root.getObjectByName('Bass').localToWorld(v(.094,-.01,.117));
   let a=m.getWorldPosition(v());
+  if(single()){
+   const st=exercise.steps[0],tip=root.getObjectByName(s+'_'+tips[st.finger]+'-tip');
+   return a.lerp(tip.getWorldPosition(v()),.32);
+  }
   if(right){a.x=-.236;a.z=.102;a.y=T.MathUtils.lerp(a.y,wrist.getWorldPosition(v()).y,.22)}
   else{const b=root.getObjectByName('Bass');b.worldToLocal(a);a.x=.095;a.y=.42*a.y-.003;a.z=.113;b.localToWorld(a)}
   return a;
@@ -85,48 +121,74 @@ function init(){
   const bt=Number($('bellows').value);
   open.time=bt;gesture.time=current;mix.update(0);root.updateMatrixWorld(true);gl.shadowMap.needsUpdate=true;
   if(prevAnchor){const a=anchor(),delta=a.clone().sub(prevAnchor);ctrl.target.add(delta);cam.position.add(delta);prevAnchor=a}
-  const s=exercise.steps.find(x=>current>=x.n&&current<x.n+1),stage=s?current-s.n:0;
-  const phase=s?(stage<.15?'준비':stage<.30?'누르기':stage<.8?'유지':stage<.95?'떼기':'이동'):current<1?'시작 전':'마무리';
+  const s=single()?exercise.steps[0]:exercise.steps.find(x=>current>=x.n&&current<x.n+1),stage=s?current-s.n:0;
+  const phaseIndex=phases.reduce((acc,[,from],i)=>stage>=from?i:acc,0);
+  const phase=single()?phases[phaseIndex][0]:s?(stage<.95?phases[phaseIndex][0]:'이동'):current<1?'시작 전':'마무리';
   const tag=(s?.n||0)+phase;
   if(refresh!==tag){
    $('note').textContent=s?s.solfege:'대기';$('pitch').textContent=s?s.sound.replace('#','♯').replace('b','♭'):'';
    $('finger').textContent=s?s.finger+'번 '+names[s.finger]:(side==='right'?'오른손':'왼손');$('phase').textContent=phase;
-   $('stepCount').textContent=(s?s.n+' / ':'총 ')+exercise.steps.length+'단계';
-   distribute(group('#steps button'),b=>s&&Number(b.dataset.n)===s.n);
+   $('stepCount').textContent=single()?exercise.location:(s?s.n+' / ':'총 ')+exercise.steps.length+'단계';
+   distribute(group('#steps button'),b=>s&&Number(b.dataset.n)===(single()?phaseIndex+1:s.n));
    refresh=tag;
   }
   glow($('glow').checked?s?.node:null);
   $('scrub').value=current;$('time').textContent=current.toFixed(2);$('scrub').style.setProperty('--val',(100*current/duration)+'%');
   $('amount').textContent=Math.round(bt*100)+'%';$('bellows').style.setProperty('--val',bt*100+'%');dirty=true;
  }
- function seek(x){switchPlay(false);current=Math.max(0,Math.min(x,duration));update()}
- function step(delta){if(!exercise)return;const max=exercise.steps.length;let i=Math.floor(current)+delta;if(i>max)i=delta>0?1:max;if(i<1)i=delta<0?max:1;seek(i+.5)}
- function pick(clip,start=1.5,mode='hand'){
+ function seek(x){replaySingle=false;switchPlay(false);current=Math.max(0,Math.min(x,duration));update()}
+ function step(delta){
+  if(!exercise)return;
+  if(single()){
+   const options=$('exercise'),i=(options.selectedIndex+delta+options.length)%options.length;
+   pick(options.options[i].value,.5,view);return;
+  }
+  const max=exercise.steps.length;let i=Math.floor(current)+delta;if(i>max)i=delta>0?1:max;if(i<1)i=delta<0?max:1;seek(i+.5)}
+ function pick(clip,start,mode='hand'){
   if(!root)return;
   if(gesture)gesture.stop();
   glow(null);refresh=null;prevAnchor=null;
-  exercise=data.find(x=>x.clip===clip);previous[side]=clip;side=exercise.hand;
+  exercise=data.find(x=>x.clip===clip);side=exercise.hand;previous[practice()][side]=clip;
+  distribute(group('[data-mode]'),b=>b.dataset.mode===practice());
+  $('stepsLabel').textContent=single()?'누르는 동작':'운지 순서';
   $('exercise').value=clip;gesture=prepare(mix.clipAction(animations.get(clip)));
   duration=gesture.getClip().duration;$('duration').textContent=duration.toFixed(2)+'초';$('scrub').max=duration;
-  const list=$('steps');list.replaceChildren();list.style.setProperty('--count',exercise.steps.length);list.style.setProperty('--cols',exercise.steps.length>5?4:exercise.steps.length);
-  for(const st of exercise.steps){
+  const list=$('steps'),count=single()?phases.length:exercise.steps.length;
+  list.replaceChildren();list.style.setProperty('--count',count);list.style.setProperty('--cols',count>5?4:count);
+  if(single())phases.forEach(([label,,t],i)=>{
+   const b=document.createElement('button'),title=document.createElement('span'),d=document.createElement('small');
+   b.dataset.n=i+1;title.textContent=label;d.textContent=i+1;b.append(title,d);b.onclick=()=>seek(t);list.append(b);
+  });
+  else for(const st of exercise.steps){
    const b=document.createElement('button'),t=document.createElement('span'),d=document.createElement('small');
    b.dataset.n=st.n;b.title=st.solfege+' · '+names[st.finger];b.setAttribute('aria-label',st.n+'단계 '+st.solfege+' '+st.sound+' '+st.finger+'번 '+names[st.finger]);
    t.textContent=st.sound.replace('#','♯').replace('b','♭');d.textContent=st.finger+'번';b.append(t,d);b.onclick=()=>seek(st.n+.5);list.append(b);
   }
-  $('book').textContent=exercise.source+' · '+exercise.page;seek(start);resetView(mode);
+  $('book').textContent=exercise.source+' · '+exercise.page;seek(start??(single() ? .5 : 1.5));replaySingle=single()&&current===.5;resetView(mode);
  }
- function choose(s,clip=previous[s],time=1.5,mode='hand'){
+ function choose(s,clip=previous[practice()][s],time,mode='hand'){
   side=s;distribute(group('[data-hand]'),b=>b.dataset.hand===side);
   $('exercise').replaceChildren();
-  for(const x of data.filter(d=>d.hand===s)){
+  if(clip.startsWith('R4_')){
+   const categories=new Map();
+   for(const x of singles.filter(d=>d.hand===s)){
+    if(!categories.has(x.category)){
+     const group=document.createElement('optgroup');group.label=x.category;
+     categories.set(x.category,group);$('exercise').append(group);
+    }
+    categories.get(x.category).append(new Option(x.name_ko,x.clip));
+   }
+   if(!singles.some(x=>x.clip===clip&&x.hand===s))clip=$('exercise').value;
+  }
+  else for(const x of payload.exercises.filter(d=>d.hand===s)){
    const rest=x.clip.includes('bass_scale')?x.clip.endsWith('ascending')?' · 상행':' · 하행':'';
    $('exercise').append(new Option(x.name_ko+rest,x.clip))
   }
   pick(clip,time,mode)
  }
- function toggle(){if(!exercise)return;if(current>=duration)current=0;switchPlay(!running)}
+ function toggle(){if(!exercise)return;if(current>=duration||replaySingle)current=0;replaySingle=false;switchPlay(!running)}
  $('exercise').onchange=()=>pick($('exercise').value);
+ group('[data-mode]').forEach(b=>b.onclick=()=>{if(practice()!==b.dataset.mode)choose(side,previous[b.dataset.mode][side])});
  group('[data-hand]').forEach(b=>b.onclick=()=>{if(side!==b.dataset.hand)choose(b.dataset.hand)});
  group('[data-cam]').forEach(b=>b.onclick=()=>resetView(b.dataset.cam));
  $('reset').onclick=()=>resetView(view);$('scrub').oninput=e=>seek(Number(e.target.value));$('bellows').oninput=()=>{update();if(view==='front')resetView('front')};
@@ -135,7 +197,7 @@ function init(){
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('repeat').onclick=()=>{looping=!looping;$('repeat').setAttribute('aria-pressed',looping)};
  window.addEventListener('keydown',e=>{if(loading||!exercise||e.altKey||e.metaKey||e.ctrlKey||['SELECT','INPUT','SUMMARY'].includes(e.target.tagName))return;
   if(e.code==='KeyK'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(!e.repeat)toggle()}
-  if(!e.shiftKey&&/^[1-8]$/.test(e.key)&&Number(e.key)<=exercise.steps.length){e.preventDefault();seek(Number(e.key)+.5)}
+  if(!e.shiftKey&&/^[1-8]$/.test(e.key)&&Number(e.key)<=(single()?phases.length:exercise.steps.length)){e.preventDefault();$('steps').children[Number(e.key)-1].click()}
   if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();step(e.code==='ArrowLeft'?-1:1)}
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)switchPlay(false)});
@@ -172,7 +234,7 @@ function init(){
   if(loading)return;
   if(document.body.dataset.ready===asset.id){$('load').hidden=true;return}
   loading=true;
-  const resume=running,saved=exercise?{side,clip:exercise.clip,time:current,view,shift:ctrl.target.clone().sub(prevAnchor),angle:cam.position.clone().sub(ctrl.target)}:null;
+  const resume=running,replay=replaySingle,saved=exercise?{side,clip:exercise.clip,time:current,view,shift:ctrl.target.clone().sub(prevAnchor),angle:cam.position.clone().sub(ctrl.target)}:null;
   switchPlay(false);
   $('load').hidden=false;$('loadMessage').textContent='3D 모델을 여는 중입니다…';$('retry').hidden=true;$('dismissLoad').hidden=true;document.querySelector('main').inert=true;panel.inert=true;
   let f;
@@ -201,11 +263,11 @@ function init(){
   }
   root.traverse(o=>{if(o.isMesh)o.receiveShadow=true;if(o.isSkinnedMesh){o.frustumCulled=false;o.castShadow=true}});
   if(saved){
-   choose(saved.side,saved.clip,saved.time,saved.view);ctrl.target.add(saved.shift);cam.position.copy(ctrl.target).add(saved.angle);ctrl.update();
+   choose(saved.side,saved.clip,saved.time,saved.view);replaySingle=replay;ctrl.target.add(saved.shift);cam.position.copy(ctrl.target).add(saved.angle);ctrl.update();
    if(resume&&!document.hidden)switchPlay(true);
    }else {
    const params=new URLSearchParams(location.search),requested=data.find(ex=>ex.clip===params.get('clip'));
-   if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
+   if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,requested.mode==='single' ? .5 : Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
    else choose('right','Ex_C_position',4.5);
   }
   distribute(group('[data-model]'),b=>b.dataset.model===asset.id);

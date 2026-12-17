@@ -62,7 +62,14 @@ for (const file of [
   kit[file] = fs.readFileSync(file);
 }
 
-const offline = html.replace(
+// Offline file URLs cannot fetch adjacent GLBs in several browsers. Supply
+// these only in the downloadable copy. Online users still lazy-load one GLB.
+const localModels = ["skin", "clay"].map((id) => {
+  const suffix = id === "skin" ? "" : "_clay";
+  const encoded = fs.readFileSync(`assets/r3/accordion_hands_light${suffix}.glb`, "base64");
+  return `<script type="application/octet-stream" id="local-${id}">${encoded}</script>`;
+}).join("");
+const offline = html.replace("<body>", () => "<body>" + localModels).replace(
   /<p><a href="\.\/accordion-kit\.zip".*?<\/a><\/p>/,
   "",
 );

@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
+import path from "node:path";
 import { build } from "esbuild";
 
 const { outputFiles } = await build({
@@ -13,7 +14,7 @@ const { outputFiles } = await build({
   bundle: true, write: false, format: "esm", loader: { ".csv": "text" },
 });
 const { music, map } = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].contents).toString("base64"));
-const { r3Lessons, resolveR3, keyNode, bassNode, sliceFor, r3LessonSelection } = map;
+const { r3Lessons, r4Presses, resolveR4, keyNode, bassNode, sliceFor, r3LessonSelection } = map;
 const { resolve, lessons, keys, buttons } = music;
 
 assert.equal(r3Lessons.length, 13);
@@ -27,7 +28,33 @@ assert.equal(keyNode(52), null);
 assert.equal(keyNode(94), null);
 assert.equal(keyNode(60.5), null);
 
-const actual = r3Lessons.flatMap(l => l.steps.map(s => ({...s, clip:l.clip, hand:l.hand})));
+const legacy = r3Lessons.flatMap(l => l.steps.map(s => ({...s, clip:l.clip, hand:l.hand})));
+const actual = [...legacy, ...r4Presses];
+const manifest = JSON.parse(fs.readFileSync("assets/r3/r4-manifest.json", "utf8"));
+const inventory = JSON.parse(fs.readFileSync("src/r4-clips.json", "utf8"));
+assert.deepEqual(r4Presses.map(s=>s.clip), inventory.map(s=>s.clip));
+assert.equal(new Set(inventory.map(s=>s.clip)).size,inventory.length);
+const allClips = [...r3Lessons, ...r4Presses.map(s=>({clip:s.clip, hand:s.hand, steps:[s]}))];
+const rows = ["CB", "FB", "MAJ", "MIN", "SEV", "DIM"];
+for(const s of r4Presses){
+  assert.equal(s.clip, `R4_${s.node}_F${s.finger}`);
+  assert.equal(sliceFor(s.clip,1),s);
+  assert.ok(Number.isInteger(s.finger) && s.finger >= 1 && s.finger <= 5);
+  assert.deepEqual([0,100,300,350,800,950,980].map(t=>s.timeAt(t)),[0,0,.15,.3,.8,.95,1]);
+  if(s.hand==="right"){
+    assert.equal(keyNode(s.midi),s.node);
+  }else{
+    assert.equal(s.hand,"left");
+    assert.ok(s.finger>=2);
+    const b = buttons.find(b=>b.col===s.col && rows[b.row]===s.row);
+    assert.ok(b, s.clip);
+    assert.equal(bassNode(b),s.node);
+    assert.equal(b.pc,s.pc);
+  }
+}
+const physical = new Set(actual.map(s=>s.node));
+for (const key of keys) assert.ok(physical.has(keyNode(key.midi)),key.id);
+for (const button of buttons) assert.ok(physical.has(bassNode(button)),button.id);
 function close(a,b,epsilon=2e-5){assert.ok(Math.abs(a-b)<epsilon,`${a} != ${b}`);}
 for (const lesson of r3Lessons) {
   assert.ok(lesson.source && lesson.page && lesson.verified);
@@ -54,21 +81,24 @@ assert.equal(r3LessonSelection("Ex_nonexistent",1),null);
 assert.equal(r3LessonSelection("Ex_C_position",6),null);
 assert.equal(sliceFor("Ex_F_major_1oct_ascending",8).timeAt(980),9.16);
 
-let count=0, mapped=0;
+let count=0, mapped=0, original=0;
 function checkNote(note){
   const candidatesR = note.rest ? [] : actual.filter(s=>s.hand==="right" && s.midi===note.key.midi && s.finger===note.finger && s.node===keyNode(note.key.midi));
   const candidatesL = !note.bass ? [] : actual.filter(s=>s.hand==="left" && s.pc===note.bass.pc && s.finger===note.left && s.node===bassNode(note.bass));
   const expected = (!!note.rest || candidatesR.length>0) && (!note.bass || candidatesL.length>0) && (!note.rest || !!note.bass);
-  const result=resolveR3(note);
+  if ((note.rest || candidatesR.some(s=>s.clip.startsWith("Ex_"))) &&
+    (!note.bass || candidatesL.some(s=>s.clip.startsWith("Ex_")))) original++;
+  const result=resolveR4(note);
   count++;
   assert.equal(result!==null, expected, JSON.stringify(note));
-  if(!result) return;
+  assert.ok(result, "Unmapped playable note: " + JSON.stringify(note));
   mapped++;
   assert.equal(!!result.right,!note.rest);
   assert.equal(!!result.left,!!note.bass);
   for(const [hand,candidates] of [["right",candidatesR],["left",candidatesL]]){
     const slice=result[hand];
     if(slice) {
+      if(candidates.some(s=>s.clip.startsWith("Ex_"))) assert.ok(slice.clip.startsWith("Ex_"));
       assert.ok(candidates.some(s=>s.clip===slice.clip && s.n===slice.step &&
         s.node===slice.node && s.finger===slice.finger));
     }
@@ -86,29 +116,84 @@ for(const single of [false,true]){
     }
   }
 }
-assert.equal(resolveR3(resolve(48)).right.node, "Key_C4"); // 16' register, actual C4 key
-assert.equal(resolveR3(resolve(60)).right.node, "Key_C4");
-assert.equal(resolveR3(resolve(53,"melody","free",0,true)), null); // F3 key not authored
-assert.equal(resolveR3(resolve(61)), null); // C#4 not authored
-assert.equal(resolveR3(resolve(65,"melody","P-C",3)).right.finger,4);
-assert.equal(resolveR3(resolve(65,"melody","P-D",2)).right.finger,3);
-assert.equal(resolveR3(resolve(65,"melody","S-C",3)).right.finger,1);
-assert.equal(resolveR3(resolve(70,"melody","S-F",3)).right.node,"Key_As4"); // B-flat physically A-sharp
-assert.equal(resolveR3(resolve(78,"melody","S-G",6)).right.node,"Key_Fs5");
-assert.equal(resolveR3(resolve(60,"back","B-C",1,false,true)).left.node,"Btn_MAJ_c00");
-assert.equal(resolveR3(resolve(60,"back","B-C",1,false,true)).right,undefined);
+assert.equal(resolveR4(resolve(48)).right.node, "Key_C4"); // 16' register, actual C4 key
+assert.equal(resolveR4(resolve(60)).right.node, "Key_C4");
+assert.equal(count,1236);
+assert.equal(original,872);
+assert.equal(mapped,count);
+assert.equal(resolveR4(resolve(53,"melody","free",0,true)).right.node,"Key_F3");
+assert.equal(resolveR4(resolve(61)).right.node,"Key_Cs4");
+assert.equal(resolveR4(resolve(83)).right.node,"Key_B5");
+const e4=resolveR4(resolve(64));
+assert.deepEqual([e4.right.node,e4.right.finger,e4.left.node,e4.left.finger],["Key_E4",3,"Btn_FB_p04",4]);
+assert.equal(e4.left.clip,"R4_Btn_FB_p04_F4");
+// A visually similar but physically wrong counterbass must never be substituted.
+assert.equal(resolveR4({...resolve(64),left:1}),null);
+assert.equal(resolveR4({...resolve(64),bass:{...resolve(64).bass,col:0}}),null);
+assert.equal(resolveR4({...resolve(64),finger:6}),null);
+for(let midi=48;midi<84;midi++){
+  for(const mode of ["match","melody"]){
+    const note = resolve(midi,mode), paired = resolveR4(note);
+    assert.equal(paired.right.node,keyNode(midi<60?midi+12:midi));
+    assert.equal(paired.right.finger,note.finger);
+    if(mode==="match"){
+      assert.match(paired.left.node,/^Btn_FB_/);
+      assert.equal(paired.left.node,bassNode(note.bass));
+      assert.equal(paired.left.pc,midi%12);
+      assert.equal(paired.left.finger,4);
+    }else assert.equal(paired.left,undefined);
+  }
+}
+assert.equal(resolveR4(resolve(65,"melody","P-C",3)).right.finger,4);
+assert.equal(resolveR4(resolve(65,"melody","P-D",2)).right.finger,3);
+assert.equal(resolveR4(resolve(65,"melody","S-C",3)).right.finger,1);
+assert.equal(resolveR4(resolve(70,"melody","S-F",3)).right.node,"Key_As4"); // B-flat physically A-sharp
+assert.equal(resolveR4(resolve(78,"melody","S-G",6)).right.node,"Key_Fs5");
+assert.equal(resolveR4(resolve(60,"back","B-C",1,false,true)).left.node,"Btn_MAJ_c00");
+assert.equal(resolveR4(resolve(60,"back","B-C",1,false,true)).right,undefined);
 
+// The immutable R3 portions are independently locked to b78226a. Hash the
+// canonical original glTF arrays together with the exact original binary prefix.
+// This covers geometry, rigging, materials, images and every previous animation.
+const r3Locks = {
+  "accordion_hands_light.glb": {
+    bytes:6368220, accessors:1602, views:1631,
+    hash:"9e97eecedbe30de5ee6d3f37cf41e60c70f885d044cee637918a15f03551fb26",
+  },
+  "accordion_hands_light_clay.glb": {
+    bytes:4577172, accessors:1600, views:1625,
+    hash:"2a0a0f408c372d510763b203d36f56090edde2545b48993e14a98aba228843ab",
+  },
+};
+function canonical(v){
+  if(Array.isArray(v)) return v.map(canonical);
+  if(v && typeof v==="object") return Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]));
+  return v;
+}
+function verifyOriginal(file,data,blob){
+  const lock=r3Locks[path.basename(file)];
+  const {asset,buffers,...base}=data;
+  base.animations=data.animations.slice(0,28);
+  base.bufferViews=data.bufferViews.slice(0,lock.views);
+  base.accessors=data.accessors.slice(0,lock.accessors);
+  const hash=crypto.createHash("sha256").update(JSON.stringify(canonical(base)))
+    .update(blob.subarray(0,lock.bytes)).digest("hex");
+  assert.equal(hash,lock.hash,`R3 model or original animation changed in ${file}`);
+}
 // Inspect the actual shipped glTF JSON and binary sampler data independently.
 function inspectGLB(file){
   const buffer=fs.readFileSync(file);
   const digest=crypto.createHash("sha256").update(buffer).digest("hex");
-  assert.equal(digest,file.endsWith("_clay.glb") ? "d7f178735138cc8e4d2267f579ca89a3d184b682f1c24af832ceaed84397e81d" : "79a8ab7452239bbd7c9884db08c418aa47ed5fe461a9a1f679e968a619708a3e", "Asset must match audited R3");
+  assert.equal(digest,manifest.sha256[path.basename(file)],"Asset must match the R4 manifest");
   assert.equal(buffer.toString("ascii",0,4),"glTF");
   const len=buffer.readUInt32LE(12);
   const data=JSON.parse(buffer.toString("utf8",20,20+len));
   const blob=buffer.subarray(28+len);
   const nodes=data.nodes.map(n=>n.name);
-  assert.equal(data.animations.length,28);
+  verifyOriginal(file,data,blob);
+  assert.equal(data.asset.extras.revision,"accordion-3d-r4");
+  assert.equal(data.animations.length,28+r4Presses.length);
+  assert.equal(new Set(data.animations.map(a=>a.name)).size,data.animations.length);
   assert.ok(data.animations.some(a=>a.name==="Bellows_Open"));
   assert.equal(data.skins.filter(s=>s.joints.length===26).length,2);
   assert.equal(data.nodes.filter(n=>n.name==="Hand_R"||n.name==="Hand_L").length,2);
@@ -139,7 +224,7 @@ function inspectGLB(file){
   const bellows = data.animations.find(a=>a.name==="Bellows_Open");
   const bellowsTargets=new Set(bellows.channels.map(c=>c.target.node+":"+c.target.path));
   const rightTargets=new Set(),leftTargets=new Set();
-  for(const l of r3Lessons){
+  for(const l of allClips){
     const a=data.animations.find(a=>a.name===l.clip);
     assert.ok(a,l.clip);
     const side=l.hand==="right"?"R":"L";
@@ -151,6 +236,8 @@ function inspectGLB(file){
       assert.ok(!bellowsTargets.has(id));
       activeTargets.add(id);
     }
+    assert.ok(a.channels.some(c=>nodes[c.target.node]===side+"_forearm" && c.target.path==="translation"));
+    assert.ok(a.channels.some(c=>nodes[c.target.node]===side+"_wrist" && c.target.path==="rotation"));
     const weights=a.channels.find(c=>nodes[c.target.node]==="Hand_"+side && c.target.path==="weights");
     assert.ok(weights);
     const targetNames=data.meshes[data.nodes[weights.target.node].mesh].extras.targetNames;
@@ -169,7 +256,7 @@ function inspectGLB(file){
       const pressed=parts.find(p=>p.name===s.node);
       assert.ok(pressed);
       assert.ok(pressed.tr.duration + 1e-5 >= slice.time.end);
-      for(const phase of [350,800]){
+      for(const phase of [350,500,800]){
         const t=slice.timeAt(phase);
         const pad=w.at(t);
         pad.forEach((v,k)=>close(v,k===s.finger-1?1:0));
@@ -194,4 +281,4 @@ function inspectGLB(file){
   return data;
 }
 for (const file of ["assets/r3/accordion_hands_light.glb","assets/r3/accordion_hands_light_clay.glb"]) inspectGLB(file);
-console.log(`R3 mapping verified: ${count} legacy cases, ${mapped} exact 3D matches; 13 clips and 68 steps checked in both released GLBs.`);
+console.log(`R4 mapping verified: ${mapped}/${count} exact (R3: ${original}), 36/36 match and melody, ${physical.size} physical targets. R3 payload preserved, 68 lesson steps and ${r4Presses.length} individual presses checked in both GLBs.`);
