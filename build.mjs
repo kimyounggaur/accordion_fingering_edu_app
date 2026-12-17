@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
+import { buildR3Studio } from "./scripts/build-r3-studio.mjs";
 
 fs.mkdirSync("dist", { recursive: true });
 
@@ -13,6 +14,11 @@ const bundle = async (entry) =>
       write: false,
       loader: { ".csv": "text" },
       target: "es2022",
+      minify: true,
+      alias: {
+        "three": path.resolve("vendor/three/three.module.js"),
+        "three/addons": path.resolve("vendor/three/examples/jsm"),
+      },
     })
   ).outputFiles[0].text;
 
@@ -27,6 +33,10 @@ const html = fs
   .replace("/*app*/", () => app);
 
 fs.writeFileSync("dist/index.html", html);
+fs.cpSync("assets/r3", "dist/assets/r3", { recursive: true });
+const { offlineHtml } = await buildR3Studio({
+  outDir: "dist", assetDir: "assets/r3",
+});
 
 function addDir(dir, kit) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -40,7 +50,7 @@ function addDir(dir, kit) {
 }
 
 const kit = {};
-for (const dir of ["src", "tests", "review"]) {
+for (const dir of ["src", "tests", "review", "assets", "scripts", "vendor", "docs"]) {
   addDir(dir, kit);
 }
 for (const file of [
@@ -57,4 +67,5 @@ const offline = html.replace(
   "",
 );
 kit["index.html"] = Buffer.from(offline);
+kit["r3/index.html"] = Buffer.from(offlineHtml);
 fs.writeFileSync("dist/accordion-kit.zip", zipSync(kit));

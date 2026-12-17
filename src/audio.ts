@@ -54,8 +54,8 @@ export function enable(notify: () => void) {
 }
 
 export function volume(right: number, left: number) {
-  rightVol = right / 100;
-  leftVol = left / 100;
+  if (Number.isFinite(right)) rightVol = Math.min(100, Math.max(0, right)) / 100;
+  if (Number.isFinite(left)) leftVol = Math.min(100, Math.max(0, left)) / 100;
   if (!context) return;
   const now = context.currentTime;
   parts[0]?.gain.setTargetAtTime(rightVol, now, 0.01);

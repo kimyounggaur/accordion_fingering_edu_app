@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "tsc && node tests/verify.mjs",
+    "test": "tsc && node tests/verify.mjs && node tests/r3-mapping.mjs",
     "review": "node tests/verify.mjs --generate-review"
   }
 }

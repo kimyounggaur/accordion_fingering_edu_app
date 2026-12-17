@@ -15,6 +15,7 @@ import {
 } from "./music";
 import { artwork, draw, startPose, initDetails } from "./scene";
 import * as audio from "./audio";
+import { createR3View } from "./r3-view";
 import { icon, icons } from "./icons";
 const el = (id: string) => document.getElementById(id)!;
 const select = (id: string) => el(id) as HTMLSelectElement;
@@ -95,6 +96,34 @@ const resolveAt = (midi: number) =>
   resolve(midi, mode, lesson, index, single(), input("rest").checked);
 const reduced = () => input("reduce").checked;
 const isAudioBlocked = () => !audio.ready() && !audio.muted && playing;
+let displayMode: "skin" | "clay" | "svg" = location.protocol === "file:" ? "svg" : "skin";
+const displayStatus = {
+  ready: "R3 3D",
+  loading: "3D 불러오는 중 · SVG 표시",
+  unsupported: "R3 검증 범위 밖 · SVG 표시",
+  error: "3D 사용 불가 · SVG 표시",
+  disabled: "SVG 운지 표시",
+};
+const r3 = createR3View(el("r3-stage"), {
+  material: "skin",
+  onStatus(state) {
+    el("scene").style.visibility = state === "ready" ? "hidden" : "";
+    el("r3-stage").hidden = state !== "ready";
+    el("r3-status").dataset.state = state;
+    label("r3-status", displayStatus[state]);
+  },
+});
+r3.setEnabled(displayMode !== "svg");
+active("r3-mode", displayMode);
+segment("r3-mode", (value) => {
+  if (value !== "skin" && value !== "clay" && value !== "svg") return;
+  displayMode = value;
+  if (value !== "svg") r3.setMaterial(value);
+  r3.setEnabled(value !== "svg");
+  active("r3-mode", displayMode);
+  paint();
+});
+
 function soundIcon() {
   const blocked = isAudioBlocked();
   btn("sound").innerHTML =
@@ -107,7 +136,7 @@ function soundIcon() {
   btn("sound").setAttribute("aria-pressed", String(audio.muted));
 }
 function gain() {
-  audio.volume(+input("treble").value, +input("low").value);
+  audio.volume(+input("treble-volume").value, +input("low").value);
 }
 function enable() {
   audio.enable(() => {
@@ -122,6 +151,7 @@ function enable() {
 }
 function paint() {
   draw(note, time, spread, zoom, front, reduced(), cross);
+  r3.paint(note, time, spread, zoom, front, reduced());
   const sounding = playing && !paused && time >= 350 && time < 800;
   document
     .querySelector(".right")!
@@ -677,13 +707,13 @@ select("profile").onchange = () => {
   resetLesson();
 };
 input("rest").onchange = resetLesson;
-input("treble").oninput = input("low").oninput = gain;
+input("treble-volume").oninput = input("low").oninput = gain;
 input("reduce").onchange = paint;
 on("reset", () => {
   select("profile").selectedIndex = 0;
   select("lesson").querySelector<HTMLOptionElement>('[value="M-C"]')!.disabled =
     false;
-  input("treble").value = "75";
+  input("treble-volume").value = "75";
   input("low").value = "55";
   input("reduce").checked = matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -750,5 +780,8 @@ window.addEventListener("blur", stop);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
-window.addEventListener("pagehide", stop);
+window.addEventListener("pagehide", (event) => {
+  stop();
+  if (!event.persisted) r3.dispose();
+});
 resetLesson();
