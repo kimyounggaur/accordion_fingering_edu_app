@@ -754,7 +754,6 @@ colors.forEach((c, i) => {
 });
 window.addEventListener("keydown", (e) => {
   if (
-    e.repeat ||
     e.metaKey ||
     e.getModifierState("AltGraph") ||
     e.isComposing ||
@@ -766,7 +765,10 @@ window.addEventListener("keydown", (e) => {
     return;
   const match = e.code.match(/^(Digit|Numpad)([1-7])$/);
   if (!match || (match[1] === "Numpad" && !/^\d$/.test(e.key))) return;
-  if (!e.ctrlKey) e.preventDefault();
+  // Cancel the browser action when it delivers a recognized shortcut to the
+  // page, including repeated keydowns. Do not retrigger the note on repeats.
+  e.preventDefault();
+  if (e.repeat) return;
   choose(
     +match[2],
     live ? e.code : "",
