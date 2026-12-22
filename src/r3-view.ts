@@ -45,12 +45,13 @@ type Model = {
 function modelPath(name: keyof typeof manifest.sha256) {
   return "./assets/r3/" + name + "?v=" + manifest.sha256[name].slice(0, 16);
 }
-// Prototype: `?hands=real` swaps only the right hand in the skin model. The
-// default R3 file stays byte-locked (tests/r3-mapping.mjs), so it is untouched.
-const realRightHand = typeof location !== "undefined" &&
-  new URLSearchParams(location.search).get("hands") === "real";
+// The skin model uses the realistic right hand by default. `?hands=old` shows
+// the previous hand for comparison. The original R3 GLB stays byte-locked
+// (tests/r3-mapping.mjs) and is kept on disk for that reason.
+const oldRightHand = typeof location !== "undefined" &&
+  new URLSearchParams(location.search).get("hands") === "old";
 const MODEL_PATHS: Record<R3Material, string> = {
-  skin: modelPath(realRightHand ? "accordion_hands_realistic_right.glb" : "accordion_hands_light.glb"),
+  skin: modelPath(oldRightHand ? "accordion_hands_light.glb" : "accordion_hands_realistic_right.glb"),
   clay: modelPath("accordion_hands_light_clay.glb"),
 };
 // Right-hand fingertip joints, indexed by R4 finger number (1 thumb … 5 pinky).

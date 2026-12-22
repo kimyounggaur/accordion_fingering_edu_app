@@ -64,9 +64,10 @@ for (const file of [
 
 // Offline file URLs cannot fetch adjacent GLBs in several browsers. Supply
 // these only in the downloadable copy. Online users still lazy-load one GLB.
+// The skin entry must match the default skin model in src/r3-view.ts.
 const localModels = ["skin", "clay"].map((id) => {
-  const suffix = id === "skin" ? "" : "_clay";
-  const encoded = fs.readFileSync(`assets/r3/accordion_hands_light${suffix}.glb`, "base64");
+  const file = id === "skin" ? "accordion_hands_realistic_right.glb" : "accordion_hands_light_clay.glb";
+  const encoded = fs.readFileSync(`assets/r3/${file}`, "base64");
   return `<script type="application/octet-stream" id="local-${id}">${encoded}</script>`;
 }).join("");
 const offline = html.replace("<body>", () => "<body>" + localModels).replace(
