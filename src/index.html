@@ -6,10 +6,10 @@
 <div class="top"><div class="selectors"><label><i data-icon="book"></i><select id="lesson" aria-label="레슨"></select></label><label><i data-icon="hands"></i><select id="mode" aria-label="수업 모드"><option value="match">양손 음이름 맞추기</option><option value="melody">선율 익히기</option><option value="back">반주 익히기</option></select></label></div>
 <div class="seg" id="style"><button data-id="demo"><i data-icon="play"></i>시범</button><button data-id="live"><i data-icon="hand"></i>직접 연주</button></div></div>
 <section class="panel">
-<div class="stage"><div class="tools"><button id="view" data-icon="eye">연주자 시점</button><span id="phase"></span><button id="expand" data-icon="expand" title="전체 화면" aria-label="전체 화면"></button></div>
+<div class="stage"><div class="tools"><button id="view" data-icon="eye">거울 보기</button><span id="phase"></span><button id="expand" data-icon="expand" title="전체 화면" aria-label="전체 화면"></button></div>
 <div class="art"><svg id="scene" viewBox="0 0 1000 580" aria-label="아코디언 양손 운지"></svg><div id="r3-stage" hidden aria-label="R4 아코디언 3D 운지"></div></div>
 <div class="r3-bar"><div id="r3-mode" class="seg" role="group" aria-label="운지 표시 방식"><button data-id="skin" aria-pressed="true">3D 피부</button><button data-id="clay" aria-pressed="false">무채색</button><button data-id="svg" aria-pressed="false">SVG</button></div><a id="r3-studio-link" href="./r3/index.html">3D 연습실 <span aria-hidden="true">↗</span></a><span id="r3-status" role="status" aria-live="polite"></span></div>
-<div class="strip"><div id="zoom" class="seg"><button data-id="left">왼손 확대</button><button data-id="all">전체</button><button data-id="right">오른손 확대</button></div><div class="seg" id="speed"><button data-id="0.5">0.5×</button><button data-id="1">1×</button></div></div></div>
+<div class="strip"><div id="zoom" class="seg"><button data-id="left">왼손 확대</button><button data-id="all">전체</button><button data-id="right">오른손 확대</button><button data-id="tip">손끝 보기</button></div><div class="seg" id="speed"><button data-id="0.5">0.5×</button><button data-id="1">1×</button></div></div></div>
 <aside><div class="readout" aria-live="polite"><div class="note"><strong id="note"></strong><b id="pitch"></b></div><div class="routing"><span id="actual"></span><span id="physical"></span></div></div>
 <div class="details">
 <div class="part right"><button aria-label="오른손 접점 크게 보기" title="오른손 확대" id="rightZoom"><svg id="rightCrop"></svg></button><div><small>오른손 <i data-icon="sound"></i></small><strong id="right"></strong><span id="key"></span></div></div>

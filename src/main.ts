@@ -648,7 +648,7 @@ for (const side of ["left", "right"])
   on(side + "Zoom", () => magnify(zoom === side ? "all" : side));
 on("view", () => {
   front = !front;
-  btn("view").innerHTML = icon("eye") + (front ? "교사 정면" : "연주자 시점");
+  btn("view").innerHTML = icon("eye") + (front ? "교사 정면" : "거울 보기");
   btn("view").setAttribute("aria-pressed", String(front));
   paint();
 });

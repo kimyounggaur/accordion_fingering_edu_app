@@ -45,10 +45,19 @@ type Model = {
 function modelPath(name: keyof typeof manifest.sha256) {
   return "./assets/r3/" + name + "?v=" + manifest.sha256[name].slice(0, 16);
 }
+// Prototype: `?hands=real` swaps only the right hand in the skin model. The
+// default R3 file stays byte-locked (tests/r3-mapping.mjs), so it is untouched.
+const realRightHand = typeof location !== "undefined" &&
+  new URLSearchParams(location.search).get("hands") === "real";
 const MODEL_PATHS: Record<R3Material, string> = {
-  skin: modelPath("accordion_hands_light.glb"),
+  skin: modelPath(realRightHand ? "accordion_hands_realistic_right.glb" : "accordion_hands_light.glb"),
   clay: modelPath("accordion_hands_light_clay.glb"),
 };
+// Right-hand fingertip joints, indexed by R4 finger number (1 thumb … 5 pinky).
+const RIGHT_TIP_JOINT = [
+  "", "R_thumb-phalanx-distal", "R_index-finger-phalanx-distal",
+  "R_middle-finger-phalanx-distal", "R_ring-finger-phalanx-distal", "R_pinky-finger-phalanx-distal",
+];
 const clamp = (x: number, lo = 0, hi = 1) =>
   Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : lo;
 const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -383,7 +392,15 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     const asp = w/h;
     let center: any, orient: any, vertical: number;
     const base = m.root.getObjectByName("Bass");
-    if (request.zoom === "right" || request.zoom === "left") {
+    if (request.zoom === "tip") {
+      // 손끝 보기: the right fingertip that plays the note, or the middle
+      // fingertip when only the left hand plays.
+      const tip = m.root.getObjectByName(
+        (selection.right && RIGHT_TIP_JOINT[selection.right.finger]) || RIGHT_TIP_JOINT[3]);
+      center = tip.getWorldPosition(vec());
+      orient = vec(.52,-.17,1);
+      vertical = Math.max(.12,.14/asp);
+    } else if (request.zoom === "right" || request.zoom === "left") {
       const right = request.zoom === "right", tag = right ? "R" : "L";
       const joint = m.root.getObjectByName(tag+"_middle-finger-phalanx-proximal");
       const wrist = m.root.getObjectByName(tag+"_wrist");
@@ -432,7 +449,7 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
 
   function markBass(m: Model, selection: R3Selection, request: Request, w: number, h: number) {
     const button = selection.left && m.root.getObjectByName(selection.left.node);
-    bassGuide.hidden = !button || request.zoom === "right";
+    bassGuide.hidden = !button || request.zoom === "right" || request.zoom === "tip";
     if (bassGuide.hidden) return;
     // A fingertip can cover the entire button. Project the animated button
     // cap after the camera and bellows have moved, without altering the GLB.
