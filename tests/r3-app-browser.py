@@ -10,9 +10,10 @@ chromium=os.environ.get('CHROMIUM')
 args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=chromium or None,headless=True,args=args)
- errors=[];failed=[]
+ errors=[];failed=[];requests=[]
  pg=b.new_page(viewport={'width':1280,'height':820})
  pg.on('pageerror',lambda e:errors.append(str(e)))
+ pg.on('request',lambda r:requests.append(r.url))
  pg.on('requestfailed',lambda r:failed.append((r.url,r.failure)))
  pg.on('console',lambda m:print(m.type,m.text[:400],flush=True) if m.type in ['error','warning'] else None)
  def state(want):
@@ -24,6 +25,7 @@ with sync_playwright() as p:
   if os.getenv('R3_SCREENSHOTS'):
    pg.screenshot(path=str(Path(os.environ['R3_SCREENSHOTS'])/(name+'.png')))
  pg.goto(base,wait_until='domcontentloaded');state('ready');shot('desktop')
+ assert any('accordion_hands_realistic_right.glb' in r for r in requests),requests
  assert pg.locator('#pitch').inner_text()=='C4'
  pg.locator('#digits button').nth(0).click();pg.wait_for_timeout(1250);state('ready')
  # Same physical key via octave register. Digit click follows normal audio controls.
@@ -85,9 +87,25 @@ with sync_playwright() as p:
  state('ready');assert pg.locator('#pitch').inner_text()=='F4'
  assert '4번' in pg.locator('#right').inner_text()
  pg.locator('#zoom [data-id="right"]').click();shot('right')
+ pg.locator('#zoom [data-id="tip"]').click();state('ready')
+ assert pg.locator('#zoom [data-id="tip"]').get_attribute('aria-pressed')=='true'
+ pg.locator('#r3-mode [data-id="svg"]').click();state('disabled')
+ pg.locator('#zoom [data-id="left"]').click()
+ pg.locator('#zoom [data-id="tip"]').click()
+ vb=pg.locator('#scene').get_attribute('viewBox').split()
+ assert vb[2]=='215' and vb[3]=='133',vb
+ pg.locator('#r3-mode [data-id="skin"]').click();state('ready')
  # Mobile layout and 3D study route.
  pg.set_viewport_size({'width':390,'height':844});pg.wait_for_timeout(400);state('ready');shot('mobile')
  assert pg.evaluate('document.documentElement.scrollWidth') <=390
+ pg.set_viewport_size({'width':320,'height':640});pg.wait_for_timeout(200);state('ready')
+ assert pg.evaluate('document.documentElement.scrollWidth') <=320
+ clipped=pg.evaluate('''() => {
+  const right=document.querySelector('.stage').getBoundingClientRect().right+1;
+  return [...document.querySelectorAll('.strip button')].filter(b=>b.getBoundingClientRect().right>right).map(b=>b.textContent);
+ }''')
+ assert not clipped,clipped
+ pg.set_viewport_size({'width':390,'height':844});pg.wait_for_timeout(200)
  pg.locator('#r3-studio-link').click();pg.wait_for_function('document.body.dataset.ready==="skin"',timeout=60000)
  assert pg.locator('[data-model="skin"]').get_attribute('aria-pressed')=='true'
  shot('studio')
@@ -99,6 +117,12 @@ with sync_playwright() as p:
  assert pg.locator('#phase').inner_text()==''
  assert not errors and not failed,(errors,failed)
  assert pg.locator('.bass-guide').is_visible()
+ pg.locator('#zoom [data-id="tip"]').click();state('ready')
+ assert pg.locator('.bass-guide').is_hidden()
+ old_requests=[]
+ pg.on('request',lambda r:old_requests.append(r.url))
+ pg.goto(base.rstrip('/')+'/?hands=old',wait_until='domcontentloaded');state('ready')
+ assert any('accordion_hands_light.glb' in r for r in old_requests),old_requests
  if os.getenv('OFFLINE_KIT'):
   with tempfile.TemporaryDirectory() as directory:
    with zipfile.ZipFile(os.environ['OFFLINE_KIT']) as z:

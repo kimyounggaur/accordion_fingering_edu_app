@@ -344,17 +344,20 @@ export function draw(
   front: boolean,
   reduce: boolean,
   cross: boolean,
+  sceneHidden = false,
 ) {
-  const t = reduce ? (time < 300 ? 0 : time < 800 ? 500 : 980) : time;
+  const t = reduce ? (time < 350 ? 0 : time < 800 ? 500 : 980) : time;
   const moving = ease((t - 75) / 200),
     press = ease((t - 300) / 50) * (1 - ease((t - 800) / 110));
   const touch = ease((t - 180) / 120) * (1 - ease((t - 810) / 170));
   const dx = 32 - spread * 79;
   transform("base", "translate(" + dx + " 0)");
-  transform(
-    "folds",
-    "translate(" + (348 + dx) + " 0) scale(" + (240 - dx) / 256 + " 1)",
-  );
+  if (!sceneHidden) {
+    transform(
+      "folds",
+      "translate(" + (348 + dx) + " 0) scale(" + (240 - dx) / 256 + " 1)",
+    );
+  }
   const tuck =
     !reduce &&
     ((n.lesson === "S-C" && n.index === 2) ||
@@ -373,6 +376,7 @@ export function draw(
     zoom,
     reduce,
     crossing,
+    sceneHidden,
     poseGen,
     !tuck && t >= 350 && t < 800 ? "hold" : t,
   ].join(":");
@@ -384,9 +388,11 @@ export function draw(
       ? "translate(74 0) scale(-1 1)"
       : "translate(74 0)";
     for (const lbl of getKeyLabels()) setAttr(lbl, "transform", labelTransform);
-    const sceneEl = get("scene");
-    const overflow = zoom === "all" ? "visible" : "hidden";
-    if (sceneEl.style.overflow !== overflow) sceneEl.style.overflow = overflow;
+    if (!sceneHidden) {
+      const sceneEl = get("scene");
+      const overflow = zoom === "all" ? "visible" : "hidden";
+      if (sceneEl.style.overflow !== overflow) sceneEl.style.overflow = overflow;
+    }
     const strapEl = get("strap");
     const strapOpacity = zoom === "left" ? ".12" : "1";
     if (strapEl.style.opacity !== strapOpacity)
@@ -553,7 +559,12 @@ export function draw(
     const view = (w: number, h: number) =>
       [(front ? 1000 - cx : cx) - w / 2, point.y - h / 2, w, h].join(" ");
     if (!same || left) setAttr(get(side + "Crop"), "viewBox", view(180, 112));
-    if (zoom === side) setAttr(get("scene"), "viewBox", view(430, 266));
+    if (!sceneHidden) {
+      if (zoom === side) setAttr(get("scene"), "viewBox", view(430, 266));
+      if (!left && zoom === "tip")
+        setAttr(get("scene"), "viewBox", view(215, 133));
+    }
   }
-  if (!same && zoom === "all") setAttr(get("scene"), "viewBox", "0 0 1000 580");
+  if (!sceneHidden && !same && zoom === "all")
+    setAttr(get("scene"), "viewBox", "0 0 1000 580");
 }

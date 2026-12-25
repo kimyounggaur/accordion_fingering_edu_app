@@ -186,7 +186,7 @@
       while (performance.now() - begin < 60000) {
         key((i % 7) + 1, true);
         key((i % 7) + 1, false);
-        click("#zoom button:nth-child(" + (1 + (i % 3)) + ")");
+        click("#zoom button:nth-child(" + (1 + (i % 4)) + ")");
         i++;
         await wait(i < 100 ? 100 : 670);
       }

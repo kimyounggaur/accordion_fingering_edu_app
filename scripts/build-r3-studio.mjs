@@ -8,7 +8,7 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const source = path.join(appRoot, 'src/r3-studio');
 const vendor = path.join(appRoot, 'vendor/three');
 const expected = [
-  {id:'skin', name:'accordion_hands_light.glb'},
+  {id:'skin', name:'accordion_hands_realistic_right.glb'},
   {id:'clay', name:'accordion_hands_light_clay.glb'}
 ];
 

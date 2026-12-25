@@ -30,8 +30,35 @@ const data=[...payload.exercises,...singles];
 const phases=[['준비',0,.05],['누르기',.15,.225],['유지',.30,.5],['떼기',.8,.875],['복귀',.95,1]];
 function fail(e){document.querySelector('main').inert=false;$('variant').inert=false;$('load').hidden=false;$('loadMessage').textContent='3D 모형을 열지 못했습니다. 인터넷 연결 및 WebGL 2 지원 여부를 확인해 주세요.';$('retry').hidden=false;$('dismissLoad').hidden=true;console.error(e)}
 function distribute(buttons,ok){buttons.forEach(b=>b.setAttribute('aria-pressed',ok(b)?'true':'false'))}
+function destroyScene(targetRoot){
+ if(!targetRoot)return;
+ const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();
+ targetRoot.traverse(obj=>{
+  if(obj.geometry)geometries.add(obj.geometry);
+  if(obj.skeleton)skeletons.add(obj.skeleton);
+  for(const mat of [obj.material].flat()){
+   if(!mat)continue;
+   materials.add(mat);
+   for(const val of Object.values(mat))if(val?.isTexture)textures.add(val);
+  }
+ });
+ for(const g of geometries)g.dispose();
+ for(const s of skeletons)s.dispose?.();
+ for(const m of materials)m.dispose();
+ const closed=new Set();
+ for(const t of textures){
+  t.dispose();
+  const bitmap=t.source?.data;
+  if(bitmap?.close&&!closed.has(bitmap)){closed.add(bitmap);bitmap.close()}
+ }
+}
 function init(){
- const canvas=$('view');canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(new Error('WebGL context lost'))},{once:true});
+ const canvas=$('view');
+ let raf=0,contextLost=false,dirty=true,running=false;
+ function scheduleDraw(){if(raf||contextLost)return;raf=requestAnimationFrame(draw)}
+ function needRender(){dirty=true;scheduleDraw()}
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0}switchPlay(false);fail(new Error('WebGL context lost'))});
+ canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;if(root){$('load').hidden=true;gl.shadowMap.needsUpdate=true;needRender()}});
  const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
  gl.setPixelRatio(Math.min(devicePixelRatio||1,1.75));gl.setClearColor(0,0);gl.outputColorSpace=T.SRGBColorSpace;
  gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.shadowMap.autoUpdate=false;
@@ -47,7 +74,7 @@ function init(){
   }
   scene.add(l)});
  let replaySingle=false;
- let root,mix,open,gesture,animations,exercise,side='right',view='hand',current=0,duration=0,running=false,looping=false,lastTick=0,prevAnchor=null,prior=null,refresh=null,dirty=true;
+ let root,mix,open,gesture,animations,exercise,side='right',view='hand',current=0,duration=0,looping=false,lastTick=0,prevAnchor=null,prior=null,refresh=null;
  const names=['','엄지','검지','중지','약지','새끼손가락'];
  const tips=['','thumb','index-finger','middle-finger','ring-finger','pinky-finger'];
  const previous={
@@ -62,9 +89,9 @@ function init(){
  function fit(){
   const width=canvas.clientWidth,height=canvas.clientHeight;
   if(!width||!height)return;
-  gl.setSize(width,height,false);cam.aspect=width/height;cam.updateProjectionMatrix();if(root)resetView(view);dirty=true;
+  gl.setSize(width,height,false);cam.aspect=width/height;cam.updateProjectionMatrix();if(root)resetView(view);needRender();
  }
- new ResizeObserver(fit).observe($('stage'));fit();ctrl.addEventListener('change',()=>dirty=true);
+ const resizeObserver=new ResizeObserver(fit);resizeObserver.observe($('stage'));fit();ctrl.addEventListener('start',scheduleDraw);ctrl.addEventListener('change',needRender);ctrl.addEventListener('end',scheduleDraw);
  function anchor(){
   if(view==='front'){const b=root.getObjectByName('Bass').getWorldPosition(v());return b.multiplyScalar(.5).add(v(-.115,0,.025))}
   if(view==='strap'){
@@ -101,12 +128,13 @@ function init(){
    dir=isR?v(1,-.26,.7):v(-1,-.35,.65).transformDirection(root.getObjectByName('Bass').matrixWorld);
    h=Math.max(.071,.085/cam.aspect);
   }
-  ctrl.target.copy(a);cam.position.copy(a).addScaledVector(dir.normalize(),h/(2*Math.tan(T.MathUtils.degToRad(cam.fov/2))));cam.lookAt(a);ctrl.update();prevAnchor=a;dirty=true;
+  ctrl.target.copy(a);cam.position.copy(a).addScaledVector(dir.normalize(),h/(2*Math.tan(T.MathUtils.degToRad(cam.fov/2))));cam.lookAt(a);ctrl.update();prevAnchor=a;needRender();
  }
  function prepare(a){a.reset();a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true;a.paused=true;return a.play()}
  function switchPlay(b){
   running=b;lastTick=performance.now();$('play').classList.toggle('running',b);
-  const label=b?'멈춤':'재생';$('play').querySelector('span').textContent=label;$('play').setAttribute('aria-label',label)
+  const label=b?'멈춤':'재생';$('play').querySelector('span').textContent=label;$('play').setAttribute('aria-label',label);
+  if(b)scheduleDraw();
  }
  function glow(name){
   if(prior===name)return;
@@ -114,7 +142,7 @@ function init(){
   if(name)tint.get(name)?.forEach(({mesh,lit})=>mesh.material=lit);
   spot.visible=!!name&&name.startsWith('Btn_');
   if(spot.visible){const obj=root.getObjectByName(name);obj.add(spot);spot.position.set(0,0,.0092)}
-  prior=name;dirty=true;
+  prior=name;needRender();
  }
  function update(){
   if(!root||!gesture)return;
@@ -134,7 +162,7 @@ function init(){
   }
   glow($('glow').checked?s?.node:null);
   $('scrub').value=current;$('time').textContent=current.toFixed(2);$('scrub').style.setProperty('--val',(100*current/duration)+'%');
-  $('amount').textContent=Math.round(bt*100)+'%';$('bellows').style.setProperty('--val',bt*100+'%');dirty=true;
+  $('amount').textContent=Math.round(bt*100)+'%';$('bellows').style.setProperty('--val',bt*100+'%');needRender();
  }
  function seek(x){replaySingle=false;switchPlay(false);current=Math.max(0,Math.min(x,duration));update()}
  function step(delta){
@@ -187,7 +215,7 @@ function init(){
   pick(clip,time,mode)
  }
  function toggle(){if(!exercise)return;if(current>=duration||replaySingle)current=0;replaySingle=false;switchPlay(!running)}
- $('exercise').onchange=()=>pick($('exercise').value);
+ $('exercise').onchange=()=>pick($('exercise').value,undefined,view);
  group('[data-mode]').forEach(b=>b.onclick=()=>{if(practice()!==b.dataset.mode)choose(side,previous[b.dataset.mode][side])});
  group('[data-hand]').forEach(b=>b.onclick=()=>{if(side!==b.dataset.hand)choose(b.dataset.hand)});
  group('[data-cam]').forEach(b=>b.onclick=()=>resetView(b.dataset.cam));
@@ -202,11 +230,13 @@ function init(){
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)switchPlay(false)});
  function draw(now){
-  requestAnimationFrame(draw);
+  raf=0;
+  if(contextLost)return;
   if(running){const dt=Math.max(0,Math.min(.2,(now-lastTick)/1000));lastTick=now;current+=dt*Number($('speed').value);if(current>=duration){if(looping)current%=duration;else{current=duration;switchPlay(false)}}update()}
-  ctrl.update();if(dirty){gl.render(scene,cam);dirty=false}
+  const moved=ctrl.update();
+  if(dirty||moved){gl.render(scene,cam);dirty=false}
+  if(running||moved||dirty)scheduleDraw();
  }
- requestAnimationFrame(draw);
  let loading=false;
  const variants=new Map(),panel=$('variant');
  if(renderFiles.length>1){
@@ -234,46 +264,64 @@ function init(){
   if(loading)return;
   if(document.body.dataset.ready===asset.id){$('load').hidden=true;return}
   loading=true;
-  const resume=running,replay=replaySingle,saved=exercise?{side,clip:exercise.clip,time:current,view,shift:ctrl.target.clone().sub(prevAnchor),angle:cam.position.clone().sub(ctrl.target)}:null;
-  switchPlay(false);
-  $('load').hidden=false;$('loadMessage').textContent='3D 모델을 여는 중입니다…';$('retry').hidden=true;$('dismissLoad').hidden=true;document.querySelector('main').inert=true;panel.inert=true;
-  let f;
-  try{f=await decode(asset)}
-  catch(e){
-   loading=false;fail(e);
-   $('retry').onclick=()=>load(asset).catch(fail);
-   if(saved&&root){
-    $('dismissLoad').hidden=false;
-    $('dismissLoad').onclick=()=>{$('load').hidden=true;switchPlay(resume&&!document.hidden)};
+  try{
+   const resume=running,replay=replaySingle,saved=exercise?{side,clip:exercise.clip,time:current,view,shift:ctrl.target.clone().sub(prevAnchor),angle:cam.position.clone().sub(ctrl.target)}:null;
+   switchPlay(false);
+   $('load').hidden=false;$('loadMessage').textContent='3D 모델을 여는 중입니다…';$('retry').hidden=true;$('dismissLoad').hidden=true;document.querySelector('main').inert=true;panel.inert=true;
+   let f;
+   try{f=await decode(asset)}
+   catch(e){
+    fail(e);
+    $('retry').onclick=()=>load(asset).catch(fail);
+    if(saved&&root){
+     $('dismissLoad').hidden=false;
+     $('dismissLoad').onclick=()=>{$('load').hidden=true;switchPlay(resume&&!document.hidden)};
+    }
+    return
    }
-   return
-  }
-  if(root){
-   glow(null);spot.removeFromParent();mix.stopAllAction();mix.uncacheRoot(root);scene.remove(root);
-   for(const notes of tint.values())for(const note of notes)note.lit.dispose();
-   tint.clear();gesture=null;open=null;prevAnchor=null;
-  }
-  root=f.scene;scene.add(root);animations=new Map(f.animations.map(x=>[x.name,x]));mix=new T.AnimationMixer(root);
-  open=prepare(mix.clipAction(animations.get('Bellows_Open')));
-  for(const name of new Set(data.flatMap(x=>x.steps.map(st=>st.node)))){
-   const item=root.getObjectByName(name);if(!item)throw Error('연결되지 않은 건반 또는 버튼 '+name);
-   const notes=[];item.traverse(mesh=>{if(!mesh.isMesh)return;const original=mesh.material,lit=original.clone();
-    lit.color?.set(0xf5922d);lit.emissive?.set(0xa65816);lit.emissiveIntensity=.65;notes.push({mesh,original,lit})});
-   tint.set(name,notes);
-  }
-  root.traverse(o=>{if(o.isMesh)o.receiveShadow=true;if(o.isSkinnedMesh){o.frustumCulled=false;o.castShadow=true}});
-  if(saved){
-   choose(saved.side,saved.clip,saved.time,saved.view);replaySingle=replay;ctrl.target.add(saved.shift);cam.position.copy(ctrl.target).add(saved.angle);ctrl.update();
-   if(resume&&!document.hidden)switchPlay(true);
-   }else {
-   const params=new URLSearchParams(location.search),requested=data.find(ex=>ex.clip===params.get('clip'));
-   if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,requested.mode==='single' ? .5 : Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
-   else choose('right','Ex_C_position',4.5);
-  }
-  distribute(group('[data-model]'),b=>b.dataset.model===asset.id);
-  $('load').hidden=true;document.querySelector('main').inert=false;panel.inert=false;
-  document.body.dataset.ready=asset.id;loading=false;dirty=true;
+   if(root){
+    glow(null);spot.removeFromParent();mix.stopAllAction();mix.uncacheRoot(root);scene.remove(root);
+    for(const notes of tint.values())for(const note of notes)note.lit.dispose();
+    tint.clear();gesture=null;open=null;prevAnchor=null;
+   }
+   root=f.scene;scene.add(root);animations=new Map(f.animations.map(x=>[x.name,x]));mix=new T.AnimationMixer(root);
+   open=prepare(mix.clipAction(animations.get('Bellows_Open')));
+   for(const name of new Set(data.flatMap(x=>x.steps.map(st=>st.node)))){
+    const item=root.getObjectByName(name);if(!item)throw Error('연결되지 않은 건반 또는 버튼 '+name);
+    const notes=[];item.traverse(mesh=>{if(!mesh.isMesh)return;const original=mesh.material,lit=original.clone();
+     lit.color?.set(0xf5922d);lit.emissive?.set(0xa65816);lit.emissiveIntensity=.65;notes.push({mesh,original,lit})});
+    tint.set(name,notes);
+   }
+   root.traverse(o=>{if(o.isMesh)o.receiveShadow=true;if(o.isSkinnedMesh){o.frustumCulled=false;o.castShadow=true}});
+   if(saved){
+    choose(saved.side,saved.clip,saved.time,saved.view);replaySingle=replay;ctrl.target.add(saved.shift);cam.position.copy(ctrl.target).add(saved.angle);ctrl.update();
+    if(resume&&!document.hidden)switchPlay(true);
+    }else {
+    const params=new URLSearchParams(location.search),requested=data.find(ex=>ex.clip===params.get('clip'));
+    if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,requested.mode==='single' ? .5 : Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
+    else choose('right','Ex_C_position',4.5);
+   }
+   distribute(group('[data-model]'),b=>b.dataset.model===asset.id);
+   $('load').hidden=true;document.querySelector('main').inert=false;panel.inert=false;
+   document.body.dataset.ready=asset.id;needRender();
+  }finally{loading=false}
  }
+ window.addEventListener('pagehide',ev=>{
+  switchPlay(false);
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  if(ev.persisted)return;
+  resizeObserver.disconnect();
+  ctrl.dispose();
+  if(root){glow(null);spot.removeFromParent();mix.stopAllAction();mix.uncacheRoot(root);scene.remove(root)}
+  for(const notes of tint.values())for(const note of notes)note.lit.dispose();
+  tint.clear();
+  for(const f of variants.values())destroyScene(f.scene);
+  variants.clear();
+  spot.geometry.dispose();
+  spot.material.dispose();
+  gl.dispose();
+  root=null;gesture=null;open=null;prevAnchor=null;
+ });
  load(renderFiles[0]).catch(fail);
 }
 try{init()}catch(e){fail(e)}

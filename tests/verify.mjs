@@ -364,6 +364,45 @@ if (writeReview) {
     draw(sC3, 0, 0.4, "all", false, false, false);
     const tipFromG3 = get("R0").dataset.tip;
     assert.notEqual(tipFromC5, tipFromG3);
+
+    // Fingertip zoom ("tip") must update #scene viewBox away from left zoom and track note / front view
+    draw(c4Note, 500, 0.4, "left", false, false, false);
+    const leftBox = get("scene").getAttribute("viewBox");
+    draw(c4Note, 500, 0.4, "tip", false, false, false);
+    const tipC4 = get("scene").getAttribute("viewBox").split(" ").map(Number);
+    assert.notEqual(get("scene").getAttribute("viewBox"), leftBox);
+    assert.equal(tipC4[2], 215);
+    assert.equal(tipC4[3], 133);
+    assert(Math.abs(tipC4[0] + tipC4[2] / 2 - c4Note.key.x) < 1e-6);
+    assert(Math.abs(tipC4[1] + tipC4[3] / 2 - c4Note.key.y) < 1e-6);
+    const e4Note = resolve(64);
+    draw(e4Note, 500, 0.4, "tip", false, false, false);
+    const tipE4 = get("scene").getAttribute("viewBox").split(" ").map(Number);
+    assert(Math.abs(tipE4[1] + tipE4[3] / 2 - e4Note.key.y) < 1e-6);
+    draw(e4Note, 500, 0.4, "tip", true, false, false);
+    const tipE4Front = get("scene").getAttribute("viewBox").split(" ").map(Number);
+    assert(Math.abs(tipE4Front[0] + tipE4Front[2] / 2 - (1000 - e4Note.key.x)) < 1e-6);
+
+    // Reduced-motion snap threshold matches 3D view (350ms, not 300ms)
+    draw(c4Note, 300, 0.4, "all", false, true, false);
+    assert.equal(c4Label.getAttribute("fill"), "#5c6478");
+    assert.equal(c4Key.getAttribute("transform"), "scale(1 1)");
+    draw(c4Note, 350, 0.4, "all", false, true, false);
+    assert.equal(c4Label.getAttribute("fill"), "#ffffff");
+
+    // When sceneHidden=true (3D view active), #folds and #scene viewBox stay untouched while detail crops still update
+    draw(c4Note, 500, 0.4, "all", false, false, false, false);
+    const foldsBefore = get("folds").getAttribute("transform");
+    const sceneBoxBefore = get("scene").getAttribute("viewBox");
+    const rightCropBefore = get("rightCrop").getAttribute("viewBox");
+    draw(e4Note, 500, 0.8, "tip", false, false, false, true);
+    assert.equal(get("folds").getAttribute("transform"), foldsBefore);
+    assert.equal(get("scene").getAttribute("viewBox"), sceneBoxBefore);
+    assert.notEqual(get("rightCrop").getAttribute("viewBox"), rightCropBefore);
+    // Switching back to sceneHidden=false immediately syncs #folds and #scene viewBox
+    draw(e4Note, 500, 0.8, "tip", false, false, false, false);
+    assert.notEqual(get("folds").getAttribute("transform"), foldsBefore);
+    assert.notEqual(get("scene").getAttribute("viewBox"), sceneBoxBefore);
   } finally {
     resetScene();
     globalThis.MutationObserver = PrevObserver;
@@ -484,6 +523,10 @@ if (writeReview) {
   assert.match(html, /id="prev"[^>]*>\s*<i data-icon="prev"><\/i>/);
   assert.match(html, /id="next"[^>]*>[^<]*<i data-icon="next"><\/i>/);
   assert.doesNotMatch(css, /^\s*em\s*(?::after)?\s*\{/m);
+  assert.match(html, /<svg id="scene"[^>]*role="img"/);
+  for (const id of ["style", "zoom", "speed", "oct"]) {
+    assert.match(html, new RegExp(`id="${id}"[^>]*role="group"`));
+  }
 }
 
 console.log({

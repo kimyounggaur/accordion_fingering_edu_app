@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
@@ -33,6 +34,7 @@ const html = fs
   .replace("/*app*/", () => app);
 
 fs.writeFileSync("dist/index.html", html);
+fs.rmSync("dist/assets/r3", { recursive: true, force: true });
 fs.cpSync("assets/r3", "dist/assets/r3", { recursive: true });
 const { offlineHtml } = await buildR3Studio({
   outDir: "dist", assetDir: "assets/r3",
@@ -65,9 +67,17 @@ for (const file of [
 // Offline file URLs cannot fetch adjacent GLBs in several browsers. Supply
 // these only in the downloadable copy. Online users still lazy-load one GLB.
 // The skin entry must match the default skin model in src/r3-view.ts.
+const manifest = JSON.parse(
+  fs.readFileSync("assets/r3/r4-manifest.json", "utf8"),
+);
 const localModels = ["skin", "clay"].map((id) => {
   const file = id === "skin" ? "accordion_hands_realistic_right.glb" : "accordion_hands_light_clay.glb";
-  const encoded = fs.readFileSync(`assets/r3/${file}`, "base64");
+  const bytes = fs.readFileSync(`assets/r3/${file}`);
+  const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+  if (manifest.sha256[file] !== sha256) {
+    throw new Error(`R4 asset SHA256 mismatch: ${file}`);
+  }
+  const encoded = bytes.toString("base64");
   return `<script type="application/octet-stream" id="local-${id}">${encoded}</script>`;
 }).join("");
 const offline = html.replace("<body>", () => "<body>" + localModels).replace(

@@ -5,10 +5,8 @@
  * translation, IK, substitute fingering or generated key presses are used.
  * Unsupported requests stay in the original schematic view.
  */
-// @ts-ignore — exact locally vendored runtime, aliased by the application build.
 import * as THREE from "three";
-// @ts-ignore — exact locally vendored runtime, aliased by the application build.
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import type { Note } from "./music";
 import { resolveR4, r4Presses, type R3Selection } from "./r3-mapping";
 import manifest from "../assets/r3/r4-manifest.json";
@@ -28,14 +26,19 @@ type Request = {
   reduced: boolean;
 };
 type Side = "right" | "left";
+type ColorEntry = {
+  mesh: THREE.Object3D;
+  original: THREE.Material | THREE.Material[];
+  lit: THREE.Material | THREE.Material[];
+};
 type Model = {
-  root: any;
-  mixer: any;
-  clips: Map<string, any>;
-  bellows: any;
-  motions: Record<Side, { name: string; action: any } | null>;
+  root: THREE.Object3D;
+  mixer: THREE.AnimationMixer;
+  clips: Map<string, THREE.AnimationClip>;
+  bellows: THREE.AnimationAction;
+  motions: Record<Side, { name: string; action: THREE.AnimationAction } | null>;
   material: R3Material;
-  colors: Map<string, Array<{ mesh: any; original: any; lit: any }>>;
+  colors: Map<string, ColorEntry[]>;
   illuminated: Set<string>;
   closedBassX: number;
 };
@@ -66,23 +69,34 @@ const sideTypes: Side[] = ["right", "left"];
 const supportedMessage = "3D · R4 운지";
 const unsupportedMessage = "이 조합의 3D 동작이 없어 운지 도식으로 표시합니다.";
 
-function destroyMaterials(root: any) {
-  const geometries = new Set<any>(), materials = new Set<any>(), textures = new Set<any>(), skeletons = new Set<any>();
-  root?.traverse((object: any) => {
+function isTexture(value: unknown): value is THREE.Texture {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    (value as { isTexture?: unknown }).isTexture === true
+  );
+}
+
+function destroyMaterials(root: THREE.Object3D | undefined) {
+  const geometries = new Set<THREE.BufferGeometry>(),
+    materials = new Set<THREE.Material>(),
+    textures = new Set<THREE.Texture>(),
+    skeletons = new Set<THREE.Skeleton>();
+  root?.traverse((object) => {
     if (object.geometry) geometries.add(object.geometry);
     if (object.skeleton) skeletons.add(object.skeleton);
     for (const material of [object.material].flat()) {
       if (!material) continue;
       materials.add(material);
       for (const value of Object.values(material)) {
-        if ((value as any)?.isTexture) textures.add(value);
+        if (isTexture(value)) textures.add(value);
       }
     }
   });
   for (const g of geometries) g.dispose();
   for (const s of skeletons) s.dispose?.();
   for (const m of materials) m.dispose();
-  const closed = new Set<any>();
+  const closed = new Set<THREE.CloseableBitmap>();
   for (const t of textures) {
     t.dispose();
     const bitmap = t.source?.data;
@@ -111,15 +125,16 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
   let generation = 0;
   let pending: R3Material | undefined;
   let failed: R3Material | undefined;
-  let renderer: any;
-  let scene: any;
-  let camera: any;
+  let renderer: THREE.WebGLRenderer | undefined;
+  let scene: THREE.Scene | undefined;
+  let camera: THREE.OrthographicCamera | undefined;
   let canvas: HTMLCanvasElement | undefined;
   const bassGuide = document.createElement("span");
   bassGuide.className = "bass-guide";
   bassGuide.setAttribute("aria-hidden", "true");
   bassGuide.hidden = true;
   let model: Model | undefined;
+  const localBuffers = new Map<R3Material, ArrayBuffer>();
   let lastRender = "";
   let resize: ResizeObserver | undefined;
   let viewportWidth = 0, viewportHeight = 0, dpr = 1;
@@ -207,21 +222,26 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
       scene.add(lamp);
     }
     host.append(canvas, bassGuide);
+    const canRerenderOnResize = () =>
+      !disposed &&
+      (state === "ready" || (state === "loading" && !pending && model?.material === material));
     if (typeof ResizeObserver !== "undefined") {
       resize = new ResizeObserver(() => {
         // ResizeObserver can run when SVG is visible and the WebGL host is
         // hidden. Don't flip visibility until a supported request is ready.
         lastRender = "";
-        if (!disposed && state === "ready") renderCurrent();
+        if (canRerenderOnResize()) renderCurrent();
       });
       resize.observe(host.parentElement ?? host);
     } else window.addEventListener("resize", onResize);
   }
   function onResize() {
     lastRender = "";
-    if (!disposed && state === "ready") renderCurrent();
+    if (!disposed && (state === "ready" || (state === "loading" && !pending && model?.material === material))) {
+      renderCurrent();
+    }
   }
-  const prepare = (mixer: any, clip: any) => {
+  const prepare = (mixer: THREE.AnimationMixer, clip: THREE.AnimationClip) => {
     const action = mixer.clipAction(clip);
     action.reset();
     action.setLoop(THREE.LoopOnce, 1);
@@ -242,45 +262,48 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     model = undefined;
     lastRender = "";
   }
-  function validateAndInstall(gltf: any, variant: R3Material) {
+  function validateAndInstall(gltf: GLTF, variant: R3Material) {
     const root = gltf.scene;
     if (!root || !gltf.animations || gltf.asset?.extras?.revision !== "accordion-3d-r4") {
       throw new Error("R4 모델 메타데이터 불일치");
     }
-    const clips = new Map<string, any>(gltf.animations.map((a: any) => [a.name, a]));
+    const clips = new Map<string, THREE.AnimationClip>(
+      gltf.animations.map((a) => [a.name, a] as const),
+    );
     const open = clips.get("Bellows_Open");
-    if (!open || !root.getObjectByName("Hand_R") || !root.getObjectByName("Hand_L")) {
+    const bass = root.getObjectByName("Bass");
+    if (!open || !bass || !root.getObjectByName("Hand_R") || !root.getObjectByName("Hand_L")) {
       throw new Error("R4 손 또는 주름통 트랙을 찾을 수 없습니다");
     }
     // Refuse unrelated or overlapping animated properties on the actual
     // imported asset. GLTFLoader expands Hand_* weight tracks to primitive
     // names; those prefixes remain on the appropriate side.
-    if (open.tracks.some((t: any) => !t.name.startsWith("Bellows_"))) {
+    if (open.tracks.some((t) => !t.name.startsWith("Bellows_"))) {
       throw new Error("R4 주름통 트랙의 범위가 올바르지 않습니다");
     }
     for (const [name, clip] of clips) {
       if (!name.startsWith("Ex_") && !name.startsWith("R4_")) continue;
       const left = name.startsWith("Ex_LH_") || name.startsWith("R4_Btn_");
       const allowed = left ? /^(L_|Btn_|Hand_L(?:[_.]|$))/ : /^(R_|Key_|Hand_R(?:[_.]|$))/;
-      if (clip.tracks.some((t: any) => !allowed.test(t.name))) {
+      if (clip.tracks.some((t) => !allowed.test(t.name))) {
         throw new Error("R4 운지 트랙의 손 영역이 올바르지 않습니다: " + name);
       }
     }
     for (const press of r4Presses) {
       const clip = clips.get(press.clip);
-      if (!clip || !clip.tracks.some((t: any) => t.name.startsWith(press.node + "."))) {
+      if (!clip || !clip.tracks.some((t) => t.name.startsWith(press.node + "."))) {
         throw new Error("R4 운지 대상이 일치하지 않습니다: " + press.clip);
       }
     }
     removeModel();
-    root.traverse((object: any) => {
+    root.traverse((object) => {
       if (object.isMesh) object.receiveShadow = true;
       if (object.isSkinnedMesh && object.name !== "BellowsSkin") {
         object.frustumCulled = false;
         object.castShadow = true;
       }
     });
-    scene.add(root);
+    scene!.add(root);
     const mixer = new THREE.AnimationMixer(root);
     const bellows = prepare(mixer, open);
     bellows.time = 0;
@@ -289,7 +312,7 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     model = {
       root, mixer, clips, bellows, motions:{right:null,left:null},
       material:variant, colors:new Map(), illuminated:new Set(),
-      closedBassX:root.getObjectByName("Bass").getWorldPosition(vec()).x,
+      closedBassX:bass.getWorldPosition(vec()).x,
     };
     lastRender = "";
   }
@@ -298,15 +321,20 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     const token = ++generation;
     pending = variant;
     status("loading","R4 3D 모델 불러오는 중…");
-    let parsed: any;
+    let parsed: GLTF | null = null;
     try {
       init();
       const loader = new GLTFLoader();
-      const local = document.getElementById("local-" + variant)?.textContent;
-      if (local) {
-        const decoded = atob(local);
+      const cachedLocal = localBuffers.get(variant);
+      const localEl = !cachedLocal ? document.getElementById("local-" + variant) : null;
+      if (cachedLocal) {
+        parsed = await loader.parseAsync(cachedLocal, "");
+      } else if (localEl?.textContent) {
+        const decoded = atob(localEl.textContent);
         const bytes = new Uint8Array(decoded.length);
         for (let i = 0; i < bytes.length; i++) bytes[i] = decoded.charCodeAt(i);
+        localBuffers.set(variant, bytes.buffer);
+        localEl.remove();
         parsed = await loader.parseAsync(bytes.buffer, "");
       } else {
         parsed = await loader.loadAsync(new URL(MODEL_PATHS[variant], document.baseURI).href);
@@ -367,20 +395,20 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     for (const goal of targets) {
       if (m.illuminated.has(goal)) continue;
       if (!m.colors.has(goal)) {
-        const entries:Array<{mesh:any;original:any;lit:any}> = [];
+        const entries: ColorEntry[] = [];
         const color = goal.startsWith("Btn_") ? 0x53b3a2 : 0x6b9af0;
-        m.root.getObjectByName(goal)?.traverse((mesh:any)=>{
+        m.root.getObjectByName(goal)?.traverse((mesh) => {
           if (!mesh.isMesh || !mesh.material) return;
           const original = mesh.material;
-          const shade = (base:any)=>{
-            const lit=base.clone();
+          const shade = (base: THREE.Material) => {
+            const lit = base.clone();
             lit.color?.set(color);
             lit.emissive?.set(color);
-            if ("emissiveIntensity" in lit) lit.emissiveIntensity=.22;
+            if ("emissiveIntensity" in lit) lit.emissiveIntensity = .22;
             return lit;
           };
           const lit = Array.isArray(original) ? original.map(shade) : shade(original);
-          entries.push({mesh,original,lit});
+          entries.push({ mesh, original, lit });
         });
         m.colors.set(goal,entries);
       }
@@ -391,13 +419,15 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
 
   function cameraFor(m: Model, selection: R3Selection, request: Request, w: number, h: number) {
     const asp = w/h;
-    let center: any, orient: any, vertical: number;
+    let center: THREE.Vector3, orient: THREE.Vector3, vertical: number;
     const base = m.root.getObjectByName("Bass");
+    if (!base) throw new Error("R4 베이스 노드를 찾을 수 없습니다");
     if (request.zoom === "tip") {
       // 손끝 보기: the right fingertip that plays the note, or the middle
       // fingertip when only the left hand plays.
       const tip = m.root.getObjectByName(
         (selection.right && RIGHT_TIP_JOINT[selection.right.finger]) || RIGHT_TIP_JOINT[3]);
+      if (!tip) throw new Error("R4 손끝 노드를 찾을 수 없습니다");
       center = tip.getWorldPosition(vec());
       orient = vec(.52,-.17,1);
       vertical = Math.max(.12,.14/asp);
@@ -405,6 +435,7 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
       const right = request.zoom === "right", tag = right ? "R" : "L";
       const joint = m.root.getObjectByName(tag+"_middle-finger-phalanx-proximal");
       const wrist = m.root.getObjectByName(tag+"_wrist");
+      if (!joint || !wrist) throw new Error("R4 손 관절 노드를 찾을 수 없습니다");
       center = joint.getWorldPosition(vec());
       if (right) {
         center.x = -.236;
@@ -435,13 +466,14 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
       orient = vec(.025,.045,1);
       vertical = Math.max(.60 + Math.abs(dx)*.35,(.91+Math.abs(dx)) / asp);
     }
-    camera.left = -vertical*asp/2;
-    camera.right = vertical*asp/2;
-    camera.top = vertical/2;
-    camera.bottom = -vertical/2;
-    camera.position.copy(center).addScaledVector(orient.normalize(),1.6);
-    camera.lookAt(center);
-    camera.updateProjectionMatrix();
+    const cam = camera!;
+    cam.left = -vertical*asp/2;
+    cam.right = vertical*asp/2;
+    cam.top = vertical/2;
+    cam.bottom = -vertical/2;
+    cam.position.copy(center).addScaledVector(orient.normalize(),1.6);
+    cam.lookAt(center);
+    cam.updateProjectionMatrix();
     // +Z gives the front-facing educational view. Reverse the horizontal
     // presentation for the player's perspective (matching the SVG toggle);
     // this is a display transform and does not alter hand or key geometry.
@@ -450,15 +482,19 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
 
   function markBass(m: Model, selection: R3Selection, request: Request, w: number, h: number) {
     const button = selection.left && m.root.getObjectByName(selection.left.node);
-    bassGuide.hidden = !button || request.zoom === "right" || request.zoom === "tip";
-    if (bassGuide.hidden) return;
+    if (!button || request.zoom === "right" || request.zoom === "tip") {
+      bassGuide.hidden = true;
+      return;
+    }
+    bassGuide.hidden = false;
     // A fingertip can cover the entire button. Project the animated button
     // cap after the camera and bellows have moved, without altering the GLB.
-    const height = button.userData.top_z - button.userData.board_z;
-    const cap = button.localToWorld(vec(0, 0, height)).project(camera);
+    const cam = camera!;
+    const height = (button.userData.top_z ?? 0) - (button.userData.board_z ?? 0);
+    const cap = button.localToWorld(vec(0, 0, height)).project(cam);
     const x = (1 + (request.front ? cap.x : -cap.x)) * w / 2;
     const y = (1 - cap.y) * h / 2;
-    const size = Math.max(6, .0115 * h / (camera.top - camera.bottom));
+    const size = Math.max(6, .0115 * h / (cam.top - cam.bottom));
     bassGuide.style.width = bassGuide.style.height = size + "px";
     bassGuide.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
   }
@@ -484,8 +520,8 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
       const ratio = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1,1.5);
       if (viewportWidth !== w || viewportHeight !== h || dpr !== ratio) {
         dpr = ratio; viewportWidth = w; viewportHeight = h;
-        renderer.setPixelRatio(ratio);
-        renderer.setSize(w,h,false);
+        renderer!.setPixelRatio(ratio);
+        renderer!.setSize(w,h,false);
         lastRender = "";
       }
       const request = current;
@@ -497,8 +533,8 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
         pose(model,selection,request);
         highlight(model,selection);
         cameraFor(model,selection,request,w,h);
-        renderer.shadowMap.needsUpdate = true;
-        renderer.render(scene,camera);
+        renderer!.shadowMap.needsUpdate = true;
+        renderer!.render(scene!,camera!);
         markBass(model,selection,request,w,h);
         lastRender = key;
       }
@@ -553,6 +589,7 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
       resize?.disconnect();
       window.removeEventListener("resize",onResize);
       removeModel();
+      localBuffers.clear();
       renderer?.dispose();
       canvas?.removeEventListener("webglcontextlost",contextLostHandler);
       canvas?.removeEventListener("webglcontextrestored",contextRestoredHandler);

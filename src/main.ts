@@ -85,7 +85,8 @@ let playing = false,
   cross = false,
   scheduled = false,
   completed = false;
-let contactTimer = 0;
+let contactTimer = 0,
+  reverseTimer = 0;
 let previousAudio = false,
   wallStart = 0,
   audioStart = 0;
@@ -105,13 +106,20 @@ const displayStatus = {
   error: "3D 사용 불가 · SVG 표시",
   disabled: "SVG 운지 표시",
 };
+let r3Ready = false;
 const r3 = createR3View(el("r3-stage"), {
   material: "skin",
   onStatus(state) {
-    el("scene").style.visibility = state === "ready" ? "hidden" : "";
-    el("r3-stage").hidden = state !== "ready";
+    const ready = state === "ready";
+    const revealingSvg = r3Ready && !ready;
+    r3Ready = ready;
+    el("scene").style.visibility = ready ? "hidden" : "";
+    el("r3-stage").hidden = !ready;
     el("r3-status").dataset.state = state;
     label("r3-status", displayStatus[state]);
+    if (revealingSvg) {
+      draw(note, time, spread, zoom, front, reduced(), cross, false);
+    }
   },
 });
 r3.setEnabled(displayMode !== "svg");
@@ -150,17 +158,7 @@ function enable() {
   });
   gain();
 }
-function paint() {
-  draw(note, time, spread, zoom, front, reduced(), cross);
-  r3.paint(note, time, spread, zoom, front, reduced());
-  const sounding = playing && !paused && time >= 350 && time < 800;
-  document
-    .querySelector(".right")!
-    .classList.toggle("active", sounding && !note.rest);
-  document
-    .querySelector(".left")!
-    .classList.toggle("active", sounding && !!note.bass);
-  el("meter").style.width = spread * 100 + "%";
+function updateFlow() {
   label(
     "flow",
     performance.now() < reverseAt
@@ -173,6 +171,19 @@ function paint() {
     "style",
     direction === 1 ? "" : "transform:rotate(180deg)",
   );
+}
+function paint() {
+  r3.paint(note, time, spread, zoom, front, reduced());
+  draw(note, time, spread, zoom, front, reduced(), cross, r3Ready);
+  const sounding = playing && !paused && time >= 350 && time < 800;
+  document
+    .querySelector(".right")!
+    .classList.toggle("active", sounding && !note.rest);
+  document
+    .querySelector(".left")!
+    .classList.toggle("active", sounding && !!note.bass);
+  el("meter").style.width = spread * 100 + "%";
+  updateFlow();
   const phase =
     time < 100
       ? note.register === 16
@@ -347,6 +358,8 @@ function sync(m: number) {
 }
 function stop() {
   clearTimeout(contactTimer);
+  clearTimeout(reverseTimer);
+  reverseAt = 0;
   cancelAnimationFrame(frame);
   run++;
   audio.stop();
@@ -426,6 +439,11 @@ function tick() {
     ) {
       direction *= -1;
       reverseAt = performance.now() + 600;
+      clearTimeout(reverseTimer);
+      reverseTimer = window.setTimeout(() => {
+        reverseAt = 0;
+        updateFlow();
+      }, 600);
       audio.reverse();
     }
   }

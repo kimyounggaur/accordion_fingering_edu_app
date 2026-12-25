@@ -81,6 +81,14 @@ assert.equal(r3LessonSelection("Ex_nonexistent",1),null);
 assert.equal(r3LessonSelection("Ex_C_position",6),null);
 assert.equal(sliceFor("Ex_F_major_1oct_ascending",8).timeAt(980),9.16);
 
+const lessonMap = {
+  "P-C": "Ex_C_position",
+  "P-D": "Ex_D_position",
+  "S-C": "Ex_C_major_1oct_ascending",
+  "S-G": "Ex_G_major_1oct_ascending",
+  "S-F": "Ex_F_major_1oct_ascending",
+};
+const bassLessonMap = { "B-C": "Ex_LH_C_bass_chord" };
 let count=0, mapped=0, original=0;
 function checkNote(note){
   const candidatesR = note.rest ? [] : actual.filter(s=>s.hand==="right" && s.midi===note.key.midi && s.finger===note.finger && s.node===keyNode(note.key.midi));
@@ -98,7 +106,17 @@ function checkNote(note){
   for(const [hand,candidates] of [["right",candidatesR],["left",candidatesL]]){
     const slice=result[hand];
     if(slice) {
-      if(candidates.some(s=>s.clip.startsWith("Ex_"))) assert.ok(slice.clip.startsWith("Ex_"));
+      const mappedClip = hand === "right" ? lessonMap[note.lesson] : bassLessonMap[note.lesson];
+      if (mappedClip && candidates.some(s=>s.clip===mappedClip)) {
+        assert.equal(slice.clip, mappedClip);
+      } else {
+        if (candidates.some(s=>s.clip.startsWith("Ex_") && !s.thumb_under)) {
+          assert.ok(slice.clip.startsWith("Ex_") && !slice.thumb_under, JSON.stringify({ note: note.lesson, slice }));
+        }
+        if (candidates.some(s=>!s.thumb_under)) {
+          assert.ok(!slice.thumb_under, JSON.stringify({ note: note.lesson, slice }));
+        }
+      }
       assert.ok(candidates.some(s=>s.clip===slice.clip && s.n===slice.step &&
         s.node===slice.node && s.finger===slice.finger));
     }
@@ -147,6 +165,13 @@ for(let midi=48;midi<84;midi++){
 assert.equal(resolveR4(resolve(65,"melody","P-C",3)).right.finger,4);
 assert.equal(resolveR4(resolve(65,"melody","P-D",2)).right.finger,3);
 assert.equal(resolveR4(resolve(65,"melody","S-C",3)).right.finger,1);
+assert.equal(resolveR4(resolve(65)).right.clip,"Ex_F_major_1oct_ascending");
+assert.ok(!resolveR4(resolve(65)).right.thumb_under);
+assert.equal(resolveR4(resolve(72)).right.clip,"R4_Key_C5_F1");
+assert.ok(!resolveR4(resolve(72)).right.thumb_under);
+assert.equal(resolveR4(resolve(65,"melody","S-C",3)).right.clip,"Ex_C_major_1oct_ascending");
+assert.equal(resolveR4(resolve(65,"melody","S-C",3)).right.thumb_under,true);
+assert.ok(!resolveR4(resolve(65,"melody","S-C-down",4)).right.thumb_under);
 assert.equal(resolveR4(resolve(70,"melody","S-F",3)).right.node,"Key_As4"); // B-flat physically A-sharp
 assert.equal(resolveR4(resolve(78,"melody","S-G",6)).right.node,"Key_Fs5");
 assert.equal(resolveR4(resolve(60,"back","B-C",1,false,true)).left.node,"Btn_MAJ_c00");
@@ -190,13 +215,32 @@ function inspectGLB(file){
   const data=JSON.parse(buffer.toString("utf8",20,20+len));
   const blob=buffer.subarray(28+len);
   const nodes=data.nodes.map(n=>n.name);
-  verifyOriginal(file,data,blob);
+  const hasR3Lock = !!r3Locks[path.basename(file)];
+  if (hasR3Lock) verifyOriginal(file,data,blob);
   assert.equal(data.asset.extras.revision,"accordion-3d-r4");
   assert.equal(data.animations.length,28+r4Presses.length);
   assert.equal(new Set(data.animations.map(a=>a.name)).size,data.animations.length);
   assert.ok(data.animations.some(a=>a.name==="Bellows_Open"));
-  assert.equal(data.skins.filter(s=>s.joints.length===26).length,2);
+  if (hasR3Lock) {
+    assert.equal(data.skins.filter(s=>s.joints.length===26).length,2);
+  } else {
+    assert.ok(data.skins.some(s=>s.name==="HandRig_R" && s.joints.length>=18));
+    assert.ok(data.skins.some(s=>s.name==="HandRig_L" && s.joints.length===26));
+  }
   assert.equal(data.nodes.filter(n=>n.name==="Hand_R"||n.name==="Hand_L").length,2);
+  const nodeSet = new Set(nodes);
+  for (const req of [
+    "Bass",
+    "R_thumb-phalanx-distal","R_index-finger-phalanx-distal","R_middle-finger-phalanx-distal","R_ring-finger-phalanx-distal","R_pinky-finger-phalanx-distal",
+    "R_thumb-tip","R_index-finger-tip","R_middle-finger-tip","R_ring-finger-tip","R_pinky-finger-tip",
+    "L_thumb-tip","L_index-finger-tip","L_middle-finger-tip","L_ring-finger-tip","L_pinky-finger-tip",
+    "R_middle-finger-phalanx-proximal","L_middle-finger-phalanx-proximal","R_wrist","L_wrist",
+  ]) assert.ok(nodeSet.has(req), `${file} missing node ${req}`);
+  const btnNodes = data.nodes.filter(n => n.name?.startsWith("Btn_"));
+  assert.equal(btnNodes.length, 120);
+  for (const bn of btnNodes) {
+    assert.ok(Number.isFinite(bn.extras?.top_z) && Number.isFinite(bn.extras?.board_z), `${file} bad extras on ${bn.name}`);
+  }
   const ncomps={ SCALAR:1,VEC3:3,VEC4:4 };
   function accessor(i){
     const a=data.accessors[i], v=data.bufferViews[a.bufferView];
@@ -241,7 +285,8 @@ function inspectGLB(file){
     const weights=a.channels.find(c=>nodes[c.target.node]==="Hand_"+side && c.target.path==="weights");
     assert.ok(weights);
     const targetNames=data.meshes[data.nodes[weights.target.node].mesh].extras.targetNames;
-    assert.deepEqual(targetNames,["Pad_1","Pad_2","Pad_3","Pad_4","Pad_5"]);
+    assert.deepEqual(targetNames.slice(0,5),["Pad_1","Pad_2","Pad_3","Pad_4","Pad_5"]);
+    if (hasR3Lock) assert.equal(targetNames.length,5);
     const w=sampler(a,weights);
     const targetChannels=a.channels.filter(c=>nodes[c.target.node].startsWith(prefix));
     assert.equal(new Set(targetChannels.map(c=>nodes[c.target.node])).size,new Set(l.steps.map(s=>s.node)).size);
@@ -258,7 +303,10 @@ function inspectGLB(file){
       assert.ok(pressed.tr.duration + 1e-5 >= slice.time.end);
       for(const phase of [350,500,800]){
         const t=slice.timeAt(phase);
-        const pad=w.at(t);
+        const rawPad=w.at(t);
+        assert.equal(rawPad.length,targetNames.length);
+        assert.ok(rawPad.every(Number.isFinite));
+        const pad=rawPad.slice(0,5);
         pad.forEach((v,k)=>close(v,k===s.finger-1?1:0));
         for(const p of parts){
           const value=p.tr.at(t);
@@ -269,7 +317,10 @@ function inspectGLB(file){
       }
       for(const phase of [0,100,300,950,980]){
         const t=slice.timeAt(phase);
-        w.at(t).forEach(v=>close(v,0));
+        const rawPad=w.at(t);
+        assert.equal(rawPad.length,targetNames.length);
+        assert.ok(rawPad.every(Number.isFinite));
+        rawPad.slice(0,5).forEach(v=>close(v,0));
         for(const p of parts){
           const value=p.tr.at(t);
           close(Math.hypot(...value.map((v,i)=>v-p.rest[i])),0);
@@ -280,5 +331,9 @@ function inspectGLB(file){
   for(const target of rightTargets) assert.ok(!leftTargets.has(target));
   return data;
 }
-for (const file of ["assets/r3/accordion_hands_light.glb","assets/r3/accordion_hands_light_clay.glb"]) inspectGLB(file);
-console.log(`R4 mapping verified: ${mapped}/${count} exact (R3: ${original}), 36/36 match and melody, ${physical.size} physical targets. R3 payload preserved, 68 lesson steps and ${r4Presses.length} individual presses checked in both GLBs.`);
+for (const file of [
+  "assets/r3/accordion_hands_light.glb",
+  "assets/r3/accordion_hands_light_clay.glb",
+  "assets/r3/accordion_hands_realistic_right.glb",
+]) inspectGLB(file);
+console.log(`R4 mapping verified: ${mapped}/${count} exact (R3: ${original}), 36/36 match and melody, ${physical.size} physical targets. R3 payload preserved, 68 lesson steps and ${r4Presses.length} individual presses checked in all 3 GLBs.`);

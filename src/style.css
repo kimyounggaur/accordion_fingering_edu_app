@@ -611,6 +611,10 @@ dialog select {
   .strip {
     padding: 5px 7px;
   }
+  .strip {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
   .strip button,
   .tools button {
     font-size: 12px;
@@ -695,6 +699,10 @@ dialog select {
   }
 }
 @media (max-width: 347px) {
+  .strip button {
+    font-size: 11px;
+    padding: 0 5px;
+  }
   #digits {
     grid-template-columns: repeat(4, 1fr);
   }

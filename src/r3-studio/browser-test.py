@@ -72,7 +72,7 @@ with sync_playwright() as p:
     page.on('response',lambda r: bad.append((r.status,r.url)) if r.status>=400 else None)
     page.goto(url,wait_until='load')
     wait_model(page,'skin')
-    skin_url=[r for r in requests if 'accordion_hands_light.glb' in r]
+    skin_url=[r for r in requests if 'accordion_hands_realistic_right.glb' in r]
     assert len(skin_url)==1
     assert not any('accordion_hands_light_clay.glb' in r for r in requests)
     assert exercise_test(page)==[13,68]
@@ -106,7 +106,7 @@ with sync_playwright() as p:
     print('Clay: all 13 exercises and 68 steps, all R4 targets, phase preserved')
     page.locator('[data-model=skin]').click()
     wait_model(page,'skin')
-    assert len([r for r in requests if 'accordion_hands_light.glb' in r])==1
+    assert len([r for r in requests if 'accordion_hands_realistic_right.glb' in r])==1
     page.locator('[data-cam=tip]').click()
     page.locator('#speed').select_option('.25')
     page.locator('#start').click()

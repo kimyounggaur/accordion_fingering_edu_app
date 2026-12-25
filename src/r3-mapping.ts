@@ -86,7 +86,9 @@ function selectSlice(hand: R3Hand, node: string | null, finger: number, clip: st
   const candidates = slices.filter(s => s.hand === hand && s.node === node &&
     s.finger === finger && (hand === "right" ? s.midi : s.pc) === midiOrPc);
   return candidates.find(s => s.clip === clip && s.step === step) ??
-    candidates.find(s => s.clip === clip) ?? candidates[0];
+    candidates.find(s => s.clip === clip) ??
+    candidates.find(s => !s.thumb_under) ??
+    candidates[0];
 }
 
 /**
