@@ -336,4 +336,20 @@ for (const file of [
   "assets/r3/accordion_hands_light_clay.glb",
   "assets/r3/accordion_hands_realistic_right.glb",
 ]) inspectGLB(file);
+// The realistic hand comes from MHR (Apache-2.0) and a Rocketbox skin photo (MIT).
+// Both licences require their text to ship with the model, online and in the kit.
+const notices = fs.readFileSync("assets/r3/LICENSES.txt", "utf8").replaceAll("\r\n", "\n");
+for (const text of [
+  "https://github.com/facebookresearch/MHR",
+  "https://github.com/microsoft/Microsoft-Rocketbox",
+  "Apache License\n                           Version 2.0, January 2004",
+  "4. Redistribution. You may reproduce and distribute copies of the",
+  "END OF TERMS AND CONDITIONS",
+  "Copyright (c) 2020 Microsoft",
+  fs.readFileSync("vendor/three/LICENSE", "utf8").replaceAll("\r\n", "\n").trim(),
+]) assert.ok(notices.includes(text), `Missing notice: ${text.slice(0, 60)}`);
+for (const [page, link] of [
+  ["src/index.html", "./assets/r3/LICENSES.txt"],
+  ["src/r3-studio/index.html", "../assets/r3/LICENSES.txt"],
+]) assert.ok(fs.readFileSync(page, "utf8").includes(`href="${link}"`), `${page} does not link the notices`);
 console.log(`R4 mapping verified: ${mapped}/${count} exact (R3: ${original}), 36/36 match and melody, ${physical.size} physical targets. R3 payload preserved, 68 lesson steps and ${r4Presses.length} individual presses checked in all 3 GLBs.`);
