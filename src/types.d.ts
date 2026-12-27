@@ -167,6 +167,7 @@ declare module "three" {
 
 declare module "three/addons/loaders/GLTFLoader.js" {
   import type { AnimationClip, Object3D } from "three";
+  import type { MeshoptDecoderApi } from "three/addons/libs/meshopt_decoder.module.js";
 
   export interface GLTF {
     scene: Object3D;
@@ -175,7 +176,29 @@ declare module "three/addons/loaders/GLTFLoader.js" {
   }
 
   export class GLTFLoader {
+    setMeshoptDecoder(decoder: MeshoptDecoderApi): this;
     parseAsync(data: ArrayBuffer, path: string): Promise<GLTF>;
     loadAsync(url: string): Promise<GLTF>;
   }
+}
+
+declare module "three/addons/libs/meshopt_decoder.module.js" {
+  export interface MeshoptDecoderApi {
+    supported: boolean;
+    ready?: Promise<unknown>;
+    decodeGltfBuffer(
+      target: Uint8Array,
+      count: number,
+      size: number,
+      source: Uint8Array,
+      mode: string,
+      filter: string,
+    ): void;
+  }
+  export const MeshoptDecoder: MeshoptDecoderApi;
+}
+
+declare module "three/addons/libs/meshopt-decoder-js.mjs" {
+  import type { MeshoptDecoderApi } from "three/addons/libs/meshopt_decoder.module.js";
+  export const MeshoptDecoder: MeshoptDecoderApi;
 }
