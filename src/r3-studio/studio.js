@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {meshoptDecoder} from '../meshopt.ts';
 const $=id=>document.getElementById(id), group=selector=>[...document.querySelectorAll(selector)];
 $('retry').onclick=()=>location.reload();
 $('dismissLoad').onclick=()=>{$('load').hidden=true};
@@ -248,7 +249,7 @@ function init(){
  }
  async function decode(asset){
   if(variants.has(asset.id))return variants.get(asset.id);
-  const loader=new GLTFLoader();
+  const loader=new GLTFLoader().setMeshoptDecoder(await meshoptDecoder());
   let f;
   if(asset.base64){
    const bytes=atob(asset.base64),arr=new Uint8Array(bytes.length);for(let i=0;i<arr.length;i++)arr[i]=bytes.charCodeAt(i);

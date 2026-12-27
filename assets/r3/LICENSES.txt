@@ -6,23 +6,30 @@ Third-party notices for this app
 1) Momentum Human Rig (MHR), Meta Platforms, Inc.
    사용 조건: Apache License 2.0
    원본: https://github.com/facebookresearch/MHR
-   쓰인 곳: assets/r3/accordion_hands_realistic_right.glb 의 오른손과 팔뚝 모양
-   바꾼 점: 오른손과 팔뚝만 잘라 냈습니다. 손가락 굵기와 위치를 아코디언 앱의 뼈대에 맞췄습니다.
-            자세에 따른 살의 변화를 모양 8개로 줄였습니다. 펼침(UV)과 손톱을 새로 만들었습니다.
-   Changes: only the right hand and forearm were kept. The shape was fitted to this app's skeleton,
-            the pose correctives were reduced to 8 morph targets, and new UVs and nails were made.
+   쓰인 곳: assets/r3/accordion_hands_realistic_right.glb 의 두 손과 팔뚝 모양
+   바꾼 점: 두 손과 팔뚝만 잘라 냈습니다. 손가락 굵기와 위치를 아코디언 앱의 뼈대에 맞췄습니다.
+            손가락을 굽힐 때의 살 변화를 새로 만들었습니다. 펼침(UV)과 손톱도 새로 만들었습니다.
+   Changes: only the two hands and forearms were kept. The shape was fitted to this app's skeleton,
+            new finger-bend flesh shapes were made, and new UVs and nails were made.
 
 2) Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft
    사용 조건: MIT License
    원본: https://github.com/microsoft/Microsoft-Rocketbox
-   쓰인 곳: 같은 파일의 오른손 피부 그림(색, 요철, 거칠기)
+   쓰인 곳: 이전 버전 파일의 오른손 피부 그림(색, 요철, 거칠기). 지금 파일의 피부 그림은 새로 계산했습니다.
    바꾼 점: 몸 사진 텍스처(Sports_Female_01)에서 손 부분을 새 손 모양으로 옮기고 색과 요철을 고쳤습니다.
-   Changes: the hand area of a body texture was transferred to the new hand mesh and retouched.
+   Changes: the hand area of a body texture was transferred to the new hand mesh and retouched. The current file's skin is computed.
 
 3) three.js, Copyright (c) 2010-2025 three.js authors
    사용 조건: MIT License
    원본: https://github.com/mrdoob/three.js
    쓰인 곳: 3D 화면 전체(vendor/three)
+
+4) meshoptimizer, Copyright (c) 2016-2026 Arseny Kapoulkine
+   사용 조건: MIT License
+   원본: https://github.com/zeux/meshoptimizer
+   쓰인 곳: 압축된 손 파일을 여는 디코더(vendor/three/examples/jsm/libs/meshopt_decoder.module.js, meshopt-decoder-js.mjs)
+   바꾼 점: 없습니다. 두 파일을 그대로 옮겼습니다.
+   Changes: none. Both decoder files are copied unchanged.
 
 ==================== 1) MHR: Apache License 2.0 ====================
 
@@ -275,3 +282,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+==================== 4) meshoptimizer: MIT License ====================
+MIT License
+
+Copyright (c) 2016-2026 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

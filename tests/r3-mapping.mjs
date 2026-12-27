@@ -5,6 +5,7 @@ import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
 import { build } from "esbuild";
+import { MeshoptDecoder } from "../vendor/three/examples/jsm/libs/meshopt-decoder-js.mjs";
 
 const { outputFiles } = await build({
   stdin: {
@@ -205,6 +206,30 @@ function verifyOriginal(file,data,blob){
     .update(blob.subarray(0,lock.bytes)).digest("hex");
   assert.equal(hash,lock.hash,`R3 model or original animation changed in ${file}`);
 }
+// EXT_meshopt_compression: compressed views keep their bytes in buffer 0 and
+// expand into the fallback buffer at their own byteOffset. Decode each one with
+// the reference script decoder, so the checks below read the values the viewer
+// receives from the shipped file.
+function expandBuffers(data,binary){
+  const memory=data.buffers.map((b,i)=>i===0?binary:Buffer.alloc(b.byteLength));
+  for(const view of data.bufferViews){
+    const ext=view.extensions?.EXT_meshopt_compression;
+    const target=view.buffer??0;
+    if(!ext){
+      assert.equal(target,0,"uncompressed views must sit in buffer 0");
+      continue;
+    }
+    assert.equal(ext.buffer,0,"compressed bytes must sit in buffer 0");
+    assert.notEqual(target,0,"compressed views expand into the fallback buffer");
+    const decoded=new Uint8Array(ext.count*ext.byteStride);
+    assert.equal(decoded.length,view.byteLength);
+    MeshoptDecoder.decodeGltfBuffer(decoded,ext.count,ext.byteStride,
+      new Uint8Array(binary.buffer,binary.byteOffset+ext.byteOffset,ext.byteLength),
+      ext.mode,ext.filter??"NONE");
+    Buffer.from(decoded).copy(memory[target],view.byteOffset??0);
+  }
+  return memory;
+}
 // Inspect the actual shipped glTF JSON and binary sampler data independently.
 function inspectGLB(file){
   const buffer=fs.readFileSync(file);
@@ -214,6 +239,7 @@ function inspectGLB(file){
   const len=buffer.readUInt32LE(12);
   const data=JSON.parse(buffer.toString("utf8",20,20+len));
   const blob=buffer.subarray(28+len);
+  const memory=expandBuffers(data,blob);
   const nodes=data.nodes.map(n=>n.name);
   const hasR3Lock = !!r3Locks[path.basename(file)];
   if (hasR3Lock) verifyOriginal(file,data,blob);
@@ -249,7 +275,7 @@ function inspectGLB(file){
     assert.ok(!a.sparse && comps);
     const start=(v.byteOffset||0)+(a.byteOffset||0);
     const stride=v.byteStride||4*comps;
-    return Array.from({length:a.count},(_,r)=>Array.from({length:comps},(_,k)=>blob.readFloatLE(start+r*stride+k*4)));
+    return Array.from({length:a.count},(_,r)=>Array.from({length:comps},(_,k)=>memory[v.buffer??0].readFloatLE(start+r*stride+k*4)));
   }
   function sampler(a,c){
     const s=a.samplers[c.sampler], times=accessor(s.input).map(t=>t[0]), out=accessor(s.output).flat();
@@ -336,8 +362,9 @@ for (const file of [
   "assets/r3/accordion_hands_light_clay.glb",
   "assets/r3/accordion_hands_realistic_right.glb",
 ]) inspectGLB(file);
-// The realistic hand comes from MHR (Apache-2.0) and a Rocketbox skin photo (MIT).
-// Both licences require their text to ship with the model, online and in the kit.
+// The realistic hand comes from MHR (Apache-2.0). Its earlier version used a
+// Rocketbox skin photo (MIT). The shipped file decodes with meshoptimizer (MIT).
+// Each licence requires its text to ship with the model, online and in the kit.
 const notices = fs.readFileSync("assets/r3/LICENSES.txt", "utf8").replaceAll("\r\n", "\n");
 for (const text of [
   "https://github.com/facebookresearch/MHR",
@@ -346,6 +373,8 @@ for (const text of [
   "4. Redistribution. You may reproduce and distribute copies of the",
   "END OF TERMS AND CONDITIONS",
   "Copyright (c) 2020 Microsoft",
+  "https://github.com/zeux/meshoptimizer",
+  "Copyright (c) 2016-2026 Arseny Kapoulkine",
   fs.readFileSync("vendor/three/LICENSE", "utf8").replaceAll("\r\n", "\n").trim(),
 ]) assert.ok(notices.includes(text), `Missing notice: ${text.slice(0, 60)}`);
 for (const [page, link] of [

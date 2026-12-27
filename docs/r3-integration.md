@@ -31,12 +31,19 @@ GLB 11개 오류/경고 0건이다. 피부는 절차적 재질이며 실제 모�
 `tests/r3-mapping.mjs`가 기존 두 GLB의 기하·리깅·R3 애니메이션을 해시로 고정하므로, 시제품은
 별도 파일 `accordion_hands_realistic_right.glb`로 둔다. 기존 GLB는 바꾸지 않는다.
 
-- 범위: 오른손과 전완만 교체한다. 왼손, 뼈 이름, 204개 클립 이름, 건반·벨로우즈는 그대로다.
-- 기본: 메인 앱과 `/r3/` 3D 연습실의 피부 모델 모두 오른손이 실사 손(`accordion_hands_realistic_right.glb`)이다. 메인 앱에서 `?hands=old`를 붙이면 이전 손으로 비교한다. 무채색 모델은 아직 이전 손이다.
+- 범위: 2026-12-27 파일부터 두 손과 전완을 교체한다. 뼈 이름, 204개 클립 이름, 건반·벨로우즈는 그대로다.
+- 기본: 메인 앱과 `/r3/` 3D 연습실의 피부 모델 모두 두 손이 실사 손(`accordion_hands_realistic_right.glb`)이다. 메인 앱에서 `?hands=old`를 붙이면 이전 손으로 비교한다. 무채색 모델은 아직 이전 손이다.
 - 오프라인 키트: 메인 앱과 `/r3/` 피부 모델 자리에 실사 손 GLB를 넣는다(`build.mjs`, `scripts/build-r3-studio.mjs`). 키트 용량이 그만큼 커진다.
 - 손끝 보기: 확대 메뉴의 `손끝 보기`는 연주 중인 오른손 손가락 끝을 가까이 본다. 왼손만 연주하면 가운뎃손가락 끝을 본다.
 - 이름: 기존 `연주자 시점` 버튼 라벨을 `거울 보기`로 바꾼다. 좌우 반전 방식은 그대로다.
 - 검증: 오른손 접촉 검사에서 건반 접촉 0건, 왼손 교체 없음. 왼손 버튼 자세 79/120건의 옆 버튼 접촉은 해결되지 않았다.
-- 크기: 8.9 MB(기존 피부 GLB 7.9 MB). 기하 양자화와 WebP 텍스처를 쓰고 meshopt는 쓰지 않는다. 앱 로더에 meshopt 디코더가 없기 때문이다.
+- 크기: 5.2 MB(이전 실사 손 8.9 MB, 기존 피부 GLB 7.9 MB). 기하 양자화, WebP 텍스처, EXT_meshopt_compression을 쓴다. 디코더(`src/meshopt.ts`)는 WebAssembly 판을 먼저 쓰고, 막힌 화면에서는 자바스크립트 판으로 내려간다.
 - 출처와 사용 조건: 손 모양은 MHR(Apache-2.0), 피부 사진은 Microsoft Rocketbox(MIT)에서 가져왔다. 두 문구의 전문과 바꾼 점을 `assets/r3/LICENSES.txt`에 두었다. 이 파일은 빌드와 오프라인 키트에 함께 들어가고, 연습 방법 창과 3D 연습실에서 열 수 있다. 손 모델을 바꾸면 이 파일도 고친다.
 - 미완: 왼손 재조정, 실제 휴대폰 성능, 주름통 전 자세 검수, 무채색 모델의 오른손 교체.
+
+## 2026-12-27 두 손 실사 파일
+
+- 파일: `accordion_hands_realistic_right.glb`(5.2 MB)가 두 손과 전완을 담는다. 이전 시제품은 오른손만 담았다. 해시는 `assets/r3/r4-manifest.json`에 있다.
+- 압축: EXT_meshopt_compression을 쓴다. 디코더는 `src/meshopt.ts`가 고른다. WebAssembly가 허용되면 `vendor/three/examples/jsm/libs/meshopt_decoder.module.js`를 쓰고, 막혀 있으면 `meshopt-decoder-js.mjs`로 내려간다.
+- 검증: `npm test`, `npm run build`, `tests/r3-app-browser.py`, `src/r3-studio/browser-test.py`를 통과했다. WebAssembly를 막은 화면에서도 모델이 열렸다. 두 디코더의 출력은 압축된 bufferView 331개 모두에서 같았다.
+- 미검증: 실제 휴대폰에서의 그리기 속도. 소프트웨어 그래픽에서는 이전 파일보다 약 두 배 느렸다. 무채색 모델은 아직 이전 손이다.

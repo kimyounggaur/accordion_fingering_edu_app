@@ -7,6 +7,7 @@
  */
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { meshoptDecoder } from "./meshopt";
 import type { Note } from "./music";
 import { resolveR4, r4Presses, type R3Selection } from "./r3-mapping";
 import manifest from "../assets/r3/r4-manifest.json";
@@ -324,7 +325,7 @@ export function createR3View(host: HTMLElement, options: ViewOptions = {}) {
     let parsed: GLTF | null = null;
     try {
       init();
-      const loader = new GLTFLoader();
+      const loader = new GLTFLoader().setMeshoptDecoder(await meshoptDecoder());
       const cachedLocal = localBuffers.get(variant);
       const localEl = !cachedLocal ? document.getElementById("local-" + variant) : null;
       if (cachedLocal) {
