@@ -100,7 +100,9 @@ with sync_playwright() as p:
     page.locator('[data-model=clay]').click()
     wait_model(page,'clay')
     assert before==collect_state(page)
-    assert len([r for r in requests if 'accordion_hands_light_clay.glb' in r])==1
+    # The plain grey hands are the same model in another material: nothing more is downloaded.
+    assert not any('accordion_hands_light_clay.glb' in r for r in requests)
+    assert len([r for r in requests if '.glb' in r])==1
     assert exercise_test(page)==[13,68]
     assert singles_test(page)==skin_singles
     print('Clay: all 13 exercises and 68 steps, all R4 targets, phase preserved')
@@ -151,5 +153,5 @@ with sync_playwright() as p:
         wait_model(q,'clay')
         assert exercise_test(q)==[13,68]
         assert singles_test(q)==skin_singles
-        print('Offline file opens both embedded R4 models, 68 steps, and individual presses')
+        print('Offline file opens the embedded R4 model in both materials, 68 steps, and individual presses')
     browser.close()

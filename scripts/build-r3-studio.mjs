@@ -7,10 +7,8 @@ import {build} from 'esbuild';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(appRoot, 'src/r3-studio');
 const vendor = path.join(appRoot, 'vendor/three');
-const expected = [
-  {id:'skin', name:'accordion_hands_realistic_right.glb'},
-  {id:'clay', name:'accordion_hands_light_clay.glb'}
-];
+// One file shows both the skin and the plain grey hands.
+const expected = [{id:'skin', name:'accordion_hands_realistic_right.glb'}];
 
 export async function buildR3Studio({outDir='dist', assetDir='assets/r3', includeOffline=true} = {}) {
   const target = path.resolve(appRoot, outDir, 'r3');

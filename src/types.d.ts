@@ -12,6 +12,7 @@ declare module "three" {
     set(x: number, y: number, z: number): this;
     copy(v: Vector3): this;
     addScaledVector(v: Vector3, s: number): this;
+    lerp(v: Vector3, t: number): this;
     normalize(): this;
     project(camera: OrthographicCamera): this;
   }
@@ -51,6 +52,8 @@ declare module "three" {
     name: string;
     isMesh?: boolean;
     isSkinnedMesh?: boolean;
+    position: Vector3;
+    visible: boolean;
     receiveShadow: boolean;
     castShadow: boolean;
     frustumCulled: boolean;
@@ -74,6 +77,7 @@ declare module "three" {
     name: string;
     duration: number;
     tracks: AnimationTrack[];
+    clone(): AnimationClip;
   }
 
   export interface AnimationAction {
@@ -84,6 +88,7 @@ declare module "three" {
     setLoop(mode: number, repetitions: number): this;
     play(): this;
     stop(): this;
+    setEffectiveWeight(weight: number): this;
     getClip(): AnimationClip;
   }
 

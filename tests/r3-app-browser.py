@@ -34,6 +34,8 @@ with sync_playwright() as p:
  assert 'C4' in pg.locator('#physical').inner_text()
  # Switch material, ensure the main SVG fallback is hidden only when model ready.
  pg.locator('#r3-mode [data-id="clay"]').click();state('ready');shot('clay')
+ # The plain grey hands are the same model in another material: nothing more is downloaded.
+ assert len([r for r in requests if '.glb' in r])==1,requests
  pg.locator('#r3-mode [data-id="svg"]').click();state('disabled')
  pg.locator('#r3-mode [data-id="skin"]').click();state('ready')
  # Previously missing E4 must use the E fundamental, never C-column counterbass.
@@ -41,6 +43,12 @@ with sync_playwright() as p:
  pg.locator('#digits button').nth(2).click();pg.wait_for_timeout(550);state('ready')
  assert pg.locator('#pitch').inner_text()=='E4'
  stage=pg.locator('#r3-stage')
+ # A phone may take the WebGL context away in the background. The view must come back by itself.
+ pg.wait_for_timeout(900);before=len(stage.screenshot())
+ pg.evaluate("window.lose=document.querySelector('#r3-stage canvas').getContext('webgl2').getExtension('WEBGL_lose_context');lose.loseContext()")
+ state('error')
+ pg.evaluate('lose.restoreContext()');state('ready');pg.wait_for_timeout(1500)
+ assert len(stage.screenshot())>.9*before,'the 3D view stayed empty after the context was restored'
  def check_e4():
   assert stage.get_attribute('data-left-node')=='Btn_FB_p04'
   assert stage.get_attribute('data-left-clip')=='R4_Btn_FB_p04_F4'

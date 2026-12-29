@@ -2,6 +2,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {meshoptDecoder} from '../meshopt.ts';
+import {dressHands} from '../r3-hands.js';
 const $=id=>document.getElementById(id), group=selector=>[...document.querySelectorAll(selector)];
 $('retry').onclick=()=>location.reload();
 $('dismissLoad').onclick=()=>{$('load').hidden=true};
@@ -59,7 +60,11 @@ function init(){
  function scheduleDraw(){if(raf||contextLost)return;raf=requestAnimationFrame(draw)}
  function needRender(){dirty=true;scheduleDraw()}
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;if(raf){cancelAnimationFrame(raf);raf=0}switchPlay(false);fail(new Error('WebGL context lost'))});
- canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;if(root){$('load').hidden=true;gl.shadowMap.needsUpdate=true;needRender()}});
+ canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;setTimeout(()=>{
+  if(!root||contextLost)return;
+  for(const f of variants.values())f.look?.relight();
+  $('load').hidden=true;gl.shadowMap.needsUpdate=true;needRender();
+ })});
  const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
  gl.setPixelRatio(Math.min(devicePixelRatio||1,1.75));gl.setClearColor(0,0);gl.outputColorSpace=T.SRGBColorSpace;
  gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.shadowMap.autoUpdate=false;
@@ -75,7 +80,7 @@ function init(){
   }
   scene.add(l)});
  let replaySingle=false;
- let root,mix,open,gesture,animations,exercise,side='right',view='hand',current=0,duration=0,looping=false,lastTick=0,prevAnchor=null,prior=null,refresh=null;
+ let root,look,mix,open,gesture,animations,exercise,side='right',view='hand',current=0,duration=0,looping=false,lastTick=0,prevAnchor=null,prior=null,refresh=null;
  const names=['','엄지','검지','중지','약지','새끼손가락'];
  const tips=['','thumb','index-finger','middle-finger','ring-finger','pinky-finger'];
  const previous={
@@ -148,7 +153,7 @@ function init(){
  function update(){
   if(!root||!gesture)return;
   const bt=Number($('bellows').value);
-  open.time=bt;gesture.time=current;mix.update(0);root.updateMatrixWorld(true);gl.shadowMap.needsUpdate=true;
+  open.time=bt;gesture.time=current;mix.update(0);root.updateMatrixWorld(true);look?.update();gl.shadowMap.needsUpdate=true;
   if(prevAnchor){const a=anchor(),delta=a.clone().sub(prevAnchor);ctrl.target.add(delta);cam.position.add(delta);prevAnchor=a}
   const s=single()?exercise.steps[0]:exercise.steps.find(x=>current>=x.n&&current<x.n+1),stage=s?current-s.n:0;
   const phaseIndex=phases.reduce((acc,[,from],i)=>stage>=from?i:acc,0);
@@ -240,12 +245,16 @@ function init(){
  }
  let loading=false;
  const variants=new Map(),panel=$('variant');
- if(renderFiles.length>1){
-  panel.replaceChildren();panel.classList.add('dual');panel.setAttribute('role','group');panel.setAttribute('aria-label','손 재질');
-  for(const asset of renderFiles){
-   const b=document.createElement('button');b.textContent=asset.id==='clay'?'무채색':'피부';
-   b.dataset.model=asset.id;b.onclick=()=>load(asset).catch(fail);panel.append(b);
-  }
+ panel.replaceChildren();panel.classList.add('dual');panel.setAttribute('role','group');panel.setAttribute('aria-label','손 재질');
+ for(const [id,label] of [['skin','피부'],['clay','무채색']]){
+  const b=document.createElement('button');b.textContent=label;b.dataset.model=id;b.onclick=()=>wear(id);panel.append(b);
+ }
+ // The skin and the plain grey hands are one model, so the pose and the camera stay as they are.
+ function wear(id){
+  if(!root||loading)return;
+  look.setClay(id==='clay');
+  distribute(group('[data-model]'),b=>b.dataset.model===id);
+  document.body.dataset.ready=id;needRender();
  }
  async function decode(asset){
   if(variants.has(asset.id))return variants.get(asset.id);
@@ -259,14 +268,13 @@ function init(){
     if(ev.lengthComputable)$('loadMessage').textContent='3D 모델을 여는 중입니다… '+Math.round(100*ev.loaded/ev.total)+'%';
    });
   }
-  asset.base64=null;variants.set(asset.id,f);return f;
+  asset.base64=null;f.look=dressHands(f.scene,gl);variants.set(asset.id,f);return f;
  }
  async function load(asset){
   if(loading)return;
   if(document.body.dataset.ready===asset.id){$('load').hidden=true;return}
   loading=true;
   try{
-   const resume=running,replay=replaySingle,saved=exercise?{side,clip:exercise.clip,time:current,view,shift:ctrl.target.clone().sub(prevAnchor),angle:cam.position.clone().sub(ctrl.target)}:null;
    switchPlay(false);
    $('load').hidden=false;$('loadMessage').textContent='3D 모델을 여는 중입니다…';$('retry').hidden=true;$('dismissLoad').hidden=true;document.querySelector('main').inert=true;panel.inert=true;
    let f;
@@ -274,18 +282,9 @@ function init(){
    catch(e){
     fail(e);
     $('retry').onclick=()=>load(asset).catch(fail);
-    if(saved&&root){
-     $('dismissLoad').hidden=false;
-     $('dismissLoad').onclick=()=>{$('load').hidden=true;switchPlay(resume&&!document.hidden)};
-    }
     return
    }
-   if(root){
-    glow(null);spot.removeFromParent();mix.stopAllAction();mix.uncacheRoot(root);scene.remove(root);
-    for(const notes of tint.values())for(const note of notes)note.lit.dispose();
-    tint.clear();gesture=null;open=null;prevAnchor=null;
-   }
-   root=f.scene;scene.add(root);animations=new Map(f.animations.map(x=>[x.name,x]));mix=new T.AnimationMixer(root);
+   root=f.scene;look=f.look;scene.add(root);animations=new Map(f.animations.map(x=>[x.name,x]));mix=new T.AnimationMixer(root);
    open=prepare(mix.clipAction(animations.get('Bellows_Open')));
    for(const name of new Set(data.flatMap(x=>x.steps.map(st=>st.node)))){
     const item=root.getObjectByName(name);if(!item)throw Error('연결되지 않은 건반 또는 버튼 '+name);
@@ -294,14 +293,9 @@ function init(){
     tint.set(name,notes);
    }
    root.traverse(o=>{if(o.isMesh)o.receiveShadow=true;if(o.isSkinnedMesh){o.frustumCulled=false;o.castShadow=true}});
-   if(saved){
-    choose(saved.side,saved.clip,saved.time,saved.view);replaySingle=replay;ctrl.target.add(saved.shift);cam.position.copy(ctrl.target).add(saved.angle);ctrl.update();
-    if(resume&&!document.hidden)switchPlay(true);
-    }else {
-    const params=new URLSearchParams(location.search),requested=data.find(ex=>ex.clip===params.get('clip'));
-    if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,requested.mode==='single' ? .5 : Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
-    else choose('right','Ex_C_position',4.5);
-   }
+   const params=new URLSearchParams(location.search),requested=data.find(ex=>ex.clip===params.get('clip'));
+   if(requested){const n=Number(params.get('step'));choose(requested.hand,requested.clip,requested.mode==='single' ? .5 : Number.isInteger(n)&&n>=1&&n<=requested.steps.length?n+.5:1.5)}
+   else choose('right','Ex_C_position',4.5);
    distribute(group('[data-model]'),b=>b.dataset.model===asset.id);
    $('load').hidden=true;document.querySelector('main').inert=false;panel.inert=false;
    document.body.dataset.ready=asset.id;needRender();
@@ -316,12 +310,12 @@ function init(){
   if(root){glow(null);spot.removeFromParent();mix.stopAllAction();mix.uncacheRoot(root);scene.remove(root)}
   for(const notes of tint.values())for(const note of notes)note.lit.dispose();
   tint.clear();
-  for(const f of variants.values())destroyScene(f.scene);
+  for(const f of variants.values()){f.look?.dispose();destroyScene(f.scene)}
   variants.clear();
   spot.geometry.dispose();
   spot.material.dispose();
   gl.dispose();
-  root=null;gesture=null;open=null;prevAnchor=null;
+  root=null;look=null;gesture=null;open=null;prevAnchor=null;
  });
  load(renderFiles[0]).catch(fail);
 }

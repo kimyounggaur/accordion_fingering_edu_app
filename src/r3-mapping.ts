@@ -95,8 +95,8 @@ function selectSlice(hand: R3Hand, node: string | null, finger: number, clip: st
  * Return exact independent authored segments, or null if any active hand
  * cannot be represented. The caller must show the original SVG in that case.
  * The right/left and Bellows_Open channels have disjoint targets in R4.
- * Consecutive separate slice selections are intentionally discrete; creating
- * a blended motion between them is outside the audit scope.
+ * Consecutive slices are separate selections. The view carries the hand from
+ * one to the next before the clip starts to move (r3-view.ts).
  */
 export function resolveR4(note: Note): R3Selection | null {
   const out: R3Selection = {};
