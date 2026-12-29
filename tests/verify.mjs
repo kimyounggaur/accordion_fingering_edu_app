@@ -410,14 +410,20 @@ if (writeReview) {
 }
 
 // 5. Audio scheduling & safety unit tests
+// The reed voice builds a larger Web Audio graph than Node can run, so these tests
+// record what gets scheduled on a stand-in AudioContext.
 {
-  const createdOscs = [];
-  const createdGains = [];
+  const made = { gains: [], sources: [], context: null };
   const PrevAudioContext = globalThis.AudioContext;
 
-  function makeParam(initial = 1) {
+  function makeParam(initial = 0) {
     const events = [];
     let val = initial;
+    const log =
+      (name) =>
+      (...args) => {
+        events.push([name, ...args]);
+      };
     return {
       events,
       get value() {
@@ -426,47 +432,94 @@ if (writeReview) {
       set value(v) {
         val = v;
       },
-      setValueAtTime(v, t) {
-        events.push(["setValueAtTime", v, t]);
-      },
-      linearRampToValueAtTime(v, t) {
-        events.push(["linearRampToValueAtTime", v, t]);
-      },
-      setTargetAtTime(v, t, tau) {
-        events.push(["setTargetAtTime", v, t, tau]);
-      },
-      cancelScheduledValues(t) {
-        events.push(["cancelScheduledValues", t]);
-      },
-      cancelAndHoldAtTime(t) {
-        events.push(["cancelAndHoldAtTime", t]);
-      },
+      setValueAtTime: log("setValueAtTime"),
+      linearRampToValueAtTime: log("linearRampToValueAtTime"),
+      exponentialRampToValueAtTime: log("exponentialRampToValueAtTime"),
+      setTargetAtTime: log("setTargetAtTime"),
+      setValueCurveAtTime: log("setValueCurveAtTime"),
+      cancelScheduledValues: log("cancelScheduledValues"),
+      cancelAndHoldAtTime: log("cancelAndHoldAtTime"),
     };
+  }
+  function makeNode(kind, params = []) {
+    const node = {
+      kind,
+      to: [],
+      connect(target) {
+        node.to.push(target);
+        return target;
+      },
+      disconnect() {},
+    };
+    for (const name of params) node[name] = makeParam(name === "gain" ? 1 : 0);
+    return node;
   }
 
   globalThis.AudioContext = class {
     constructor() {
       this.state = "running";
       this.currentTime = 1.0;
-      this.destination = {};
+      this.sampleRate = 48000;
+      this.destination = makeNode("destination");
+      made.context = this;
     }
     createGain() {
-      const node = { gain: makeParam(1), connect() {}, disconnect() {} };
-      createdGains.push(node);
+      const node = makeNode("gain", ["gain"]);
+      made.gains.push(node);
       return node;
     }
+    createBiquadFilter() {
+      return makeNode("biquad", ["frequency", "Q", "gain", "detune"]);
+    }
+    createDynamicsCompressor() {
+      return makeNode("compressor", [
+        "threshold",
+        "knee",
+        "ratio",
+        "attack",
+        "release",
+      ]);
+    }
+    createWaveShaper() {
+      return makeNode("shaper");
+    }
+    createConvolver() {
+      return makeNode("convolver");
+    }
+    createStereoPanner() {
+      return makeNode("panner", ["pan"]);
+    }
+    createConstantSource() {
+      return Object.assign(makeNode("constant", ["offset"]), { start() {} });
+    }
     createOscillator() {
-      const osc = {
-        frequency: { value: 0 },
-        detune: { value: 0 },
-        setPeriodicWave() {},
+      return Object.assign(makeNode("oscillator", ["frequency", "detune"]), {
         start() {},
         stop() {},
-        connect() {},
-        disconnect() {},
-      };
-      createdOscs.push(osc);
-      return osc;
+        setPeriodicWave() {},
+      });
+    }
+    createBuffer(channels, length) {
+      const data = Array.from(
+        { length: channels },
+        () => new Float32Array(length),
+      );
+      return { length, getChannelData: (c) => data[c] };
+    }
+    createBufferSource() {
+      const node = Object.assign(makeNode("source", ["playbackRate", "detune"]), {
+        loop: false,
+        started: null,
+        stopped: null,
+        start(t) {
+          node.started = t;
+        },
+        stop(t) {
+          node.stopped = t;
+        },
+      });
+      made.sources.push(node);
+      return node;
     }
     createPeriodicWave() {
       return {};
@@ -475,45 +528,125 @@ if (writeReview) {
       return Promise.resolve();
     }
   };
+  // A reed is one looped cycle started at a set time. Key clicks are not looped,
+  // and the air noise loops but starts with the context.
+  const reedsSince = (from) =>
+    made.sources
+      .slice(from)
+      .filter((s) => s.loop && typeof s.started === "number");
+  // The gain that lets a reed go is the only one that gets cancelScheduledValues.
+  const letGoSince = (from) =>
+    made.gains
+      .slice(from)
+      .filter((g) => g.gain.events.some((e) => e[0] === "cancelScheduledValues"));
 
   try {
-    // volume(0, 0) before enable() initializes both part GainNodes at 0 immediately
+    // volume(0, 0) before enable(): both hands are silent from the first sample
     audio.volume(0, 0);
     audio.enable(() => {});
-    assert.equal(createdGains[0].gain.value, 0.34);
-    assert.equal(createdGains[1].gain.value, 0);
-    assert.equal(createdGains[2].gain.value, 0);
-
-    // Short duration (< 23ms): attack end <= release start
+    const hands = made.gains.filter((g) => g.to.some((t) => t.kind === "panner"));
+    assert.equal(hands.length, 2);
+    assert.deepEqual(
+      hands.map((g) => g.gain.value),
+      [0, 0],
+    );
     audio.volume(75, 55);
-    const oscStartIdx = createdOscs.length;
-    const gainStartIdx = createdGains.length;
+    assert.deepEqual(
+      hands.map((g) => g.gain.events.at(-1).slice(0, 2)),
+      [
+        ["setTargetAtTime", 0.75],
+        ["setTargetAtTime", 0.55],
+      ],
+    );
+
+    // A 10 ms step: reeds start on time and are let go 10 ms later, never before they start
+    let sourceFrom = made.sources.length,
+      gainFrom = made.gains.length;
     audio.start(resolve(60), 0, 10);
-    assert(createdOscs.length > oscStartIdx);
-    const voiceGain = createdGains[gainStartIdx];
-    const ramp = voiceGain.gain.events.find(
-      (e) => e[0] === "linearRampToValueAtTime",
+    const short = reedsSince(sourceFrom);
+    assert(short.length >= 3);
+    assert(short.every((s) => s.started === 1.0 && s.stopped > s.started));
+    const shortEnds = letGoSince(gainFrom).map((g) =>
+      g.gain.events.find((e) => e[0] === "setTargetAtTime"),
     );
-    const release = voiceGain.gain.events.find(
-      (e) => e[0] === "setTargetAtTime",
+    assert(shortEnds.length > 0);
+    assert(
+      shortEnds.every((e) => e[1] === 0 && Math.abs(e[2] - 1.01) < 1e-9 && e[3] > 0),
     );
-    assert(ramp && release);
-    assert(ramp[2] <= release[2]);
 
-    // length <= 0 spawns 0 oscillators
-    const countBeforeZero = createdOscs.length;
+    // The right hand uses two 8' reeds, the 16' register one; three pressure layers each
+    sourceFrom = made.sources.length;
+    audio.start(resolve(72, "melody"), 0, 100);
+    assert.equal(reedsSince(sourceFrom).length, 6);
+    sourceFrom = made.sources.length;
+    audio.start(resolve(55, "melody"), 0, 100);
+    assert.equal(reedsSince(sourceFrom).length, 3);
+
+    // length <= 0 starts nothing
+    sourceFrom = made.sources.length;
     audio.start(resolve(60), 0, 0);
-    assert.equal(createdOscs.length, countBeforeZero);
+    assert.equal(made.sources.length, sourceFrom);
 
-    // stop() handles osc.stop() throwing InvalidStateError gracefully
+    // A step that is still sounding is cut when the next stop() comes early
+    gainFrom = made.gains.length;
     audio.start(resolve(60), 0, 400);
-    createdOscs.at(-1).stop = () => {
+    made.context.currentTime = 1.2;
+    audio.stop();
+    const cut = letGoSince(gainFrom).map((g) => g.gain.events.at(-1));
+    assert(cut.length > 0);
+    assert(cut.every((e) => e[0] === "setTargetAtTime" && e[1] === 0 && e[2] === 1.2));
+    made.context.currentTime = 1.0;
+
+    // Stopped before its contact time: the reeds never sound and the key noises are taken back
+    sourceFrom = made.sources.length;
+    gainFrom = made.gains.length;
+    audio.start(resolve(60), 350, 450);
+    const noises = made.sources
+      .slice(sourceFrom)
+      .filter((s) => !s.loop && s.started > 1.0);
+    assert(noises.length >= 4);
+    assert(noises.every((s) => s.stopped === null));
+    audio.stop();
+    assert(noises.every((s) => s.stopped !== null));
+    assert(
+      letGoSince(gainFrom).every((g) => {
+        const [name, value, time] = g.gain.events.at(-1);
+        return name === "setValueAtTime" && value === 0 && time === 1.0;
+      }),
+    );
+
+    // stop() handles a source whose stop() throws InvalidStateError
+    sourceFrom = made.sources.length;
+    audio.start(resolve(60), 0, 400);
+    reedsSince(sourceFrom).at(-1).stop = () => {
       throw new Error("InvalidStateError");
     };
     assert.doesNotThrow(() => audio.stop());
   } finally {
     globalThis.AudioContext = PrevAudioContext;
   }
+}
+
+// 5b. Reed tables shipped with the app
+{
+  const reeds = JSON.parse(fs.readFileSync("src/reeds.json", "utf8"));
+  assert.deepEqual(reeds.press, [200, 500, 1250]);
+  assert.equal(reeds.lo, 28);
+  assert.equal(reeds.notes.length, 66); // E1 to A6: every reed the bass, chord and treble ranks use
+  reeds.notes.forEach((note, i) => {
+    const hz = 440 * 2 ** ((reeds.lo + i - 69) / 12);
+    assert.equal(note.K, Math.min(Math.floor(16000 / hz), 256));
+    assert.equal(note.l.length, 3);
+    for (const layer of note.l) {
+      assert.equal(Buffer.from(layer.a, "base64").length, note.K);
+      assert.equal(Buffer.from(layer.p, "base64").length, note.K);
+      assert.equal(layer.e.length, reeds.qs.length);
+      assert(layer.e.every((t, k) => t > 0 && (k === 0 || t >= layer.e[k - 1])));
+      assert(layer.r > 0 && Math.abs(layer.c) < 12);
+    }
+    // each reed is tuned at medium pressure
+    assert(Math.abs(note.l[1].c) < 0.1);
+  });
 }
 
 // 6. HTML / CSS consistency assertions
