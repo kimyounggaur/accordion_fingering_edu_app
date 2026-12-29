@@ -66,21 +66,18 @@ for (const file of [
 
 // Offline file URLs cannot fetch adjacent GLBs in several browsers. Supply
 // these only in the downloadable copy. Online users still lazy-load one GLB.
-// The skin entry must match the default skin model in src/r3-view.ts.
+// It must match the default model in src/r3-view.ts, which shows both the skin
+// and the plain grey hands from this one file.
 const manifest = JSON.parse(
   fs.readFileSync("assets/r3/r4-manifest.json", "utf8"),
 );
-const localModels = ["skin", "clay"].map((id) => {
-  const file = id === "skin" ? "accordion_hands_realistic_right.glb" : "accordion_hands_light_clay.glb";
-  const bytes = fs.readFileSync(`assets/r3/${file}`);
-  const sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
-  if (manifest.sha256[file] !== sha256) {
-    throw new Error(`R4 asset SHA256 mismatch: ${file}`);
-  }
-  const encoded = bytes.toString("base64");
-  return `<script type="application/octet-stream" id="local-${id}">${encoded}</script>`;
-}).join("");
-const offline = html.replace("<body>", () => "<body>" + localModels).replace(
+const localName = "accordion_hands_realistic_right.glb";
+const localBytes = fs.readFileSync(`assets/r3/${localName}`);
+if (manifest.sha256[localName] !== crypto.createHash("sha256").update(localBytes).digest("hex")) {
+  throw new Error(`R4 asset SHA256 mismatch: ${localName}`);
+}
+const localModel = `<script type="application/octet-stream" id="local-skin">${localBytes.toString("base64")}</script>`;
+const offline = html.replace("<body>", () => "<body>" + localModel).replace(
   /<p><a href="\.\/accordion-kit\.zip".*?<\/a><\/p>/,
   "",
 );
